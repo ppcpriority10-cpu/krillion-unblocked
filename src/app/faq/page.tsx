@@ -78,7 +78,11 @@ const FAQS = [
   },
   {
     q: "Does the site work on phones and tablets?",
-    a: "Yes — every game is designed mobile-first with large touch targets, and everything works on any modern browser including school and library computers. No download, no plug-in, no app store. The same daily puzzle loads identically on phone, tablet and desktop, so scores can be compared across devices.",
+    a: "Yes — every game is designed mobile-first with large touch targets, and everything works on any modern browser including school and library computers. No download, no plug-in. The same daily puzzle loads identically on phone, tablet and desktop, so scores can be compared across devices.",
+  },
+  {
+    q: "Is there a Krillion app?",
+    a: "No. There is no Krillion Unblocked app to download, and there is no app-store listing — the games run entirely in your browser. Open the site on a phone, tablet or desktop and play straight away; nothing installs and nothing updates. The same daily puzzle loads on every device, so a phone and a laptop can compare scores.",
   },
   {
     q: "Is it really 'unblocked'? Can I play at school?",
@@ -99,6 +103,10 @@ const FAQS = [
   {
     q: "Is there a Krillion leaderboard?",
     a: "No global leaderboard. Your scores, streaks and personal bests live only in your own browser, so there is no worldwide table to climb. My Stats shows your own records, and the Weekly Challenge gives everyone the same goal to chase — play five different games and score 2,000 points.",
+  },
+  {
+    q: "What do the coloured squares in the share grid mean?",
+    a: "On a Krillion dive they are your seven answers, one square per prompt, coloured by the tier each answer landed in: purple is One in a Krillion, blue a Deep Cut, green Rare, yellow a Schooler, orange Too Clever, white Plankton and black a No Catch. The grid hides the words, so you can share without spoiling the prompts.",
   },
   {
     q: "What categories does Krillion Unblocked cover?",

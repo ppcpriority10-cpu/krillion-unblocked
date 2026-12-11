@@ -29,14 +29,15 @@ export default function DisclaimerPage() {
   return (
     <div className="ku-page-enter mx-auto max-w-3xl px-4 py-10">
       <h1 className="mt-4 ku-h1">Disclaimer</h1>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: November 1, 2026</p>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: December 11, 2026</p>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">1. Entertainment only</h2>
       <P>
-        {SITE.name} is a free games website provided for entertainment. Nothing on the Site —
-        including estimation questions, explanations and Stories articles — constitutes
-        professional advice of any kind (medical, financial, legal, educational or otherwise).
-        Do not rely on the Site for real-world decisions.
+        {SITE.name} is an independent free games website provided for entertainment. It is
+        not affiliated with krillion.io or any other game maker named on the Site. Nothing on
+        the Site — including estimation questions, explanations and Stories articles —
+        constitutes professional advice of any kind (medical, financial, legal, educational or
+        otherwise). Do not rely on the Site for real-world decisions.
       </P>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">2. Accuracy of content</h2>
@@ -57,8 +58,9 @@ export default function DisclaimerPage() {
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">4. Advertising placeholders</h2>
       <P>
         The Site contains clearly-labelled advertising placeholder areas that currently render
-        nothing. When advertising is introduced, it will be labelled and governed by an
-        updated Privacy Policy. We do not endorse products that may later appear in ad slots.
+        nothing and load nothing. When advertising is introduced, it will be labelled and
+        governed by an updated Privacy Policy. We do not endorse products that may later
+        appear in ad slots.
       </P>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">5. Fair play and networks</h2>

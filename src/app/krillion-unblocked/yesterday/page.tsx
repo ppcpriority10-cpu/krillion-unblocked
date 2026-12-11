@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LazyKrillionGame } from "@/components/site/GameShell";
 import { YesterdayGameLink } from "@/components/site/YesterdayLink";
 import { SITE } from "@/lib/site";
@@ -43,11 +44,27 @@ export default function KrillionYesterdayPage() {
         href="/krillion-unblocked"
         label="← Back to today's dive"
       />
-      <p className="mx-auto max-w-5xl px-4 pb-10 pt-3 text-center text-sm text-muted-foreground">
-        Yesterday&apos;s dive, replayed — the same seven prompts, the same scoring.
-        Practice only: it never counts toward today&apos;s dive, your streak or your
-        daily record.
-      </p>
+      <div className="mx-auto max-w-3xl px-4 pb-10 pt-6 text-center">
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          Yesterday&apos;s Krillion dive, replayed
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Missed a day, or want a second look at the set that beat you? This is
+          yesterday&apos;s seven prompts exactly as they ran — same questions, same 25
+          seconds each, same rare-answer scoring. Treat it as a post-mortem: the prompt
+          where you sank deepest shows what your instinct already knows, and the one
+          where you surfaced early shows what to practise.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Practice only: this replay never counts toward today&apos;s dive, your streak
+          or your daily record, and you can run it as often as you like. When you are
+          ready for the set that counts,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+            play today&apos;s Krillion Unblocked dive
+          </Link>
+          .
+        </p>
+      </div>
     </>
   );
 }

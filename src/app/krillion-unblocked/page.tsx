@@ -52,27 +52,23 @@ const FAQS = [
   },
   {
     q: "When does the daily game reset?",
-    a: "At midnight in your own local time zone. After you finish, the result screen shows a countdown to the next dive. Streaks count consecutive calendar days on your device's clock.",
+    a: "At midnight in your own local time zone. After you finish, the result screen shows a countdown to the next dive, and your streak counts consecutive calendar days on your device's clock.",
   },
   {
     q: "What does 'One in a Krillion' mean?",
-    a: "It is the top tier: 100 points for an answer so rare that almost nobody in our survey crowd gave it. Answers are scored on a popularity scale from 1 (nearly unique) to 100 (the first word everyone blurts out).",
+    a: "It is the top tier, worth 100 points, for an answer almost nobody in our survey crowd gave. The phrase comes from the 2011 film Happy Feet Two, where Will the Krill declares 'I am one in a krillion' — a play on 'one in a million' with krill, the tiny swarming crustacean, swapped in.",
   },
   {
     q: "Why did my answer score zero?",
     a: "A 'No Catch' means your answer was not on the answer board for that prompt at all. The board is broad — hundreds of answers across the bank — but it cannot contain everything. Light plural and spelling variations are matched automatically.",
   },
   {
-    q: "Can I play Krillion Unblocked on my phone?",
-    a: "Yes. The game is built mobile-first: big touch targets, a comfortable keyboard layout and a timer that is easy to read at a glance. It works in any modern browser on phones, tablets, laptops and school computers.",
+    q: "Can I play Krillion Unblocked at school or on a Chromebook?",
+    a: "It is a plain browser page with no download, no login and nothing to install, so it opens wherever ordinary websites open. Whether it loads on a school network depends on that network's filter — we cannot unblock a network from our side, and no VPN is needed where the site is allowed.",
   },
   {
-    q: "What is the difference between Daily and Unlimited?",
-    a: "Daily is the shared puzzle: the same seven prompts for everyone, one attempt, streaks and a spoiler-free share text. Unlimited feeds you endless prompts from the same answer bank with no daily lock — perfect for practice.",
-  },
-  {
-    q: "Can I play yesterday's Krillion?",
-    a: "Yes — Yesterday mode replays yesterday's seven prompts with the same scoring. It is practice only: it does not count toward today's dive, your streak or your daily record, and you can play it as often as you like. Use the 'Play yesterday's dive' link under the game.",
+    q: "How do you spell Krillion?",
+    a: "K-R-I-L-L-I-O-N, with a double L. The common misspellings are krillin, kirllion, krilion and krillon — all of them mean the same game, and all of them land on the same idea: the rarest answer wins.",
   },
 ];
 
@@ -108,29 +104,77 @@ export default function KrillionPage() {
             Krillion Unblocked
           </h1>
           <P>
-            The most obvious answer scores the least, and the rarest answer scores the
-            most. Seven prompts, 25 seconds each, one answer per prompt — and one attempt
-            a day. Everyone playing today gets the same seven prompts.
+            Krillion Unblocked is a free daily trivia game where the rarest answer wins.
+            Each day brings seven open prompts — name a fruit, a river, a film — with 25
+            seconds per answer and one attempt. Every point sinks you ten metres, so a
+            perfect 700-point dive reaches 7,000 metres.
+          </P>
+          <P>
+            It runs in any browser with no login and no download, resets at your local
+            midnight, and draws on our own 7,704-prompt bank across nine categories, from
+            geography (1,536 prompts) to food (430). The official game lives at krillion.io;
+            this site is an independent version, not affiliated with it. If the daily lock
+            frustrates you,{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/unlimited">
+              Krillion Unlimited
+            </Link>{" "}
+            offers the same scoring with no daily limit, and the{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/rarity-checker">
+              Rarity Checker
+            </Link>{" "}
+            lets you test any answer before tomorrow&apos;s dive.
           </P>
         </header>
         <div className="mt-10">
           <AdSlot format="leaderboard" />
         </div>
 
-        {/* about the game — moved under the board */}
-        <SectionTitle id="about">What makes the dive addictive</SectionTitle>
+        <CopyTable
+          headers={["At a glance", "Krillion Unblocked"]}
+          rows={[
+            ["Daily prompts", "7, the same for everyone today"],
+            ["Time per prompt", "25 seconds, one answer each"],
+            ["Top score", "700 points = 7,000 metres of depth"],
+            ["Reset", "Local midnight, on your device's clock"],
+            ["Cost", "Free — no login, no download"],
+            ["Prompt bank", "7,704 prompts in 9 categories"],
+            ["Streak", "Consecutive days, stored in your browser"],
+          ]}
+        />
+
+        {/* what is krillion */}
+        <SectionTitle id="about">What is Krillion?</SectionTitle>
         <P>
-          Krillion Unblocked is a daily answer game with a simple twist that changes
-          everything: <strong>the most obvious answer scores the least, and the rarest
-          answer scores the most.</strong> One attempt a day, so every choice matters —
-          and comparing depth meters with friends is irresistibly unfair.
+          Krillion is a daily trivia game that turns the usual quiz upside down. Instead
+          of rewarding the first correct fact you can recall, it rewards the correct
+          answer almost nobody else thought of. The official game, at krillion.io, was
+          released on 15 July 2026 by a solo developer known only as &ldquo;kp&rdquo;, and
+          by November 2026 it had grown to around six million daily players.
         </P>
         <P>
-          Every point you earn is ten metres of depth. A perfect game reaches 7,000 metres
-          — the floor of the trench and the home of the krillion. Most good dives land
-          between 1,500 and 4,500 metres; great ones keep going. Below the game you will
-          find the full rules, the tier table, honest tips and answers to every question
-          new divers ask.
+          The format borrows its spirit from the BBC quiz Pointless, where obscure answers
+          beat obvious ones, and its name from a joke in the film Happy Feet Two. You play
+          a small krill sinking through the ocean: common answers barely move you off the
+          surface, while rare ones drop you toward the trench floor. A whole dive takes
+          about three minutes, and the shared daily set means every player faces the same
+          seven prompts on the same day.
+        </P>
+
+        {/* the word */}
+        <SectionTitle id="one-in-a-krillion">What does &ldquo;one in a krillion&rdquo; mean?</SectionTitle>
+        <P>
+          A krillion is not a real number. It is krill plus the ending of million — a
+          made-up big number in the same family as zillion and gazillion, meaning an
+          amount too large to count. Linguists call such words indefinite hyperbolic
+          numerals: they look like numbers, behave like numbers in a sentence, and name
+          no fixed value at all.
+        </P>
+        <P>
+          The phrase became famous in Happy Feet Two (2011), where Will the Krill leaves
+          his swarm and declares, &ldquo;I am one in a krillion.&rdquo; The joke works
+          because krill swarm in the trillions, so one krill standing out is the longest
+          possible odds. In the game, the phrase is the top tier: an answer so rare that
+          almost nobody in the crowd reached it.
         </P>
 
         {/* how to play */}
@@ -143,9 +187,10 @@ export default function KrillionPage() {
             same seven for every player on the same calendar day.
           </li>
           <li>
-            <strong className="text-ink">2. Read the prompt.</strong> Something like
-            &ldquo;Name a fruit&rdquo; or &ldquo;Name something people are afraid of&rdquo;.
-            The timer ring starts draining immediately — you have 25 seconds.
+            <strong className="text-ink">2. Read the prompt properly.</strong> Something
+            like &ldquo;Name a bird&rdquo; or &ldquo;Name a river in the Americas&rdquo;.
+            Any rule in brackets counts, so a prompt that says &ldquo;towns count too&rdquo;
+            accepts far more than one that does not. The timer starts at once — 25 seconds.
           </li>
           <li>
             <strong className="text-ink">3. Type one single answer.</strong> Not a list, not
@@ -197,21 +242,73 @@ export default function KrillionPage() {
           was on the board but far more popular than your instinct claimed.
         </P>
 
+        {/* how rarity is decided */}
+        <SectionTitle id="how-rarity-works">How rarity is decided on this site</SectionTitle>
+        <P>
+          Rarity here is measured from a fixed survey crowd, not guessed by an editor. Each
+          accepted answer in our bank holds a popularity score from 1 to 100, set by how
+          often the survey crowd gave it. An answer near 100 is the first word almost
+          everyone blurts out; an answer near 1 is one the crowd barely reached.
+        </P>
+        <P>
+          Because the scores are fixed in the bank, a tier means the same thing every time
+          you meet it — a Deep Cut today is a Deep Cut tomorrow. That is also why the
+          Rarity Checker is worth using: it shows you, before the daily dive, where any
+          answer sits on the same 1-to-100 scale the game uses. The skill is not knowing
+          more facts than the crowd. It is knowing which of the facts you already hold the
+          crowd forgot.
+        </P>
+
+        {/* the dive in depth zones */}
+        <SectionTitle id="depth-zones">The dive, metre by metre</SectionTitle>
+        <P>
+          Your depth is not decoration — it is the score, drawn as an ocean. The first
+          hundred metres are sunlit water, where Plankton answers leave you. Past 200
+          metres the light thins into the twilight zone, and by 1,000 metres you are in
+          the midnight zone, where sunlight never reaches. The abyss runs from about
+          3,000 to 6,000 metres, and the trench floor waits at 7,000.
+        </P>
+        <P>
+          Most decent dives surface somewhere between 1,500 and 4,500 metres. A score
+          past 5,000 means at least a couple of Deep Cuts went in, and 7,000 means seven
+          answers almost nobody else found. Read the meter after each prompt and you can
+          feel, in metres, exactly how far from the crowd each answer took you.
+        </P>
+
+        {/* this site vs official */}
+        <SectionTitle id="vs-official">Krillion Unblocked vs the official game</SectionTitle>
+        <P>
+          Players often ask which Krillion is the real one. The official game is
+          krillion.io, where the daily dive is free and the unlimited mode costs $5 as a
+          one-time unlock. This site is a separate, independent game in the same rare-answer
+          style, and it is free throughout — daily and unlimited alike.
+        </P>
+        <CopyTable
+          headers={["", "This site", "krillion.io (official)"]}
+          rows={[
+            ["Daily dive", "Free, 7 prompts", "Free, 7 prompts"],
+            ["Unlimited play", "Free, no limit", "$5 one-time unlock"],
+            ["Daily reset", "Your local midnight", "Midnight Eastern Time"],
+            ["Prompt bank", "Our own 7,704 prompts", "Their own bank"],
+            ["Account", "None needed", "Optional"],
+          ]}
+        />
+
         {/* tips */}
         <SectionTitle id="tips">Six tips to dive deeper today</SectionTitle>
         <Tips
           items={[
             {
-              title: "Let the obvious answer pass",
-              body: "Whatever arrives first — banana, lion, Christmas — is what a million people type. Name it silently, then reach one branch lower: a variety, a cousin, a region.",
+              title: "Throw away the first two answers",
+              body: "The first answer that arrives is the crowd's answer, and the second is usually the clever crowd's answer. The third one — the one that takes a few seconds longer — is where the depth starts.",
             },
             {
-              title: "Go from category to member",
-              body: "The crowd answers in categories; the depth lives in specific members. Fruit → not apple but loquat. Instrument → not guitar but ocarina. Specificity is the single most reliable points-gainer.",
+              title: "Answer with a member, not a category",
+              body: "The crowd answers in categories; the depth lives in specific members. Bird → not robin but hoopoe. Cheese → not cheddar but a named farmhouse cheese. Specificity is the single most reliable points-gainer.",
             },
             {
-              title: "Borrow from other cuisines and languages",
-              body: "Bread prompts love lavash and injera. Drink prompts love lassi and horchata. Food culture outside your own is a deep-cut farm that never runs out.",
+              title: "Think in another country",
+              body: "Bread prompts love barbari and kvass-style answers from other food cultures. Drink prompts love drinks the crowd never grew up with. A map in your head is worth more than a thesaurus.",
             },
             {
               title: "Use the full 25 seconds on hard prompts",

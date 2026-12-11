@@ -29,7 +29,7 @@ export default function TermsPage() {
   return (
     <div className="ku-page-enter mx-auto max-w-3xl px-4 py-10">
       <h1 className="mt-4 ku-h1">Terms of Service</h1>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: November 1, 2026</p>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: December 11, 2026</p>
 
       <P>
         These Terms of Service (&ldquo;Terms&rdquo;) govern your use of {SITE.name} and the
@@ -39,8 +39,9 @@ export default function TermsPage() {
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">1. The service</h2>
       <P>
-        The Site provides free browser games, editorial content and related features.
-        Everything runs in your browser; no download or account is required. The Site is
+        The Site provides twenty free browser games, editorial content and related features.
+        Everything runs in your browser; no download or account is required. The Site is an
+        independent site, not affiliated with krillion.io or any other game maker, and is
         provided for personal, non-commercial entertainment.
       </P>
 
@@ -69,9 +70,9 @@ export default function TermsPage() {
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">5. Availability and changes</h2>
       <P>
-        We aim to keep the daily puzzles running at midnight, every day, but the Site is
-        provided as-is. We may add, change, suspend or remove games or features at any time
-        without notice.
+        We aim to keep the daily puzzles running, with each daily resetting at your local
+        midnight, every day, but the Site is provided as-is. We may add, change, suspend or
+        remove games or features at any time without notice.
       </P>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">6. Disclaimers</h2>

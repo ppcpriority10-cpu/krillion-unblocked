@@ -47,27 +47,27 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How does Colour Memory work?",
-    a: "Each round shows you a single flat colour for exactly three seconds, then hides it. You recreate the colour using three sliders — red, green and blue — and score by how close your match is to the target. Five rounds a day.",
+    a: "Each round shows you a single flat colour for a few seconds, then hides it. You recreate the colour using three sliders — red, green and blue, 0 to 255 each — and score by how close your match is to the target. Five rounds make the daily game.",
   },
   {
     q: "How is the match scored?",
-    a: "The game measures the straight-line distance between your colour and the target across the full RGB cube and converts it to a percentage: an exact match is 100%, and the worst possible miss is 0%. Your round score is that percentage.",
+    a: "The game measures the straight-line distance between your colour and the target across the full RGB cube and converts it to a percentage: an exact match is 100%, and the worst possible miss is 0%. Five rounds at 100 points each make a perfect day of 500.",
   },
   {
-    q: "Are the colours random?",
-    a: "The daily targets are generated from the date, so every player matches the same five colours on the same day — and the palette leans towards everyday hues rather than near-black technicalities.",
+    q: "What do the three difficulties change?",
+    a: "How long you get to look, and how tricky the colours are. Easy shows vivid, far-apart colours for 5 seconds; Normal shows everyday colours for 3 seconds; Hard shows muted, close-together colours for 2 seconds. Each difficulty keeps its own daily colours and its own best score.",
   },
   {
-    q: "Why sliders instead of a colour picker?",
-    a: "Sliders force you to decompose a colour into its channels — the actual skill the game trains. A picker would let your eye do the work with feedback; the sliders make you hold the colour in memory instead.",
+    q: "Are the colours the same for everyone?",
+    a: "Yes, on the daily game. The five targets are generated from the date and the difficulty, so every player matches the same five colours on the same day, and the palette leans towards everyday hues rather than near-black technicalities. Practice mode deals fresh random colours instead.",
   },
   {
     q: "Can I keep adjusting after locking in?",
-    a: "No. Locking in submits your match for the round, exactly like every daily game on the site. Decide like it counts, because it does.",
+    a: "No. Locking in submits your match for the round, exactly like every daily game on the site. Decide like it counts, because it does — and a round at 95% or better earns the True Eye badge, which is the game's way of saying that round was essentially perfect.",
   },
   {
     q: "Does screen brightness affect my score?",
-    a: "It can — screens vary. Everyone plays under the same handicap though, and consistent lighting between the memorise and match phases matters more than perfectly calibrated hardware.",
+    a: "It can, because screens vary in brightness and colour temperature, and things like Night Shift change what you see. Everyone plays under the same handicap, though, and consistent lighting between the memorise and match phases matters more than perfectly calibrated hardware.",
   },
 ];
 
@@ -79,7 +79,7 @@ export default function ColourMemoryPage() {
           name: "Colour Memory",
           slug: "colour-memory",
           description:
-            "A daily colour-perception game: memorise a colour for three seconds, recreate it with RGB sliders, score by match accuracy.",
+            "A daily colour-perception game: memorise a colour for a few seconds, recreate it with RGB sliders, score by match accuracy. Five rounds a day in three difficulties — Easy 5 seconds, Normal 3, Hard 2 — plus unlimited practice.",
           genre: "Brain / Memory",
         })}
       />
@@ -97,10 +97,12 @@ export default function ColourMemoryPage() {
             Colour Memory
           </h1>
           <P>
-            A colour appears. You have <strong>three seconds</strong> to burn it into
-            memory. Then it vanishes, and three sliders are all you have: red, green,
-            blue. Slide your way back to the exact shade — five rounds a day, reset at
-            midnight.
+            Colour Memory is a daily colour-matching game: one colour fills
+            the screen for a few seconds, then vanishes, and three RGB
+            sliders — red, green, blue — are all you have to rebuild it.
+            Five rounds a day, scored by how close your match lands, with
+            three difficulties that change how long you get to look. Free, no
+            login, no download.
           </P>
         </header>
         <div className="mt-10">
@@ -110,18 +112,48 @@ export default function ColourMemoryPage() {
         {/* about the test — moved under the board */}
         <SectionTitle id="about">Honest about your eyes</SectionTitle>
         <P>
-          The closer your recreation lands, the more points you keep — the same five
-          colours for every player, and the daily result screen is honest about it in a
-          way no filter ever is. It sounds gentle until your first 62% lands. Colour
-          memory is one of those skills everyone believes they have and almost nobody has
-          calibrated.
+          Colour memory is one of those skills everyone believes they have and
+          almost nobody has calibrated. The reason is simple and a little
+          humbling: memory keeps a colour&apos;s <strong>name and a rough
+          impression</strong>, then quietly fills in the rest from what that
+          kind of colour usually looks like. Greens come back greener than
+          they were, dull colours come back brighter, and the first 62% you
+          land feels like a personal insult — yet the daily result screen is
+          honest about it in a way no filter ever is. If you want a second memory
+          test after this one, <a href="/sequence">Sequence</a> trains the
+          same skill with flashing pads instead of colours.
         </P>
+        <P>
+          Three difficulties keep the test honest at every level. Easy gives
+          you five seconds with vivid colours spread far apart on the wheel;
+          Normal gives you three seconds with everyday colours; Hard gives
+          you two seconds with muted colours crowded close together. Each
+          difficulty has its own daily set and its own best score, so a
+          two-second round never competes with a five-second one — and when
+          the daily is done, Practice mode deals fresh colours one at a time
+          for as long as you want to train.
+        </P>
+        <CopyTable
+          headers={["The facts", "Colour Memory here"]}
+          rows={[
+            ["Daily rounds", "5 — the same five colours for every player"],
+            ["Look time", "Easy 5 seconds · Normal 3 seconds · Hard 2 seconds"],
+            ["Sliders", "Red, green, blue — 0 to 255 each, starting at mid-grey"],
+            ["Scoring", "0–100% per round by RGB distance; 500 is a perfect day"],
+            ["Practice", "Unlimited single colours, any difficulty, best round tracked"],
+            ["Badge", "A round at 95% or better earns the True Eye badge"],
+          ]}
+        />
 
         <SectionTitle id="how-to-play">How to play</SectionTitle>
         <ol className="mt-4 max-w-3xl list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-steel">
           <li>
+            <strong className="text-foreground">Pick a difficulty.</strong> Easy, Normal
+            or Hard — the look time and the colours change, and each keeps its own daily set.
+          </li>
+          <li>
             <strong className="text-foreground">Watch the swatch.</strong> The target colour
-            fills the board for three seconds with a draining timer bar.
+            fills the board with a draining timer bar — 5, 3 or 2 seconds, depending on difficulty.
           </li>
           <li>
             <strong className="text-foreground">It disappears.</strong> No preview, no
@@ -133,11 +165,11 @@ export default function ColourMemoryPage() {
           </li>
           <li>
             <strong className="text-foreground">Lock it in.</strong> Your match is submitted
-            for the round and scored immediately.
+            for the round and scored immediately — no second chances on that colour.
           </li>
           <li>
             <strong className="text-foreground">Compare and continue.</strong> The result
-            shows target and your colour side by side. Five rounds later: total score, best
+            shows target and your colour side by side, with the score. Five rounds later: total score, best
             round, share box.
           </li>
         </ol>
@@ -154,26 +186,51 @@ export default function ColourMemoryPage() {
           ]}
         />
         <P>
-          Technically: the game computes the Euclidean distance between the two RGB triples
-          and scales it across the cube&apos;s maximum. In practice: trust your first
-          impression of the hue, then fine-tune lightness — most lost points live in
-          brightness, not colour family.
+          Technically: the game computes the straight-line distance between
+          the two RGB triples and scales it across the cube&apos;s maximum — a
+          plain geometric measure, not a perceptual formula, which is exactly
+          why it is fair: it asks how far apart the two colours are, not how
+          a human eye would judge them. In practice: trust your first
+          impression of the hue, then fine-tune lightness — most lost points
+          live in brightness, not colour family.
         </P>
 
-        <SectionTitle id="tips">Three ways to sharpen your eye</SectionTitle>
+        {/* why sliders */}
+        <SectionTitle id="why-sliders">Why sliders, not a colour picker?</SectionTitle>
+        <P>
+          A picker would let your eye do the work: you would slide a cursor
+          around until the swatch looked right, comparing live. Sliders force
+          you to decompose the colour into its channels — how much red, how
+          much green, how much blue — which is the actual skill the game
+          trains. That is also why the sliders start at mid-grey every round:
+          the starting point gives nothing away, so each colour has to be
+          built from what you remember, not nudged from a hint. Other colour
+          games score with a perceptual formula that weights what the eye
+          notices; this one scores the raw distance, and tells you so.
+        </P>
+
+        <SectionTitle id="tips">Five ways to sharpen your eye</SectionTitle>
         <Tips
           items={[
             {
               title: "Name the colour in words",
-              body: "During the three seconds, describe it silently: 'muted teal, darker than sea glass'. Verbal anchors survive memory better than raw impressions.",
+              body: "During the look time, describe it silently: 'muted teal, darker than sea glass'. Verbal anchors survive memory better than raw impressions.",
             },
             {
               title: "Set the obvious channel first",
               body: "If the colour is clearly dark, drop brightness immediately; if it is clearly warm, push red before touching blue. Two confident guesses beat six timid ones.",
             },
             {
+              title: "Hue first, lightness second, saturation last",
+              body: "Get the family right before you chase the shade. Most players who score under 50% did not miss the hue — they missed how light or dark it was, and then kept moving the wrong slider to fix it.",
+            },
+            {
               title: "Use the live preview as a mirror, not a judge",
               body: "Compare the preview against your memory, not against itself. If you catch yourself admiring the preview, you have stopped remembering and started designing.",
+            },
+            {
+              title: "Train on Hard, score on Normal",
+              body: "Two seconds with muted colours is brutal, but it is the best training on the page: it forces the verbal anchor and the channel-first habit. When you go back to Normal's three seconds, the same colours feel generous.",
             },
           ]}
         />

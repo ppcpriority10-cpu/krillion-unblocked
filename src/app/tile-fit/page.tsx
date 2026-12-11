@@ -24,7 +24,7 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Tile Fit free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your best score is stored on your own device.",
+    a: "Yes. No account, no download, no paywall — open the page and drag. The game runs entirely in your browser, and your best score stays in your browser.",
   },
   {
     q: "Can I rotate the pieces?",
@@ -32,11 +32,11 @@ const FAQS = [
   },
   {
     q: "What clears a line?",
-    a: "A complete row of nine, a complete column of nine, or a completely filled 3×3 box. All three pay the same +100 bonus, and if one placement finishes two or more at once, each one pays — so a single well-placed piece can earn +200 or +300 on top of its placement points.",
+    a: "A complete row of nine, a complete column of nine, or a completely filled 3×3 box. Each line pays 100 points times your current combo, so a single well-placed piece that finishes two lines on a ×2 combo earns 400 on top of its placement points.",
   },
   {
     q: "What is the big grey block?",
-    a: "Every 10 placements, a large grey block — a 4×4 square missing one corner — joins your tray. It is worth 150 points if you place it, but it needs a wide open space, so the progress bar is your warning to clear room before it arrives.",
+    a: "Every 10 placements, a large grey block — a 4×4 square missing one corner, 15 tiles — joins your tray. It is worth 150 points if you place it, but it needs a wide open space, so the progress bar is your warning to clear room before it arrives.",
   },
   {
     q: "When does the game end?",
@@ -44,11 +44,7 @@ const FAQS = [
   },
   {
     q: "How does the combo work?",
-    a: "The combo counts consecutive clearing placements. Clear something and it shows ×1; clear again on your very next placement and it climbs to ×2, ×3 and beyond. One placement without a clear resets it to ×0 — so the combo rewards planning clears in a row rather than clearing whenever you can.",
-  },
-  {
-    q: "Can I play Tile Fit on my phone?",
-    a: "Yes. Drag a piece with one finger and it floats above your fingertip so you can see exactly where it will land; the board highlights the landing cells green when the spot is valid. It works in any modern browser on phones, tablets, laptops and school computers.",
+    a: "The combo counts consecutive clearing placements, and it pays: each cleared line is worth 100 points times the combo. Clear something and it shows ×1; clear again on your very next placement and it climbs to ×2, ×3 and beyond, so every line is worth more. One placement without a clear resets it to ×0.",
   },
 ];
 
@@ -84,11 +80,12 @@ export default function TileFitPage() {
             Tile Fit
           </h1>
           <P>
-            Three pieces in the tray, a 9×9 board, and one rule: fit them in.
-            Fill a row, a column or a 3×3 box and it clears for +100 — and every
-            ten placements a big grey block arrives to test how much room you
-            kept. No rotation, no countdown, no fail state except a board so
-            full that nothing fits.
+            Tile Fit is a block puzzle on a 9×9 board: drag three pieces at a time
+            from the tray, fill a row, a column or a 3×3 box to clear it, and chain
+            clears into a paying combo. Every tenth placement deals a{" "}
+            <strong>big grey block that needs a wide open patch</strong> — and there
+            is no rotation, no undo and no timer. The run ends only when nothing in
+            the tray fits anywhere.
           </P>
         </header>
 
@@ -96,7 +93,8 @@ export default function TileFitPage() {
         <SectionTitle id="about">A fitting puzzle with no clock to beat</SectionTitle>
         <P>
           Tile Fit is a block-placement puzzle in the spirit of the classic
-          9×9 fitting games: <strong>you are never racing the clock, you are
+          9×9 fitting games — the Blockudoku and 1010! family, where nothing falls
+          and nothing is timed: <strong>you are never racing the clock, you are
           racing your own board.</strong> Every piece you place is permanent —
           there is no undo, no gravity and no way to move a tile once it is
           down — so the game is really about the spaces you leave behind. A
@@ -111,9 +109,8 @@ export default function TileFitPage() {
           block that arrives every ten placements needs a wide, clean patch of
           board. The best runs are the ones where the clears come in pairs:
           finish two lines with one piece, and the board opens up just when
-          you need it most. Below the game you will find the full rules, the
-          scoring table, honest tips and answers to every question new players
-          ask.
+          you need it most. The rules, the scoring table, honest tips and the
+          questions new players ask most are all below the game.
         </P>
 
         {/* how to play */}
@@ -160,27 +157,32 @@ export default function TileFitPage() {
         </ol>
 
         {/* scoring */}
-        <SectionTitle id="scoring">Scoring: ten points a tile, one hundred a clear</SectionTitle>
+        <SectionTitle id="scoring">Scoring: ten points a tile, one hundred a clear — times the combo</SectionTitle>
         <P>
           Scoring is deliberately simple: every tile you place is worth 10 points, and
-          every line or box you clear adds 100 on top. There is no time bonus — the
-          clock only counts up so you can see how long a run lasted.
+          every line or box you clear adds 100 points times your current combo. Clear
+          on one placement and the combo shows ×1; clear again on the very next
+          placement and it climbs — so the same line is worth 100, then 200, then 300.
+          There is no time bonus: the clock only counts up so you can see how long a
+          run lasted.
         </P>
         <CopyTable
           headers={["What happens", "Points"]}
           rows={[
             ["Placing a piece", "10 points per tile (a 5-tile piece = +50)"],
-            ["Clearing a row, column or 3×3 box", "+100 each, on top of placement points"],
-            ["Two clears with one placement", "+200 on top of placement points"],
-            ["Three clears with one placement", "+300 on top of placement points"],
+            ["Clearing a line at combo ×1", "+100 per line, on top of placement points"],
+            ["Clearing a line at combo ×2", "+200 per line — consecutive clears pay double"],
+            ["Clearing a line at combo ×3", "+300 per line — and it keeps climbing"],
+            ["Two lines with one placement, ×1", "+200 on top of placement points"],
             ["Placing the big grey block (15 tiles)", "+150, plus any clears it finishes"],
-            ["Combo (×1, ×2, ×3…)", "A streak counter for consecutive clearing placements — bragging rights, not points"],
+            ["A placement with no clear", "Combo resets to ×0"],
           ]}
         />
         <P>
           The biggest single-placement scores come from the big grey block: place it
-          so it finishes a row and a box at once and one drop is worth 350 points.
-          Your best score is saved on your own device, so it travels with your browser.
+          on a ×2 combo so it finishes a row and a box at once and one drop is worth
+          550 points. Your best score is saved on your own device, so it travels with
+          your browser.
         </P>
 
         {/* tips */}
@@ -200,16 +202,16 @@ export default function TileFitPage() {
               body: "Zigzags, tees and long five-bars only fit in a few places. Play them while the board is still open; the single cells, dots and 2×2 squares can fill the leftover gaps later.",
             },
             {
-              title: "Watch the countdown, not just the tray",
-              body: "When the bar reads 8 or 9 of 10, your next two placements should be about opening space, not scoring — clear a box, finish a row, and give the grey block somewhere to land.",
+              title: "Plan three moves ahead of the grey block",
+              body: "The progress bar is a countdown, not decoration: when it reads 8 or 9 of 10, your next two placements should be about opening space, not scoring — clear a box, finish a row, and give the grey block somewhere to land. A block with nowhere to go does not end the run, but it blocks the tray slot it sits in.",
             },
             {
-              title: "Set up double clears",
-              body: "A row at eight tiles and a column at eight tiles that cross on one empty cell are worth setting up: one piece on the crossing cell clears both for +200 and opens two lines of space at once.",
+              title: "Set up double clears on the combo",
+              body: "A row at eight tiles and a column at eight tiles that cross on one empty cell are worth setting up: one piece on the crossing cell clears both, and if it is your second clear in a row each line pays 200 instead of 100.",
             },
             {
-              title: "Never leave a one-cell hole in a box",
-              body: "A single empty cell inside a 3×3 box can only be filled by the dot piece, which may not show up for a dozen placements. Fill boxes completely or leave them with two or three cells open so a bar or corner can finish them.",
+              title: "Never split the board in two",
+              body: "Two separate open patches are worse than one big one: neither may fit the next large piece, and the run ends even though the board looks half empty. Keep your empty space connected, and never leave a one-cell hole inside a box — only the dot piece can fill it.",
             },
           ]}
         />

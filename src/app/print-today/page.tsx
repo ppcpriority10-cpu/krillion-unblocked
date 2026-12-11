@@ -50,7 +50,8 @@ export default function PrintTodayPage() {
         Seven prompts, 25 seconds each. Write your answer under each
         prompt, then fill in the points after the reveal — the rarer the
         answer, the deeper you dive. No answers are printed here; the
-        dive is yours to play.
+        dive is yours to play. The sheet resets with the daily at your
+        local midnight, so print it fresh each day.
       </p>
 
       <div className="mt-6 text-center print:hidden">

@@ -25,19 +25,19 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "How does Group Up work?",
-    a: "Sixteen words sit on a grid. Tap four words you think share one connection, then submit. A correct group locks in with its colour and the link explained; a wrong group costs one of your four mistakes. Solve all four groups before the mistakes run out.",
+    a: "Sixteen words sit on a grid. Tap four you think share one connection, then submit. A correct group locks in with its colour and the link explained; a wrong group costs one of your four mistakes. Solve all four groups before the mistakes run out.",
   },
   {
     q: "What do the four colours mean?",
-    a: "Difficulty. Yellow is the easiest group, then green, then blue, then purple — the hardest link. The colours are fixed per puzzle, so your share grid shows which groups you found first.",
+    a: "Difficulty. Yellow is the easiest group, then green, then blue, then purple — the narrowest, most specific link of the four. The colours are fixed per puzzle, so your share grid shows which groups you found first.",
   },
   {
     q: "What happens if I use all four mistakes?",
-    a: "The round ends and all four groups are revealed with their links, so you still learn the connections. Your daily result is saved either way — solved or not — and a fresh puzzle arrives at midnight.",
+    a: "The round ends and all four groups are revealed with their links, so you still learn the connections. Your daily result is saved either way — solved or not — and a fresh puzzle arrives at local midnight.",
   },
   {
     q: "What does “One away” mean?",
-    a: "Three of the four words you submitted belong to one group — only one word is wrong. It is the game's only hint, and it appears only when you are exactly one word off.",
+    a: "Three of the four words you submitted belong to one group — only one word is wrong. It is the game's only hint, and it appears only when you are exactly one word off, so treat it as a free clue, not a failure.",
   },
   {
     q: "Is the daily puzzle the same for everyone?",
@@ -46,10 +46,6 @@ const FAQS = [
   {
     q: "Does practice affect my daily result or streak?",
     a: "No. Practice deals random groups, as many rounds as you like, and never touches your daily record or your daily streak. Only finishing the daily puzzle counts toward the streak.",
-  },
-  {
-    q: "What does the share grid mean?",
-    a: "Each row is one group, in the order you solved it — 🟨🟩🟦🟪 for the four difficulty colours. It never shows any words, so it is safe to share without spoiling the puzzle for anyone.",
   },
 ];
 
@@ -79,10 +75,12 @@ export default function GroupUpPage() {
             Group Up
           </h1>
           <P>
-            Sixteen words, four hidden links.{" "}
-            <strong>Sort the grid into 4 groups of 4</strong> — planets with planets,
-            spices with spices, chess pieces with chess pieces. Four mistakes allowed,
-            one shared puzzle a day.
+            Group Up is a daily word-grouping game in the Connections style:
+            sixteen words on a grid, <strong>four hidden groups of four</strong>,
+            four mistakes allowed. Each group shares one real link — a category,
+            a set, a family of things — and at least one word is planted to fit
+            two groups at once. One puzzle a day, the same sixteen words for
+            every player, plus endless practice that never touches your daily result.
           </P>
         </header>
         <div className="mt-10">
@@ -90,20 +88,28 @@ export default function GroupUpPage() {
         </div>
 
         {/* about the game — moved under the board */}
-        <SectionTitle id="about">The link is always real</SectionTitle>
+        <SectionTitle id="about">What a group is — and what it never is</SectionTitle>
         <P>
-          Every group shares one true connection — never a pun, never a trick spelling.
-          A group might be planets, or brass instruments, or vegetables that grow
-          underground. When a group locks in, the game tells you the link, so even a
-          wrong guess teaches you something. The same sixteen words for everyone each
-          day reset at midnight.
+          Every group shares one true connection — planets, brass instruments, spices,
+          chess pieces, vegetables that grow underground — and when a group locks in,
+          the game names the link, so even a wrong guess teaches you something. The
+          format comes from the New York Times game Connections, launched in June
+          2023; this version is independent and not affiliated with the Times. Like
+          the flagship{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+            Krillion Unblocked
+          </Link>{" "}
+          daily, the puzzle resets at local midnight, and the same sixteen words go
+          to everyone that day.
         </P>
 
         <SectionTitle id="how-to-play">How to play</SectionTitle>
         <ol className="mt-4 max-w-3xl list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-steel">
           <li>
-            <strong className="text-foreground">Read the grid.</strong> Sixteen words,
-            four groups of four hiding inside them.
+            <strong className="text-foreground">Read the whole grid first.</strong>{" "}
+            Sixteen words, four groups of four hiding inside them. Do not tap anything
+            until you have read all sixteen — the word that looks obvious in one group
+            is often the key to another.
           </li>
           <li>
             <strong className="text-foreground">Tap four words</strong> you think share
@@ -119,7 +125,7 @@ export default function GroupUpPage() {
           </li>
           <li>
             <strong className="text-foreground">Watch for “One away”.</strong> It means
-            three of your four belong together — swap just one word.
+            three of your four belong together — swap just one word and try again.
           </li>
           <li>
             <strong className="text-foreground">Share the grid.</strong> Four coloured
@@ -131,36 +137,37 @@ export default function GroupUpPage() {
           </li>
         </ol>
 
-        <SectionTitle id="scoring">The four colours</SectionTitle>
+        <SectionTitle id="scoring">The four colours, easiest to hardest</SectionTitle>
         <CopyTable
           headers={["Colour", "Difficulty", "What it means"]}
           rows={[
             ["🟨 Yellow", "Easiest", "The most obvious link — start here."],
             ["🟩 Green", "Easy", "Clear once you see it."],
-            ["🟦 Blue", "Harder", "A link you have to think for."],
-            ["🟪 Purple", "Hardest", "The sneakiest connection of the four."],
+            ["🟦 Blue", "Harder", "A narrower link you have to think for."],
+            ["🟪 Purple", "Hardest", "The most specific connection of the four."],
           ]}
         />
         <P>
           There is no points score in Group Up — the result is the grid itself: solved
           in order, with how many of your four mistakes you spent. A clean solve with
-          zero mistakes is the perfect game.
+          zero mistakes is the perfect game, and the fewest-mistakes win is the
+          personal best the game keeps on your device.
         </P>
 
         <SectionTitle id="tips">Three habits of good groupers</SectionTitle>
         <Tips
           items={[
             {
-              title: "Find the easy group first",
-              body: "One group is almost always obvious — four words that plainly belong together. Locking it in shrinks the grid from 16 words to 12 and makes the rest easier.",
+              title: "Count the candidates",
+              body: "If five words could all be fruits, one of them belongs somewhere else — that is the puzzle working as intended. Never submit a group while a fifth candidate is still sitting on the board; work out which word the other groups need first.",
             },
             {
               title: "Say the link out loud",
-              body: "Before you submit, name the connection in a sentence: 'these are all brass instruments'. If you cannot finish the sentence, the four words probably do not belong together.",
+              body: "Before you submit, name the connection in a sentence: 'these are all brass instruments'. If you cannot finish the sentence, the four words probably do not belong together — no matter how good three of them look.",
             },
             {
-              title: "Beware the decoy",
-              body: "Some words look like they fit two groups — that is the puzzle working as intended. The real group is the one where all four words fit the same link, not three of them.",
+              title: "Use the leftover test",
+              body: "Once three groups are solved, the last four words are forced — they must be the fourth group. Before spending your last mistake on a guess, check the leftovers: if the eight words remaining cannot split into two clean groups, your earlier guess was wrong somewhere.",
             },
           ]}
         />

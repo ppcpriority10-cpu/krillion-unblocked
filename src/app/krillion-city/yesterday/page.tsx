@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LazyKrillionCityGame } from "@/components/site/GameShell";
 import { YesterdayGameLink } from "@/components/site/YesterdayLink";
 import { SITE } from "@/lib/site";
@@ -14,7 +15,7 @@ import { SITE } from "@/lib/site";
  */
 
 const TITLE = "Play Yesterday's Krillion City Climb — Krillion City";
-const DESCRIPTION = "Replay yesterday's Krillion City climb: the same seven prompts, same rare-answer scoring. Practice only — never counts toward today or your streak.";
+const DESCRIPTION = "Replay yesterday's Krillion City climb: the same seven prompts, same rare-answer scoring. A practice replay — today's climb and streak stay untouched.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,11 +41,27 @@ export default function KrillionCityYesterdayPage() {
     <>
       <LazyKrillionCityGame mode="yesterday" />
       <YesterdayGameLink href="/krillion-city" label="← Back to today's climb" />
-      <p className="mx-auto max-w-5xl px-4 pb-10 pt-3 text-center text-sm text-muted-foreground">
-        Yesterday&apos;s climb, replayed — the same seven prompts, the same scoring.
-        Practice only: it never counts toward today&apos;s climb, your streak or your
-        daily record.
-      </p>
+      <div className="mx-auto max-w-3xl px-4 pb-10 pt-6 text-center">
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink">
+          Yesterday&apos;s Krillion City climb, replayed
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Yesterday&apos;s seven prompts, exactly as they ran — same questions, same
+          25 seconds each, same rarest-answer scoring. Use it as a warm-up lap: the
+          prompts where you stalled near street level are the ones worth rethinking,
+          because the answer that would have carried you past the rooftops was
+          probably one branch further from the obvious than the one you gave.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          A replay, not a second chance at the record: it leaves today&apos;s climb, your
+          streak and your daily result untouched, and you can run it as often as you
+          like. When you are ready for the set that counts,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-city">
+            play today&apos;s Krillion City climb
+          </Link>
+          .
+        </p>
+      </div>
     </>
   );
 }

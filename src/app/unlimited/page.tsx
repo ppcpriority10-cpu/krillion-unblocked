@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KrillionGame } from "@/components/games/KrillionGame";
 import { AdSlot } from "@/components/site/AdSlot";
-import { Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
+import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -35,7 +35,7 @@ const FAQS = [
   },
   {
     q: "Does Unlimited use the same answer bank as the daily?",
-    a: "Yes. Every prompt, every accepted answer and every popularity score is identical to the daily game, so whatever you learn here pays off directly in tomorrow's dive.",
+    a: "Yes. Every prompt, every accepted answer and every popularity score is identical to the daily game, so whatever you learn here pays off directly in tomorrow's dive. The bank holds 7,704 prompts across nine categories.",
   },
   {
     q: "Is there a time limit per prompt?",
@@ -48,6 +48,10 @@ const FAQS = [
   {
     q: "How do I get a high score in Unlimited?",
     a: "Survive as many prompts as you can without No Catch answers. Session score accumulates across every prompt, so long runs of Rare-and-deeper answers beat short lucky streaks.",
+  },
+  {
+    q: "Can I play Krillion Unlimited at school?",
+    a: "It is a plain browser page with no download and no login, so it opens wherever ordinary websites open, including school Chromebooks. Whether it loads on a particular school network depends on that network's filter.",
   },
 ];
 
@@ -77,13 +81,18 @@ export default function UnlimitedPage() {
             Krillion Unlimited
           </h1>
           <P>
-            The daily dive is precious: one attempt, seven prompts, midnight closure.
-            Unlimited is the opposite — an <strong>endless conveyor of prompts</strong> from
-            exactly the same answer bank, scored by exactly the same tiers. No lock, no
-            wait, no pressure.
+            Krillion Unlimited is the endless practice mode of{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+              Krillion Unblocked
+            </Link>
+            : the same rare-answer game, the same 25-second clock and the same six tiers,
+            but with no daily lock. Play one set on a coffee break or forty in a row — the
+            prompts keep coming from the same 7,704-prompt bank.
           </P>
           <P>
-            New to the two modes? The{" "}
+            The daily dive is the exam; this is the training ground. Every reveal here
+            teaches you where the crowd stops thinking, and that lesson is exactly what
+            tomorrow&apos;s seven prompts will test. New to the two modes? The{" "}
             <Link className="font-semibold text-steel hover:underline" href="/how-to-play#daily-vs-unlimited">
               Daily vs Unlimited comparison
             </Link>{" "}
@@ -95,6 +104,19 @@ export default function UnlimitedPage() {
           <AdSlot format="leaderboard" />
         </div>
 
+        <CopyTable
+          headers={["", "Daily dive", "Krillion Unlimited"]}
+          rows={[
+            ["Prompts", "7, shared by everyone", "Endless, shuffled from the bank"],
+            ["Attempts", "One a day", "As many as you like"],
+            ["Timer", "25 seconds per prompt", "25 seconds per prompt"],
+            ["Scoring", "Same six tiers", "Same six tiers"],
+            ["Streak", "Counts here", "Does not count"],
+            ["Best for", "The real test", "Practice and training"],
+            ["Cost", "Free", "Free"],
+          ]}
+        />
+
         {/* about the mode — moved under the board */}
         <SectionTitle id="about">Train the instinct before the dive</SectionTitle>
         <P>
@@ -103,6 +125,12 @@ export default function UnlimitedPage() {
           going, your personal best is remembered in this browser, and the reveal after
           every answer quietly teaches you where the crowd&apos;s mind stops and the deep
           water starts.
+        </P>
+        <P>
+          The most useful thing Unlimited gives you is volume. One daily dive teaches you
+          seven prompts; one evening of Unlimited teaches you fifty. That volume is what
+          turns rarity from a guessing game into a feel — you start to sense, before you
+          type, whether an answer belongs to the crowd or to the deep water.
         </P>
 
         <SectionTitle id="how-it-works">How Unlimited works</SectionTitle>
@@ -120,6 +148,42 @@ export default function UnlimitedPage() {
           it means there, and the tier hints you read after each answer are the same hints
           you will ride tomorrow. If you want a structured warm-up, try sets of ten: check
           how many landed Rare or better, then beat that number in the next set.
+        </P>
+
+        <SectionTitle id="practice-plan">A practice plan that actually works</SectionTitle>
+        <P>
+          Random play improves you slowly; deliberate play improves you fast. Three drills
+          cover almost everything the daily dive tests, and each takes about ten minutes.
+        </P>
+        <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+          <li>
+            <strong className="text-ink">1. The third-answer drill.</strong> For every
+            prompt, name three answers silently before typing anything, then submit the
+            third. It breaks the habit of blurting the crowd&apos;s first word, which is
+            the single biggest leak in most players&apos; scores.
+          </li>
+          <li>
+            <strong className="text-ink">2. The category sweep.</strong> Pick your weakest
+            category — food, history, animals, whatever keeps handing you Plankton — and
+            keep playing until you have met ten prompts from it. The{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/prompt-explorer">
+              Prompt Explorer
+            </Link>{" "}
+            shows which categories the bank actually holds, so you can see where your
+            practice is going.
+          </li>
+          <li>
+            <strong className="text-ink">3. The ten-set check.</strong> Play exactly ten
+            prompts and count how many landed Rare or better. Write the number down. Beat
+            it in the next set. A rising count over a week is real improvement; a single
+            lucky Deep Cut is not.
+          </li>
+        </ol>
+        <P>
+          One more habit worth building: after each reveal, ask why your answer landed
+          where it did. If it was Too Clever, it felt rare but the crowd felt the same
+          cleverness. Noticing that pattern — the answers that feel smart to everyone —
+          is the fastest route to consistently deeper dives.
         </P>
 
         <SectionTitle id="tips">Getting the most out of practice</SectionTitle>

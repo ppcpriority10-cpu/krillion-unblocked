@@ -51,10 +51,6 @@ const FAQS = [
     a: "Noillirk is the reversed twin of Krillion Unblocked — 'Krillion' spelled backwards, fittingly. You face seven fresh daily prompts of your own, but the scoring is flipped: the most popular answer in the bank scores 100 points, and rarity scores almost nothing.",
   },
   {
-    q: "Is it easier than Krillion Unblocked?",
-    a: "It feels easier at first, because the winning answers are the ones you already know. The difficulty is trust: after days of hunting rare answers, typing 'banana' on purpose feels like a trap. The real skill is predicting exactly how big the crowd is.",
-  },
-  {
     q: "Do Noillirk and Krillion share the same prompts?",
     a: "No — each game deals its own seven prompts every day, so Noillirk, Krillion and Krillion City never repeat each other. The goal is still the opposite of Krillion's: the crowd's favourite wins here, the rarest wins there. It is the best crowd-reading workout on the site.",
   },
@@ -68,7 +64,7 @@ const FAQS = [
   },
   {
     q: "Does Noillirk have an Unlimited mode?",
-    a: "No — Unlimited exists only for Krillion, where rarity practice needs volume. For Noillirk, one daily climb is plenty; your best warm-up is simply imagining what a hundred strangers would say.",
+    a: "Yes — Noillirk Unlimited is the endless version of this game, with the same reversed scoring and no daily lock. One daily climb is the scored game; Unlimited is where you train the crowd instinct behind it.",
   },
   {
     q: "Can I play yesterday's Noillirk?",
@@ -108,15 +104,38 @@ export default function NoillirkPage() {
             Noillirk
           </h1>
           <P>
-            Krillion Unblocked turned upside down: seven fresh daily prompts of its own, same
-            25-second timer, same answer bank — but{" "}
+            Noillirk is{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+              Krillion Unblocked
+            </Link>{" "}
+            turned upside down: seven fresh daily prompts of its own, the same 25-second
+            timer, the same answer bank — but{" "}
             <strong>the most common answer now scores the most.</strong> If the dive
             rewards the loquat, the climb rewards the banana.
+          </P>
+          <P>
+            The name gives the game away: Noillirk is Krillion spelled backwards, and the
+            scoring runs backwards too. This site is an independent game, not affiliated
+            with any other Noillirk or reverse-Krillion site. Every point is ten metres of
+            altitude, and a perfect 700-point game floats you to 7,000 metres.
           </P>
         </header>
         <div className="mt-10">
           <AdSlot format="leaderboard" />
         </div>
+
+        <CopyTable
+          headers={["At a glance", "Noillirk"]}
+          rows={[
+            ["Daily prompts", "7, its own set — never Krillion's"],
+            ["Time per prompt", "25 seconds, one answer each"],
+            ["Winning answer", "The most common one on the board"],
+            ["Top score", "700 points = 7,000 metres of altitude"],
+            ["Reset", "Local midnight, on your device's clock"],
+            ["Cost", "Free — no login, no download"],
+            ["Prompt bank", "7,704 prompts in 9 categories"],
+          ]}
+        />
 
         {/* about the climb — moved under the board */}
         <SectionTitle id="about">Riding the crowd upward</SectionTitle>
@@ -127,6 +146,13 @@ export default function NoillirkPage() {
           you finish reading the question. Where Krillion is a deep-sea dive for rare
           pearls, Noillirk is a hot-air balloon ride straight into the middle of the
           crowd.
+        </P>
+        <P>
+          The format is the old survey game turned into a daily: a hundred people are
+          asked an open question, and the answers are ranked by how many gave them. The
+          skill is not knowing facts. It is reading the crowd — picturing ordinary people,
+          not yourself, not your friends, not your country&apos;s quirks, and asking what
+          they would say first.
         </P>
 
         <SectionTitle id="how-to-play">How to play Noillirk</SectionTitle>
@@ -186,6 +212,40 @@ export default function NoillirkPage() {
           stereotype of the survey.
         </P>
 
+        <SectionTitle id="vs-krillion">Noillirk vs Krillion: the mirror</SectionTitle>
+        <P>
+          The two games share a bank, a clock and a scale — and want opposite ends of it.
+          Playing both in one day is the best training on the site, because each game
+          teaches you what the other one punishes.
+        </P>
+        <CopyTable
+          headers={["", "Krillion Unblocked", "Noillirk"]}
+          rows={[
+            ["Winning answer", "The rarest valid one", "The most common one"],
+            ["Top tier", "One in a Krillion — 100", "Crowd Favourite — 100"],
+            ["Bottom tier", "Plankton — 10", "Faint Whisper — 10"],
+            ["Direction", "Down, to 7,000 m depth", "Up, to 7,000 m altitude"],
+            ["Daily prompts", "7, its own set", "7, its own set"],
+            ["Mindset", "Think differently", "Think like the crowd"],
+          ]}
+        />
+
+        <SectionTitle id="read-the-crowd">How to read the crowd in 25 seconds</SectionTitle>
+        <P>
+          The fastest way to find the top answer is to say the first three answers to
+          yourself, out loud in your head, before choosing. The number-one answer is
+          almost always among those first three — it is the word that arrives before you
+          start thinking. Then picture a hundred strangers, not your friends, and ask
+          which of the three they would say most.
+        </P>
+        <P>
+          Prefer the general word over the specific one: keys, not car keys; pizza, not
+          pepperoni pizza. And prefer the answer that is true for the most people, most of
+          the time. A capital city prompt is won by the famous capital, not the clever
+          one — Paris beats the small town every time, because the crowd is not trying to
+          be interesting. It is trying to answer quickly, and so should you.
+        </P>
+
         <SectionTitle id="tips">Three tips for a higher climb</SectionTitle>
         <Tips
           items={[
@@ -222,8 +282,8 @@ export default function NoillirkPage() {
               </Link>
             </li>
             <li>
-              <Link className="hover:underline" href="/stories/how-to-play-krillion-unblocked">
-                How the tier system works →
+              <Link className="hover:underline" href="/noillirk-unlimited">
+                Train the crowd instinct: Noillirk Unlimited →
               </Link>
             </li>
             <li>

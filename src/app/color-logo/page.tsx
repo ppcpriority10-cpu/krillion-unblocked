@@ -36,10 +36,6 @@ const FAQS = [
     a: "By design. The wrong colour is always at least 60 degrees away from the true colour around the hue wheel, so it rules out a whole neighbourhood of colours — but it tells you nothing else. The rest is your memory of the brand.",
   },
   {
-    q: "How do I move the sliders precisely?",
-    a: "Drag them, or click a slider and use the left and right arrow keys for fine adjustments. Hue moves you around the colour wheel, saturation controls how rich or washed-out the colour is, and brightness controls how light or dark it is.",
-  },
-  {
     q: "Can I play Color Logo on my phone?",
     a: "Yes. The game is built mobile-first: big sliders that are easy to drag with a thumb, a logo display that stays readable on a small screen, and no timer pressuring you. It works in any modern browser on phones, tablets, laptops and school computers.",
   },
@@ -87,9 +83,11 @@ export default function ColorLogoPage() {
           <P>
             You have seen these logos ten thousand times — on signs, on
             packaging, on your phone. But do you actually know what colour
-            they are? One part of each logo has been recoloured wrong. Rebuild
-            the real colour from memory with three sliders, and find out how
-            sharp your brand memory really is.
+            they are? Color Logo is the brand-colour memory game: one part
+            of each logo has been recoloured wrong, and you rebuild the real
+            colour from memory with three sliders — hue, saturation and
+            brightness. Three logos a round, scored out of 30, no timer and
+            no daily limit.
           </P>
         </header>
 
@@ -119,18 +117,23 @@ export default function ColorLogoPage() {
           recognise the golden arches or the red bottle from across a street,
           yet when you have to rebuild that colour from nothing — no swatch, no
           reference, just three sliders — most people land a shade or two off.
-          Color Logo turns that gap between recognition and recall into a game.
+          The game works because brand colours are familiar but rarely
+          memorised precisely: everyone knows the red, almost nobody knows
+          the exact red. Color Logo turns that gap between recognition and
+          recall into a game.
         </P>
         <P>
           There is no timer and no daily limit. Play one round on a coffee
           break or twenty in a row; your best round and your average are kept
           on your device so you can watch the average climb as the true shades
-          sink in.
+          sink in. The library holds 164 famous logos, and each round deals
+          three from a shuffled deck — no logo repeats until you have seen
+          them all.
         </P>
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Color Logo</SectionTitle>
-        <P>A round takes about two minutes. Here is the whole flow, step by step:</P>
+        <P>A round takes about two minutes. Here is the whole flow, step by step — and the one rule that makes it fair:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Start a round.</strong> Press the
@@ -148,7 +151,10 @@ export default function ColorLogoPage() {
             <strong className="text-ink">3. Rebuild the true colour.</strong>{" "}
             Use the three sliders — hue, saturation and brightness. They start
             on the wrong colour, so every slider needs moving. Drag them, or
-            click one and use the arrow keys for fine control.
+            click one and use the arrow keys for fine control: hue moves you
+            around the colour wheel, saturation controls how rich or
+            washed-out the colour is, and brightness controls how light or
+            dark it is.
           </li>
           <li>
             <strong className="text-ink">4. Check your colour.</strong> The
@@ -177,7 +183,9 @@ export default function ColorLogoPage() {
           different two colours look to a human eye. It does not just compare
           red, green and blue numbers; it works in a colour space shaped like
           human vision, and it weights lightness, richness and hue the way
-          your eyes do. The result is a single number, ΔE00 (delta-E): 0 means
+          your eyes do. That matters, because a gap of the same size in raw
+          RGB can be invisible in the green region and glaring in the blue
+          one. The result is a single number, ΔE00 (delta-E): 0 means
           identical, around 1 means a trained eye can barely see a difference,
           and around 2.3 is where most people first notice one.
         </P>
@@ -207,16 +215,20 @@ export default function ColorLogoPage() {
         </P>
 
         {/* tips */}
-        <SectionTitle id="tips">Six tips to score higher</SectionTitle>
+        <SectionTitle id="tips">Seven tips to score higher</SectionTitle>
         <Tips
           items={[
             {
               title: "Fix the hue first, then the shade",
-              body: "Hue is the biggest lever: a red that should be orange loses more points than a red that is slightly too dark. Get the colour family right first, then tune saturation and brightness.",
+              body: "Hue is the biggest lever: a red that should be orange loses more points than a red that is slightly too dark. Get the colour family right first, then tune saturation and brightness. Most of your points live in the hue channel, and a wrong hue with perfect saturation still scores badly.",
+            },
+            {
+              title: "Use the untouched parts as your swatch",
+              body: "The changed part is the tell, but the parts that are still right are the reference. Compare your slider colour against the neighbouring true colours in the same logo: if your red looks wrong next to the untouched yellow, the hue is off; if it looks right in family but flat, the saturation is off.",
             },
             {
               title: "Picture the logo on its packaging, not on a screen",
-              body: "Brand colours live in your memory attached to real things — a bottle on a shelf, a sign at night, an app icon. Recalling the object usually recalls the shade better than thinking in abstract colour names.",
+              body: "Brand colours live in your memory attached to real things — a bottle on a shelf, a sign at night, an app icon. Recalling the object usually recalls the shade better than thinking in abstract colour names. Learn the hue landmarks too: red sits at 0, yellow at 60, green at 120, cyan at 180, blue at 240 and magenta at 300.",
             },
             {
               title: "Brand reds are rarely pure red",

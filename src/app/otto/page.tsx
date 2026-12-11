@@ -27,27 +27,23 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Otto free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your results are stored on your own device.",
+    a: "Yes, completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser, and your results and best times are stored on your own device, so nothing about your search ever leaves the browser.",
   },
   {
     q: "When does the daily Otto scene reset?",
-    a: "At midnight in your own local time zone. After you finish, the result screen shows a countdown to the next crowd. Everyone playing on the same day gets the same scene and the same clue.",
+    a: "At midnight in your own local time zone, not at a fixed hour somewhere else. After you finish, the result screen shows a countdown to the next crowd. Everyone playing on the same day gets the same scene and the same clue, wherever they live.",
   },
   {
     q: "How does the timer work?",
-    a: "The scene takes about two seconds to paint in, and the clock only starts once it is finished — so nobody gets a head start. The stopwatch runs until you tap Otto. A wrong tap adds 10 seconds to your final time, and each hint adds 60 seconds.",
+    a: "The scene takes about two seconds to paint in, and the clock only starts once it is finished, so nobody gets a head start. The stopwatch runs until you tap Otto. A wrong tap adds 10 seconds to your final time, and each hint adds 60 seconds.",
   },
   {
     q: "What do hints do?",
-    a: "Each hint greys out the whole scene except for one patch that contains Otto — and the patch gets smaller with every hint. You get three hints a day, and each one costs 60 seconds. The patch is never centred on Otto, so you still have to look.",
+    a: "Each hint greys out the whole scene except for one patch that contains Otto, and the patch gets smaller with every hint. You get three hints a day, each costing 60 seconds. The patch is never centred on Otto, so you still have to look inside it.",
   },
   {
     q: "What happens if I give up?",
-    a: "Otto is revealed with a green ring, and the day counts as played but not found. Your search time is still recorded, but a give-up can never set a best time — only a found Otto counts.",
-  },
-  {
-    q: "Can I play Otto on my phone?",
-    a: "Yes. Drag with one finger to pan around the scene and use the + and − buttons to zoom in close — the animals are small at full view, so zooming in is part of the game. It works in any modern browser on phones, tablets, laptops and school computers.",
+    a: "Otto is revealed with a green ring, and the day counts as played but not found. Your search time is still recorded, but a give-up can never set a best time — only a found Otto counts towards your record.",
   },
   {
     q: "Why do so many animals look almost like Otto?",
@@ -63,7 +59,7 @@ export default function OttoPage() {
           name: "Otto",
           slug: "otto",
           description:
-            "A daily seek-and-find game. One crowded scene a day with 500 dressed-up animals — find the one that matches the full clue (species, scarf, hat, top and carried item) against the clock.",
+            "A daily seek-and-find game. One crowded scene a day with 500 dressed-up animals — find the one that matches the full clue (species, scarf, hat, top and carried item) against the clock. Wrong taps cost 10 seconds, hints cost 60.",
           genre: "Puzzle / Seek-and-Find",
         })}
       />
@@ -87,10 +83,11 @@ export default function OttoPage() {
             Otto
           </h1>
           <P>
-            One crowded scene a day, 500 dressed-up animals, and one of them is Otto.
-            The clue names the species, the scarf, the hat, the top and the carried
-            item — match the whole combination, beat the clock, and don&apos;t get fooled
-            by the lookalikes.
+            Otto is a daily seek-and-find game: one crowded scene a day, 500
+            dressed-up animals, and a single animal that matches the clue —
+            species, scarf, hat, top and carried item. Match the whole
+            combination, not just one piece, and beat the clock. Wrong taps
+            cost 10 seconds, hints cost 60, and there is one try a day.
           </P>
         </header>
 
@@ -103,19 +100,36 @@ export default function OttoPage() {
           look — the right fox in the wrong scarf, the right scarf on a bear, the right
           hat with the wrong top. No single feature gives Otto away, so the win comes
           from holding the whole combination in your head while your eyes sweep the crowd.
+          The format owes a debt to Martin Handford&apos;s Where&apos;s Waldo picture books
+          from 1987 — Otto is an animal, not Waldo, and this is an independent game, not
+          affiliated with the books.
         </P>
         <P>
           Every day brings a fresh scene — a park, a town square, a harbour or a market —
           with a new clue and a new hiding place, and everyone playing that day searches
-          the same picture. One attempt a day, so every tap matters: a wrong guess costs
-          ten seconds, and the clock never stops. Below the game you will find the full
-          rules, the scoring table, honest tips and answers to every question new
-          searchers ask.
+          the same picture, with one attempt a day, so every tap matters: a wrong guess costs
+          ten seconds, and the clock never stops. The crowd is 500 animals exactly —
+          499 decoys and one Otto — which is a bigger crowd than most seek-and-find games
+          offer. If you like daily visual puzzles, <a href="/colour-memory">Colour Memory</a> tests
+          your eye a different way, with colours instead of crowds. Below the game you
+          will find the facts, the full rules, the scoring table, honest tips and answers
+          to every question new searchers ask.
         </P>
+        <CopyTable
+          headers={["The facts", "Otto here"]}
+          rows={[
+            ["Scene", "One painted crowd a day — park, square, harbour, market"],
+            ["Crowd", "500 animals: 499 decoys and one Otto"],
+            ["Clue", "Species, scarf, hat, top and carried item — all five must match"],
+            ["Wrong tap", "+10 seconds on your final time"],
+            ["Hint", "+60 seconds each, max 3 a day; the patch shrinks every time"],
+            ["Reset", "Local midnight; everyone searches the same scene"],
+          ]}
+        />
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Otto</SectionTitle>
-        <P>A full search takes about two to five minutes. Here is the whole flow, step by step:</P>
+        <P>A full search takes about two to five minutes. Here is how a search runs, in order:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Read the clue.</strong> It names the species,
@@ -175,6 +189,25 @@ export default function OttoPage() {
           Most searches land between one and four minutes; a clean sub-minute search is
           a genuinely sharp piece of looking. Your best time and your found-days count
           are kept on your own device, so they travel with your browser.
+        </P>
+
+        {/* the decoy system */}
+        <SectionTitle id="decoys">How the decoys are built</SectionTitle>
+        <P>
+          The crowd is not random. About fifty animals in each scene are dressed to
+          share part of the clue on purpose: some are Otto&apos;s species in his hat
+          with a different scarf, some wear his scarf on the wrong animal, some wear
+          his whole outfit except for the carried item. That is why the first animal
+          that matches two features is almost always a trap — the game is designed so
+          that a half-match feels like a find. The only defence is the full
+          combination, checked piece by piece.
+        </P>
+        <P>
+          That is also why the rarest feature is the best place to start. A dotted
+          scarf, a top hat or a fish in the crowd is scarce, so sweeping for the
+          clue&apos;s most unusual piece cuts 500 animals down to a handful of
+          candidates in seconds. Start with the common features — a striped scarf,
+          a red top — and you will be checking lookalikes all afternoon.
         </P>
 
         {/* tips */}

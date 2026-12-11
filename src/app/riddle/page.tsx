@@ -24,15 +24,15 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Riddle free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your best score is stored on your own device.",
+    a: "Yes. Riddle costs nothing and asks for nothing — no account, no install, no paywall. It runs entirely in your browser, and your best score is stored on your own device.",
   },
   {
     q: "How many riddles are there?",
-    a: "150 original riddles, written for this game. They are shuffled into a fresh deck every run, so the order is different each time — and no riddle repeats until you have seen the whole deck.",
+    a: "150 original riddles, written for this game rather than copied from riddle lists. They are shuffled into a fresh deck every run, so the order is different each time — and no riddle repeats until you have seen the whole deck.",
   },
   {
     q: "What happens when I answer wrong?",
-    a: "Nothing bad. The correct answer lights up green, your wrong pick shows red, and after a short pause the next riddle appears. Wrong answers cost you nothing but the 100 points you would have earned.",
+    a: "Nothing bad. The correct answer lights up green, your wrong pick shows red, and after a short pause the next one appears. Wrong answers cost you nothing but the 100 points you would have earned.",
   },
   {
     q: "How does scoring work?",
@@ -41,10 +41,6 @@ const FAQS = [
   {
     q: "When does a run end?",
     a: "Only when you choose to end it — tap End run and your results screen shows your score, how many you got right, your personal best and a share card. Play again deals a freshly shuffled deck.",
-  },
-  {
-    q: "Can I play Riddle on my phone?",
-    a: "Yes. Tap an answer, or use the number keys 1–4 on a keyboard. It works in any modern browser on phones, tablets, laptops and school computers.",
   },
   {
     q: "Are the riddles the same every day?",
@@ -84,11 +80,12 @@ export default function RiddlePage() {
             Riddle
           </h1>
           <P>
-            One riddle, four answers, only one of them right. 150 original
-            riddles shuffled into a fresh deck every run — solve one for 100
-            points, miss one and the right answer shows itself before the
-            next riddle arrives. No timer, no lives, no daily lock: the run
-            ends only when you say so.
+            Riddle is an unlimited brain-teaser game: 150 original riddles in a
+            shuffled deck, four answers each and only one right,{" "}
+            <strong>100 points for every correct answer</strong>. A wrong pick costs
+            nothing but the points — the right answer lights up and the next riddle
+            arrives. No timer, no lives, no daily lock: the run ends only when you
+            say so.
           </P>
         </header>
 
@@ -104,7 +101,10 @@ export default function RiddlePage() {
         </P>
         <P>
           The deck holds 150 original riddles, written for this game rather
-          than copied from riddle lists. Each run shuffles them into a new
+          than copied from riddle lists, and it mixes five kinds of trick:
+          words doing double duty, letters hiding in plain sight, impossible
+          premises, counting puzzles, and body-part riddles like a clock&apos;s
+          hands or a shoe&apos;s tongue. Each run shuffles them into a new
           order, and no riddle repeats until you have seen all 150 — so a
           long run keeps feeling fresh, and a short run never shows you the
           same riddle twice. Below the game you will find the full rules, the
@@ -117,8 +117,8 @@ export default function RiddlePage() {
         <P>A run lasts as long as you want it to — two minutes or two hundred riddles. Here is the whole flow:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
-            <strong className="text-ink">1. Read the riddle.</strong>{" "}
-            It sits at the top of the card. Read it twice — the wording is
+            <strong className="text-ink">1. Read the card.</strong>{" "}
+            The riddle sits at the top of the card. Read it twice — the wording is
             the whole puzzle, and the clue you need is usually in the word
             you skimmed past.
           </li>
@@ -136,7 +136,7 @@ export default function RiddlePage() {
           </li>
           <li>
             <strong className="text-ink">4. Keep going.</strong>{" "}
-            The next riddle arrives by itself after a short pause. There is no
+            The next one arrives by itself after a short pause. There is no
             timer and no limit — play ten riddles or a hundred.
           </li>
           <li>
@@ -169,7 +169,8 @@ export default function RiddlePage() {
           deck would be worth 15,000 points — but nobody is expected to play
           one run that long. The number that matters is your correct count
           against your answered count, which the results screen shows next to
-          your score.
+          your score. Most rival riddle games cap you at thirty riddles or
+          three lives; here the only limit is how long you want to keep playing.
         </P>
 
         {/* tips */}
@@ -177,7 +178,7 @@ export default function RiddlePage() {
         <Tips
           items={[
             {
-              title: "Read the riddle twice before looking at the answers",
+              title: "Read it twice before looking at the answers",
               body: "The answers are designed to pull you toward the obvious reading. A second slow read of the riddle usually shows which word the obvious reading ignores — and that word is the clue.",
             },
             {
@@ -185,8 +186,8 @@ export default function RiddlePage() {
               body: "Riddles hide in ordinary words doing double duty: a needle's eye, a river's mouth, a table's legs. If a word in the riddle also names a part of something else, that something else is probably the answer.",
             },
             {
-              title: "Ask what the riddle rules out, not what it suggests",
-              body: "Four options, one answer. Cross out the three that break even one word of the riddle — a piano has keys but opens no doors, a clock has hands but no arms — and the survivor is usually right.",
+              title: "Run the elimination ladder",
+              body: "Four options, one answer. Cross out the three that break even one word of the riddle — a piano has keys but opens no doors, a clock has hands but no arms — and the survivor is usually right. Elimination beats guessing, because it uses the riddle instead of your first hunch.",
             },
             {
               title: "Watch for letter riddles",

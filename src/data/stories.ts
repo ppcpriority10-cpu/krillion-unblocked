@@ -35,27 +35,27 @@ export const STORIES: Story[] = [
     tag: "Guides",
     relatedGame: "krillion-unblocked",
     excerpt:
-      "Seven prompts, 25 seconds each and one rule that changes everything: the obvious answer is the worst answer. Here is exactly how a dive works.",
+      "Seven prompts, 25 seconds each, and one rule that changes everything: the obvious answer is the worst answer. Here is exactly how a dive works.",
     blocks: [
       {
         type: "p",
-        text: "Krillion Unblocked looks like a simple quiz until the first score lands. You type 'apple' for \"Name a fruit\" and climb barely off the seabed; someone types 'quince' and rockets past you. That single twist — obvious answers are nearly worthless, rare answers are gold — is the whole game, and it is easier to love than to master. This guide walks through every rule, every tier and exactly how the depth meter turns points into metres, so nothing on the result screen surprises you.",
+        text: "Krillion Unblocked is a daily trivia game with the scoring turned upside down: seven open prompts, 25 seconds for each one, and points for the answer almost nobody else gives. Type the first thing that comes to mind and you score 10; type the answer only a handful of players reach and you score 100. This guide is the full rulebook — the timer, the six tiers, the depth meter, Daily versus Unlimited, and what the result screen does and does not reveal.",
       },
       { type: "h2", text: "The rules in five steps" },
       {
         type: "ol",
         items: [
-          "A daily dive gives you seven prompts, always the same seven for everyone on that calendar day. They appear one at a time, and you never know what number eight would have been — there is no number eight.",
-          "For each prompt you type one single answer. Not a list, not a sentence, one answer. \"Name a fruit\" wants a fruit, not a fruit salad.",
-          "You have 25 seconds per prompt. A timer ring drains around the prompt card while you think; if time runs out the prompt scores zero and the game moves on. The timer stops the moment you submit, so a fast confident answer never gets punished for being fast.",
-          "Your answer is scored against the site's answer bank: a survey-style list where every accepted answer carries a popularity score from 1 (almost nobody says it) to 100 (the word that jumps to everyone's mind). Plurals and small spelling variations are forgiven — 'tomatoes' and 'tomato' are the same answer.",
-          "One attempt per day. Finish or fail, your seven answers are locked in, the result screen takes over, and the next dive waits at midnight. There are no retries, which is precisely why every submit feels enormous.",
+          "A daily dive deals seven prompts, the same seven for everyone playing that day, one at a time. There is no eighth prompt and no choosing your categories — the day decides.",
+          "For each prompt you type one single answer: a word or a short phrase, not a list and not a sentence. A prompt that asks you to name a fruit wants one fruit.",
+          "You have 25 seconds per prompt. The timer stops the moment you submit, so a fast, confident answer is never punished for being fast. If the clock runs out, the prompt scores zero and the game moves on.",
+          "Your answer is scored against the site's answer bank, where every accepted answer carries a popularity score from 1 (almost nobody says it) to 100 (the word that jumps to everyone's mind). Plurals and small spelling slips are forgiven — tomato and tomatoes count as the same answer.",
+          "One attempt per day. Finished or not, today's seven answers are locked in, the result screen takes over, and the next dive waits until your local midnight. That single-attempt rule is what makes every submit feel enormous.",
         ],
       },
       { type: "h2", text: "How the scoring tiers work" },
       {
         type: "p",
-        text: "Every accepted answer maps to one of six tiers, decided purely by how common the answer is in the bank. The game never tells you which answers exist, so the tiers are your only feedback — and your only map for tomorrow. Here is the full table, exactly as the game scores it:",
+        text: "Every accepted answer lands in one of six tiers, decided purely by how common it is in the bank. The game never shows you the answer list, so the tiers are your only feedback — and your only map for tomorrow. Here is the full table, exactly as the game scores it:",
       },
       {
         type: "table",
@@ -72,16 +72,21 @@ export const STORIES: Story[] = [
       },
       {
         type: "p",
-        text: "Two details worth burning into memory. First, 'Too Clever' is the tier that stings: it means your answer was on the board but far more popular than you judged it to be. Second, a 'No Catch' scores zero but still counts as your answer — there is no penalty system beyond the zero, so a brave wrong guess and a blank screen cost the same.",
+        text: "Two details are worth burning into memory. First, Too Clever is the tier that stings: it means your answer was on the board but far more popular than you judged it to be. Second, a No Catch scores zero but carries no extra penalty — a brave wrong guess and a blank screen cost exactly the same, so there is never a reason to leave a prompt empty if you have any plausible answer.",
       },
       {
         type: "p",
-        text: "Points then convert straight into depth: every point is ten metres. A perfect seven answers of \"One in a Krillion\" scores 700 points and reaches the floor at 7,000 metres, which is where the game's name lives — an answer so rare it is one in a krillion. Most good daily dives land somewhere between 1,500 and 4,500 metres, and the animated depth meter fills as your total climbs, so you always know whether you are drifting in the sunlight zone or brushing the trench.",
+        text: "Points convert straight into depth at ten metres per point. Seven perfect answers score 700 points and reach the floor at 7,000 metres — the depth the game's name points at. Most good daily dives land somewhere between 1,500 and 4,500 metres, and the animated depth meter fills as your total climbs, so you always know whether you are drifting in the sunlight or brushing the trench.",
       },
       { type: "h2", text: "Daily mode versus Unlimited" },
       {
         type: "p",
-        text: "The main page at /krillion-unblocked is the Daily: shared prompts, one attempt, a streak that grows when you show up on consecutive days. Unlimited mode, at /unlimited, uses the same answer bank but feeds you prompt after prompt with no daily lock and no shared puzzle. It is the practice ground: no stakes, no streak on the line, just reps for your rarity instinct. Most players warm up in Unlimited in the morning and take their real dive later in the day.",
+        text: "The main page is the Daily: shared prompts, one attempt, a streak that grows when you show up on consecutive days. Unlimited mode uses the same answer bank but feeds you prompt after prompt with no daily lock and no shared puzzle. It is the practice ground — no stakes, no streak on the line, just reps for your rarity instinct. Most players warm up in Unlimited in the morning and take their real dive later in the day.",
+      },
+      { type: "h2", text: "A simple plan for the 25-second clock" },
+      {
+        type: "p",
+        text: "The clock is generous if you split it on purpose. Spend the first few seconds parking a safe answer in your head — the obvious one, your insurance. Spend the middle of the clock hunting one step sideways from it: a smaller member of the same family, a regional version, an older name. If nothing better arrives by the last five seconds, type the safe answer and bank the points. The players who score zero are almost never the ones who knew too little; they are the ones who spent twenty seconds chasing a perfect answer and left themselves no time to submit a good one.",
       },
       { type: "h2", text: "The result screen and the spoiler rule" },
       {
@@ -101,7 +106,7 @@ export const STORIES: Story[] = [
       },
       {
         type: "p",
-        text: "That is the complete rulebook. When you can explain the tier table from memory, you are ready for the real skill: guessing rarity before the badge tells you. The full rules hub collects this page alongside every other game on the site, and if you want the same seven prompts played backwards, Noillirk awaits — there, the most obvious answer on the board is suddenly the best one.",
+        text: "That is the complete rulebook. Once you can explain the tier table from memory, the real skill begins: guessing rarity before the badge tells you. The full rules hub collects this page alongside every other game on the site, and if you want the same seven prompts played backwards, Noillirk awaits — there, the most obvious answer on the board is suddenly the best one.",
       },
     ],
   },
@@ -119,31 +124,38 @@ export const STORIES: Story[] = [
     blocks: [
       {
         type: "p",
-        text: "Every daily game on Krillion Unblocked is built around one quiet fact: the puzzle changes at midnight where you are. Not at a server's midnight, not at a fixed hour broadcast from headquarters — at midnight on the device in your hand. That design choice shapes everything from when you can take your dive to how your streak survives a holiday, so this page spells it out completely.",
+        text: "Every daily game on Krillion Unblocked resets at midnight in your own time zone — the midnight on the device in your hand, not a server's midnight and not a fixed hour announced from somewhere else. That one choice shapes when you can take your dive, how your streak survives a holiday, and why a friend overseas is sometimes playing a completely different puzzle. This page spells it out completely.",
       },
       { type: "h2", text: "Your local midnight is the finish line" },
       {
         type: "p",
-        text: "Open the daily at 11:58 in the evening and you get today's puzzle; take your dive at 00:01 and you get tomorrow's. There is no grace period and no overlap — the date on the result screen is the date your device believes it is. The countdown you see after finishing ticks down to the next local midnight, and when it hits zero the new prompts are already waiting. If you have ever wondered why a friend in another country is excited about 'a completely different puzzle', this is why: for a few hours each day, you are literally playing different questions.",
+        text: "Open the daily at 11:58 in the evening and you get today's puzzle; open it at 00:01 and you get tomorrow's. There is no grace period and no overlap — the date on the result screen is the date your device believes it is. The countdown you see after finishing ticks down to the next local midnight, and when it hits zero the new prompts are already waiting. If a friend in another country is excited about a completely different puzzle, this is why: for a few hours each day, you are literally playing different questions.",
       },
-      { type: "h2", text: "Why the game uses your own clock" },
+      { type: "h2", text: "Reset times around the world" },
       {
         type: "p",
-        text: "A daily puzzle is a shared experience, and the cleanest way to share it fairly across the whole planet is to let everyone's own day contain exactly one copy of it. A single global reset time would hand midnight-adjacent time zones a fresh puzzle in the middle of their afternoon and a stale one at breakfast. Local resets keep the ritual where it belongs: one dive per day, ending when your day does. The site stores nothing about you on a server — your streak, your scores and the day you last played live in your browser's own storage, which is also why the game keeps working with no account and no sign-in.",
+        text: "Because the reset follows your own clock, the local time is the same everywhere — midnight — even though the moment is different. The table below shows what that means in practice:",
       },
-      { type: "h2", text: "Examples around the world" },
       {
-        type: "ul",
-        items: [
-          "In New York, the dive ends at 12:00 a.m. Eastern — results lock and November's puzzle becomes October's history.",
-          "In London, the same roll-over happens at 12:00 a.m. GMT, five hours after New York's.",
-          "In Tokyo the puzzle turns at 12:00 a.m. JST, fourteen hours ahead of London — Tokyo players meet each new day first.",
-          "In Sydney, midnight lands in the middle of a European afternoon, which is why Australian friends always seem to be talking about tomorrow's puzzle.",
+        type: "table",
+        headers: ["Where you are", "Your daily resets at", "What changes"],
+        rows: [
+          ["New York", "12:00 a.m. Eastern", "Nothing — your midnight is the reset"],
+          ["London", "12:00 a.m. local time", "Nothing — your midnight is the reset"],
+          ["Paris", "12:00 a.m. local time", "Nothing — your midnight is the reset"],
+          ["Karachi", "12:00 a.m. PKT", "Nothing — your midnight is the reset"],
+          ["Tokyo", "12:00 a.m. JST", "Nothing — your midnight is the reset"],
+          ["Sydney", "12:00 a.m. local time", "Nothing — your midnight is the reset"],
         ],
       },
       {
         type: "p",
-        text: "Notice the pattern: nowhere in that list does the site pick a special time for anyone. Whatever your device's date and time settings say, the game obeys them. If you fly from London to Los Angeles, your unfinished day simply becomes longer — the reset follows you.",
+        text: "Compare that with the official Krillion game at krillion.io, which resets once for everyone at midnight Eastern Time — 5:00 a.m. in London, 10:30 a.m. in Karachi, 2:00 p.m. in Tokyo. Our site is independent of krillion.io and runs its own clock: yours. The trade-off is honest — players in different time zones are not always on the same puzzle — and the benefit is that the daily ritual always lands at the end of your day, never in the middle of it.",
+      },
+      { type: "h2", text: "Why the game uses your own clock" },
+      {
+        type: "p",
+        text: "A daily puzzle is a shared experience, and the cleanest way to share it fairly across the whole planet is to let everyone's own day contain exactly one copy of it. A single global reset time would hand some time zones a fresh puzzle in the middle of their afternoon and a stale one at breakfast. Local resets keep the ritual where it belongs: one dive per day, ending when your day does. The site stores nothing about you on a server — your streak, your scores and the day you last played live in your browser's own storage, which is also why the game keeps working with no account and no sign-in.",
       },
       { type: "h2", text: "Streaks and the midnight race" },
       {
@@ -188,15 +200,15 @@ export const STORIES: Story[] = [
       {
         type: "ol",
         items: [
-          "Distrust your first thought — it is everyone's first thought. The whole game is built on the fact that 'banana' arrives in under a second. When a prompt lands, let the obvious answer appear, name it silently, and then deliberately go one level stranger. You are not looking for the answer to the question; you are looking for the answer to 'what would almost nobody say here?'",
-          "Trade species for varieties. The crowd names categories; deep divers name members. 'Apple' is Plankton territory, 'Granny Smith' would be mid-table if it landed, and heritage varieties are the real hunt. This one mental move — from category to specific example — is the single most reliable depth-gainer in the game.",
-          "Shop in other cuisines. The biggest free source of rare answers is a food culture that is not yours. Fruit prompts yield loquat, rambutan and feijoa; bread prompts yield lavash and injera. If your pantry has one aisle you never visit, that aisle is a Deep Cut farm.",
-          "Borrow a scientist's vocabulary. The crowd says 'big cat'; the diver says 'ocelot'. The crowd says 'spider'; the diver says 'harvestman'. Field-guide nouns are rarely anyone's first answer, and prompts about animals, plants and weather are where a few technical words pay for themselves across dozens of puzzles.",
-          "Mine specific places and brands-free objects. 'Name something you take to the beach' invites generic beach gear, but a specific region's picnic — a stelze in Austria, a hamper with scotch eggs — reads as rare because it is anchored somewhere real. Concrete nouns beat abstract ones almost every time.",
-          "Respect the Too Clever trap. The tier between Rare and Plankton exists because half of all mistakes are answers that feel obscure but are secretly beloved — 'pomegranate' feels exotic and still sits mid-table. When you are proud of an answer, run the crowd check: picture a hundred people, count who says it. If more than half raise a hand, go stranger.",
-          "Know when Plankton is a win. Ten points beat zero, always. If the timer is draining and all you have is a No Catch-risk hunch, submit the safe on-board answer instead of an invented one. Champions are not built on glory answers; they are built on never donating a prompt to the void.",
-          "Use the 5-second scan on multi-part prompts. 'Name something with wings' has whole families of answers: birds, aircraft, insects, mythology, objects. Before committing, sweep the families once — most players tunnel into the first family they touch, which is exactly why the third family you think of is usually a tier deeper.",
-          "Watch your own patterns and break them. After a week of dailies you will notice your default flavour of weird — maybe you always go botanical, or always obscure-cuisine. The answer bank averages everyone's instincts, not yours, so your personal rut is a personal ceiling. Rotate your starting families deliberately: day one lead with geography, day two with tools, day three with old words.",
+          "Bank a safe answer first, then hunt. The moment a prompt lands, name the obvious answer to yourself and keep it as insurance. It is your fallback: if nothing better comes, typing it in the last few seconds still beats a zero. Good play is not gambling everything on a rare guess — it is hunting from safety.",
+          "Distrust your first thought — it is everyone's first thought. The whole game is built on the fact that the first answer arrives in under a second. When a prompt lands, let the obvious answer appear, name it silently, and then deliberately go one level stranger. You are not looking for the answer to the question; you are looking for the answer to what would almost nobody say here?",
+          "Go one step sideways, not ten steps away. Rare answers usually sit near the obvious one, not far from it. Think of the second-largest, the older one, the regional one, the one from a different decade. If the prompt is a list you could recite, skip the first three items you would say out loud and start from the fourth.",
+          "Trade categories for members. The crowd names categories; deep divers name members. Apple is Plankton territory, while a named variety of apple is a different game entirely. This one mental move — from the general word to a specific example of it — is the single most reliable depth-gainer in the game.",
+          "Shop in other cuisines. The biggest free source of rare answers is a food culture that is not yours. Fruit prompts yield rambutan, loquat and feijoa; bread prompts yield lavash and injera. If your pantry has one aisle you never visit, that aisle is a Deep Cut farm.",
+          "Borrow a field guide's vocabulary. The crowd says big cat; the diver says ocelot. The crowd says spider; the diver says harvestman. Technical nouns are rarely anyone's first answer, and prompts about animals, plants and weather are where a few precise words pay for themselves across dozens of puzzles.",
+          "Respect the Too Clever trap. The tier between Rare and Plankton exists because half of all mistakes are answers that feel obscure but are secretly beloved — a fruit that feels exotic can still sit mid-table. When you are proud of an answer, run the crowd check: picture a hundred people, count who says it. If more than half raise a hand, go stranger.",
+          "Know when Plankton is a win. Ten points beat zero, always. If the timer is draining and all you have is a safe on-board answer, submit it instead of an invented one. Champions are not built on glory answers; they are built on never donating a prompt to the void.",
+          "Use your own life as an edge. A place you have lived, a subject you studied, a hobby or a job gives you answers that are ordinary to you and uncommon to most players. When a prompt touches one of those areas, trust it and reach for the specific example instead of the textbook one.",
           "Practise in Unlimited, then go dive. Unlimited exists so the daily can stay precious. Twenty prompts in Unlimited, keeping a mental tally of your tier colours, will do more for tomorrow's dive than any list of tips — including this one. The goal is not to memorise answers; it is to calibrate your rarity sense until the badge on the reveal screen stops surprising you.",
         ],
       },
@@ -253,12 +265,21 @@ export const STORIES: Story[] = [
       },
       {
         type: "p",
-        text: "Notice the trap: the tiers that feel like failures in Krillion are the trophies here. A 'One in a Krillion' answer — the rarest thing in the bank — is worth only 10 points in Noillirk, because you outsmarted the crowd when the game wanted you to join it. And a No Catch still scores zero in both games: an answer nobody in the bank said is worthless either way, so wild guesses are punished in the mirror just as they are in the dive.",
+        text: "Notice the trap: the tiers that feel like failures in Krillion are the trophies here. A One in a Krillion answer — the rarest thing in the bank — is worth only 10 points in Noillirk, because you outsmarted the crowd when the game wanted you to join it. And a No Catch still scores zero in both games: an answer nobody in the bank said is worthless either way, so wild guesses are punished in the mirror just as they are in the dive.",
       },
       { type: "h2", text: "How to think like the crowd" },
       {
         type: "p",
         text: "Playing Noillirk well means turning off the rarity instinct Krillion trains into you. When a prompt lands, do not reach for the strange answer — reach for the first answer. Picture a hundred people in a room, all asked the same question at the same moment, and type the word you can hear the whole room saying at once. The best Noillirk players are not the most knowledgeable; they are the most honest about what ordinary brains do first. If an answer feels too obvious to be worth typing, it is probably worth 100 points.",
+      },
+      { type: "h2", text: "Three habits for the mirror game" },
+      {
+        type: "ul",
+        items: [
+          "Say your first thought and stop there. The answer that pops into your head instantly is usually everyone's. Overthinking pushes you towards rare picks that score 10 or 15.",
+          "Pick the most famous member of the category, not the interesting one. For a capital city, the famous answer wins; the charming small capital loses.",
+          "Do not burn the clock hunting for depth. A quick, correct, common answer beats a clever one you never finished typing — and in Noillirk there is no depth to hunt for anyway.",
+        ],
       },
       { type: "h2", text: "Noillirk versus Krillion, side by side" },
       {
@@ -308,7 +329,7 @@ export const STORIES: Story[] = [
       { type: "h2", text: "Points become metres" },
       {
         type: "p",
-        text: "Every point you score is worth ten metres of height. The tiers pay exactly what they pay in Krillion — a 'One in a Krillion' answer is 100 points, a 'Deep Cut' is 85, 'Rare' is 60, 'Schooler' is 30, 'Too Clever' is 15 and 'Plankton' is 10 — so the height table writes itself:",
+        text: "Every point you score is worth ten metres of height. The tiers pay exactly what they pay in Krillion — a One in a Krillion answer is 100 points, a Deep Cut is 85, Rare is 60, Schooler is 30, Too Clever is 15 and Plankton is 10 — so the height table writes itself:",
       },
       {
         type: "table",
@@ -361,19 +382,40 @@ export const STORIES: Story[] = [
         items: [
           "The grid is the same for everyone on the same day, so your score is directly comparable with any friend who plays today.",
           "Words must be at least 3 letters long. Shorter attempts are rejected with a clear message.",
-          "Letters must connect — each new letter has to touch the previous one, including diagonally. You cannot jump across the grid.",
+          "Letters must connect — each new letter has to touch the previous one, including diagonally. You cannot jump across the grid, and no tile can be used twice in one word.",
           "A word counts once. Submitting a word you already found is rejected, so there is no farming the same easy word twice.",
-          "Only real words count. An invented string is rejected, even if the letters connect perfectly.",
-          "Longer words score more than shorter ones, so a seven-letter find is worth far more than two three-letter ones.",
+          "Only real words count, checked against a built-in dictionary of over 12,000 common English words. An invented string is rejected, even if the letters connect perfectly.",
+          "The Qu tile counts as its two letters, so a five-tile path can spell a six-letter word.",
         ],
+      },
+      { type: "h2", text: "How scoring rewards length" },
+      {
+        type: "p",
+        text: "Points grow faster than word length — one long find is worth a fistful of short ones. That single fact decides how you should play:",
+      },
+      {
+        type: "table",
+        headers: ["Word length", "Points", "Worth as many as"],
+        rows: [
+          ["3 letters", "1", "One 3-letter word"],
+          ["4 letters", "2", "Two 3-letter words"],
+          ["5 letters", "4", "Four 3-letter words"],
+          ["6 letters", "7", "Seven 3-letter words"],
+          ["7 letters", "11", "Eleven 3-letter words"],
+          ["8+ letters", "15", "Fifteen 3-letter words"],
+        ],
+      },
+      {
+        type: "p",
+        text: "A seven-letter find pays eleven times what a three-letter find pays, so extending a word you already have is almost always better than starting a new short one. The game descends from Boggle, the 1970s letter-dice game by Allan Turoff — same 4×4 tray, same connected-letter rule — with the dictionary check done instantly instead of by hand.",
       },
       { type: "h2", text: "Five habits that find more words" },
       {
         type: "ol",
         items: [
-          "Scan for common endings first. Letter pairs like -ING, -ED, -ER, -TION and -LY hide inside grids constantly, and spotting the ending first lets you work backwards to the stem. A grid with an I, N and G touching is a word factory.",
+          "Grow a word instead of restarting it. Find a stem, then check for a longer version of the same word before moving on: STAR can become STARS, STARE, STARED or STARING, and each version scores on its own. English builds words from stems and endings, and one productive cluster can yield a whole family.",
+          "Scan for common endings first. Letter groups like -ING, -ED, -ER, -TION and -LY hide inside grids constantly, and spotting the ending first lets you work backwards to the stem. A grid with an I, N and G touching is a word factory.",
           "Hunt the vowels, then the consonants around them. Every word needs a vowel, so start from each vowel on the grid and read the letters touching it in every direction. Words radiate out from vowels.",
-          "Work the corners and edges last, not first. The middle of the grid has the most neighbours, so the densest word clusters live there. Corners have only three neighbours and rarely start a word — check them once, then leave them.",
           "Bank the short words early, then chase length. Three- and four-letter words are quick wins that build your score and, more importantly, teach you which letter clusters are productive. When the easy words dry up, return to the clusters that already paid off and look for longer versions of the same stems.",
           "Watch the clock in thirds. The first 30 seconds are for scanning and banking; the middle 30 are for the longest words you can build; the last 30 are for one more sweep of the clusters you already know work. Panicking in the final seconds finds nothing — a calm last sweep usually finds one more word.",
         ],
@@ -416,20 +458,34 @@ export const STORIES: Story[] = [
           "The result screen shows the per-question breakdown and your total out of 500.",
         ],
       },
+      { type: "h2", text: "The Fermi method, in four moves" },
+      {
+        type: "p",
+        text: "This kind of guessing has a name: Fermi estimation, after the physicist Enrico Fermi, who famously estimated the power of the first atomic test from scraps of paper dropped in the blast. The method is four moves, and it works on almost any question the game asks:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Break the unknown into factors you can estimate. How many piano tuners are in a city? That is (pianos in the city) divided by (pianos one tuner services in a year) — two smaller problems instead of one impossible one.",
+          "Anchor every factor to something you know. A city of three million people, about three people per household, one piano in twenty homes — each factor is a rough number you can defend, not a guess from thin air.",
+          "Round hard and multiply through. If your inputs could each be 50% off, computing to three decimal places is false precision. One significant figure per factor is enough — the errors partly cancel, and the product usually lands far closer than any single input.",
+          "Sanity-check the size of the number, not the digits. Before submitting, ask whether the answer belongs in the tens, the hundreds, the thousands or the millions. Getting the power of ten right is half the points; the exact digits are the other half.",
+        ],
+      },
       { type: "h2", text: "Four estimation habits" },
       {
         type: "ol",
         items: [
           "Anchor, then adjust. Never guess from nothing. Start from a number you do know — the height of a house, the population of your own city, the length of a football field — and adjust from there. An anchored guess is almost always closer than a number pulled from thin air.",
           "Think in orders of magnitude first. Before choosing a number, decide whether the answer is in the tens, hundreds, thousands or millions. Getting the size of the number right is half the points; the exact digits are the other half.",
-          "Use the halving trick for big unknowns. If you genuinely have no idea whether something is 100 or 10,000, guess the geometric middle — around 1,000 — rather than the arithmetic middle. Estimation errors multiply, so the middle of a range on a multiplying scale is the safest landing spot.",
+          "Use the geometric middle for big unknowns. If you genuinely have no idea whether something is 100 or 10,000, guess around 1,000 rather than the arithmetic middle of 5,050. Estimation errors multiply, so the middle of a range on a multiplying scale is the safest landing spot.",
           "Sanity-check the direction, not just the number. Before submitting, ask: could the real answer be bigger than this, or smaller? Most estimation mistakes are not small misses — they are guesses in the wrong direction entirely, like guessing a river is shorter than a road. A five-second direction check saves more points than any amount of precision.",
         ],
       },
       { type: "h2", text: "What the verdicts teach you" },
       {
         type: "p",
-        text: "The per-question verdict is the real lesson of the game. If your guesses keep landing 'too high', your anchors are too generous; if they keep landing 'too low', you are underestimating scale. After a week of dailies you will see your own bias in the verdicts — and correcting a bias is worth more than any single lucky guess. The players with the highest averages are not the ones who know the most facts; they are the ones who learned which way they usually miss, and adjusted.",
+        text: "The per-question verdict is the real lesson of the game. If your guesses keep landing too high, your anchors are too generous; if they keep landing too low, you are underestimating scale. After a week of dailies you will see your own bias in the verdicts — and correcting a bias is worth more than any single lucky guess. The players with the highest averages are not the ones who know the most facts; they are the ones who learned which way they usually miss, and adjusted.",
       },
     ],
   },
@@ -460,13 +516,18 @@ export const STORIES: Story[] = [
           "After a round is scored you can see the target's hex value alongside your guess, so you can compare numbers as well as eyes.",
         ],
       },
+      { type: "h2", text: "Why colour memory is hard" },
+      {
+        type: "p",
+        text: "Humans are excellent at recognising colours and surprisingly poor at remembering them. Put two colours side by side and you can tell apart the tiniest difference — but ask someone to recall the same colour from memory and what comes back is a category, not a value: a green that leans blue, a red that was fairly dark. Memory also drifts toward the typical version of a colour, so greens come back greener and everything comes back a little brighter than it was. The whole game is fought against that drift.",
+      },
       { type: "h2", text: "Five ways to hold a colour in your head" },
       {
         type: "ol",
         items: [
-          "Name it in words the moment it appears. 'Deep teal', 'dusty rose', 'mustard yellow' — a word is far stickier in memory than a raw sensation. The three seconds are for naming, not staring.",
+          "Name it in words the moment it appears. Deep teal, dusty rose, mustard yellow — a word is far stickier in memory than a raw sensation. The three seconds are for naming, not staring.",
           "Anchor it to a familiar object. That green is a lime, that blue is a summer sky at noon, that red is a post box. Objects carry colour memories your brain already owns; borrowing one is faster than building a new memory from scratch.",
-          "Split it into three channels. Ask yourself: how much red is in this? How much green? How much blue? A colour that is 'mostly red, a little green, almost no blue' is three small judgements instead of one impossible one — and each slider gets its own answer.",
+          "Split it into three channels. Ask yourself: how much red is in this? How much green? How much blue? A colour that is mostly red, a little green, almost no blue is three small judgements instead of one impossible one — and each slider gets its own answer.",
           "Judge warmth first, brightness second. Warm or cool is the easiest split to make in three seconds, and it halves the colour space instantly. Then decide light or dark. Only after those two splits should you fine-tune the exact hue.",
           "Use the sliders in the same order every round. Red, then green, then blue — always. A fixed routine means your hands stop thinking about the controls and start thinking about the colour, and the preview updates live as you drag, so you can watch your rebuild approach the memory.",
         ],
@@ -505,13 +566,18 @@ export const STORIES: Story[] = [
           "Sequence is unlimited play: no daily puzzle, no streak, just your best length in this browser.",
         ],
       },
+      { type: "h2", text: "Why round seven is the wall" },
+      {
+        type: "p",
+        text: "In a famous 1956 paper, the psychologist George Miller proposed that most people can hold about seven items, plus or minus two, in short-term memory. That is why most players stall around seven or eight flashes: the pattern has grown past what raw memory holds. The way past the wall is not to remember more items — it is to make each item bigger, so that twelve flashes fit into the same space as six.",
+      },
       { type: "h2", text: "Four memory techniques that actually work" },
       {
         type: "ol",
         items: [
-          "Chunk the pattern into groups. Nobody remembers twelve separate flashes; everybody remembers three groups of four. As the pattern plays, silently group it — blue-green, pink-gold, blue-pink — and recall the groups one at a time instead of the whole string.",
+          "Chunk the pattern into groups. Nobody remembers twelve separate flashes; everybody remembers three groups of four. As the pattern plays, silently group it — blue-green, pink-gold, blue-pink — and recall the groups one at a time instead of the whole string. This is exactly how people remember long phone numbers: not as ten digits, but as a few groups.",
           "Say the colours out loud as they flash. Speaking turns a visual memory into a spoken one, and two memories are harder to lose than one. Even whispering the colour names under your breath adds a full round or two to most players' best.",
-          "Feel the rhythm, not just the order. Patterns have a beat — a long-short-long shape that your body remembers even when your eyes forget. Tap along with the playback in your head and the rhythm carries the order with it.",
+          "Feel the rhythm, not just the order. Patterns have a beat — a long-short-long shape that your body remembers even when your eyes forget. Tap along with the playback in your head and the rhythm carries the order with it. Each pad also has its own tone, so the pattern can be heard as a short melody instead of a list.",
           "Anchor the start. The first three flashes are the ones you will forget first, because everything after them pushes them out. Lock the opening group in before the pattern gets long — repeat it to yourself once while the later flashes are still playing.",
         ],
       },
@@ -549,6 +615,11 @@ export const STORIES: Story[] = [
           "Unlimited modes never touch a streak. Practise as much as you like in Unlimited; only the daily counts.",
         ],
       },
+      { type: "h2", text: "Why streaks work on your brain" },
+      {
+        type: "p",
+        text: "Streaks run on loss aversion: behavioural economists found that people feel the pain of losing something roughly twice as intensely as the pleasure of gaining something of equal value. A 47-day streak stops being a number and starts feeling like an asset you already own, so breaking it registers as a loss. Duolingo built its whole retention strategy on that wiring, and daily puzzle games rely on the same mechanism. The streak is not the reward; it is the guardrail that makes the daily habit enforce itself.",
+      },
       { type: "h2", text: "What breaks a streak" },
       {
         type: "p",
@@ -558,8 +629,8 @@ export const STORIES: Story[] = [
       {
         type: "ol",
         items: [
-          "Play at the same time every day. A fixed slot — breakfast, the commute, the last ten minutes before bed — turns the daily into a habit instead of a decision, and habits do not get forgotten.",
-          "Play before midnight, not after it. The reset is your local midnight, and an unfinished puzzle cannot be saved for the morning. If midnight is close and you have not played, take the dive now: a rushed Plankton still protects a streak.",
+          "Play at the same time every day. A fixed slot — breakfast, the commute, the last ten minutes before bed — turns the daily into a habit instead of a decision, and habits do not get forgotten. This is habit stacking: attach the game to something you already do every day, and you stop relying on memory or motivation entirely.",
+          "Play in the morning, not at night. Streak breaks cluster around late-evening forgetfulness, exhaustion, or falling asleep before finishing. Morning play removes a whole category of failure: you cannot forget at 11 p.m. what you already did at 8 a.m.",
           "Keep one browser for your games. Your streak lives in the browser you played in. If you sometimes play on your phone and sometimes on your laptop, pick one as your home for the dailies and keep the other for Unlimited practice.",
         ],
       },
@@ -596,6 +667,11 @@ export const STORIES: Story[] = [
         type: "p",
         text: "Every game on the site has a share box, and every share is deliberately spoiler-free: coloured squares for your tiers and your score, never a single answer. That design is what makes the daily a group activity. Post your result in the family chat and nobody's puzzle is ruined — they will know you hit a Deep Cut on prompt four and a No Catch on prompt six, and that is all they will know. The same share can go to WhatsApp in one tap, or be saved as an image. If you play with friends, agree on one rule before anyone shares: scores first, answers never — the puzzle is only fair while nobody has seen it.",
       },
+      { type: "h2", text: "Run a weekly league, on paper" },
+      {
+        type: "p",
+        text: "One day's dive is mostly luck; a week's worth of scores shows who really reads the crowd. The simplest league needs nothing but a group chat and a notebook: each day, first place takes 3 points, second takes 2, third takes 1, and everyone who played takes part. Add the week up on Sunday. The same 3-2-1 shape works for every game on the site, and because everyone pastes the same spoiler-free share text, nobody's puzzle is ruined by seeing the board early.",
+      },
       { type: "h2", text: "The daily as a family ritual" },
       {
         type: "ul",
@@ -603,7 +679,7 @@ export const STORIES: Story[] = [
           "Pick one game as the family game. Krillion is the natural choice — seven prompts, one shared puzzle, and a result everyone can compare.",
           "Play at the same time if you can, or compare results at dinner. The conversation is the point: defending an answer you were sure about is half the fun.",
           "Let younger players use relaxed mode. The timer is the hardest part of the game for a new player; with it off, the game becomes a thinking game instead of a racing game.",
-          "Keep a weekly tally, not a daily one. One day's dive is mostly luck; a week's worth of scores shows who really reads the crowd. The best-of-the-week display on the stats page does exactly this for a single device.",
+          "Keep a weekly tally, not a daily one. One day's dive is mostly luck; a week's worth of scores shows who really reads the crowd.",
           "Use the games as a classroom warm-up. A daily puzzle takes five minutes, needs no account and nothing to set up, and starts a real discussion about how people think — which is why teachers run it as a warm-up with a class.",
         ],
       },

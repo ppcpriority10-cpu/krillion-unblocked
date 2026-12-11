@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is Krillion Unblocked?",
-    a: "A collection of twenty original free browser games built around daily puzzles: Krillion (rare answers win), Noillirk (common answers win), Krillion City (rare answers win, climb the skyline), plus Word Hunt, What's Your Guess?, Colour Memory, Sequence and thirteen more. Everything runs in your browser — no install, no account, no cost.",
+    a: "A collection of twenty original free browser games built around daily puzzles: Krillion, where rare answers win; Noillirk, where common answers win; and Krillion City, where rare answers climb a skyline — plus Word Hunt, What's Your Guess?, Colour Memory, Sequence and thirteen more. Everything runs in your browser: no install, no account, no cost.",
   },
   {
     q: "Is Krillion Unblocked the official Krillion game?",
@@ -46,19 +46,19 @@ const FAQS = [
   },
   {
     q: "Is it really free? What's the catch?",
-    a: "It is really free. The site is designed to be supported later by the clearly-labelled advertising slots you can see at the bottom of pages — right now they are empty placeholders. There is no paywall, no premium tier and no account system.",
+    a: "It is really free. There is no paywall, no premium tier and no account system, and we never sell a second daily attempt. The site is designed to be supported later by the clearly-labelled advertising slots you can see at the bottom of pages — right now they are empty placeholders.",
   },
   {
     q: "Do I need to create an account?",
-    a: "No. There is no login anywhere on the site. Your scores, streaks and settings are stored in your browser's local storage, which also means clearing your browser data clears your history.",
+    a: "No. There is no login anywhere on the site. Your scores, streaks and settings are stored in your browser's local storage, which also means clearing your browser data clears your history — and a streak built on your phone does not appear on your laptop.",
   },
   {
     q: "When exactly do the daily games reset?",
-    a: "At midnight in your own local time zone, according to your device's clock. A finished daily shows a live countdown to the next one. See our story on daily reset times for examples around the world.",
+    a: "At midnight in your own local time zone, according to your device's clock — not midnight in New York or London. A finished daily shows a live countdown to the next one, so you always know how long the wait is.",
   },
   {
     q: "Can I play yesterday's daily puzzle?",
-    a: "Yes — Krillion, Noillirk and Krillion City each have a Yesterday mode that replays yesterday's seven prompts with the same scoring. It is practice only: it never counts toward today's game, your streak or your daily record, so you can replay a missed day or retry yesterday's set as often as you like. Look for the 'Play yesterday's dive / climb' link under the game on each game page.",
+    a: "Yes — Krillion, Noillirk and Krillion City each have a Yesterday mode that replays yesterday's seven prompts with the same scoring. It is practice only: it never counts toward today's game, your streak or your daily record. Look for the 'Play yesterday's dive / climb' link under the game on each game page.",
   },
   {
     q: "How is my score calculated in Krillion?",
@@ -66,27 +66,31 @@ const FAQS = [
   },
   {
     q: "My obviously-correct answer scored zero. Why?",
-    a: "A 'No Catch' means the answer is not on our board for that prompt. The bank is built from survey-style answers — hundreds of them — but no board can hold everything. Plurals and light spelling variations are matched automatically.",
+    a: "A 'No Catch' means the answer is not on our board for that prompt. The bank is built from survey-style answers — hundreds of them — but no board can hold everything. Plurals and light spelling variations are matched automatically, so a zero usually means the answer itself is missing, not your spelling.",
+  },
+  {
+    q: "Why did my clever answer score only 15 points?",
+    a: "That is the Too Clever trap, and it catches almost everyone. Your first idea is the crowd's idea; your second idea — the clever dodge — is the idea a whole school of players had too. The points live one step further out: a specific, slightly sideways answer, like a small island capital instead of the famous one.",
   },
   {
     q: "Where is my data stored? Do you track me?",
-    a: "Everything lives in your browser's local storage on your own device. The site has no accounts, no analytics scripts, no third-party requests and no tracking of any kind. The full detail is in the Privacy Policy.",
+    a: "Everything lives in your browser's local storage on your own device. The site has no accounts, no analytics scripts, no third-party requests and no tracking of any kind. Clearing your browser data clears your history, and there is nothing stored anywhere else to recover it from. The full detail is in the Privacy Policy.",
   },
   {
     q: "Does the site work on phones and tablets?",
-    a: "Yes — every game is designed mobile-first with large touch targets, and everything works on any modern browser including school and library computers.",
+    a: "Yes — every game is designed mobile-first with large touch targets, and everything works on any modern browser including school and library computers. No download, no plug-in, no app store. The same daily puzzle loads identically on phone, tablet and desktop, so scores can be compared across devices.",
   },
   {
     q: "Is it really 'unblocked'? Can I play at school?",
-    a: "The name means the games are free to play instantly in a browser — nothing is downloaded and nothing is installed. Whether you may play on a given network depends on its rules, so always follow your school's or workplace's policies.",
+    a: "The name means the games are free to play instantly in a browser — nothing is downloaded and nothing is installed. Whether you may play on a given network depends on its rules, so always follow your school's or workplace's policies. No page here explains how to get around a filter.",
   },
   {
     q: "Can I suggest prompts, questions or features?",
-    a: "Please do — the games grow through suggestions. Write to us via the contact page with your prompt ideas (with a few example answers and how common you think they are) or any bug reports.",
+    a: "Please do — the games grow through suggestions. Write to us via the contact page with your prompt ideas (with a few example answers and how common you think they are) or any bug reports. Accepted answers are graded into a tier and added to the bank in a later update.",
   },
   {
     q: "How do streaks work exactly?",
-    a: "Finish the Krillion daily on consecutive calendar days — by your local clock — and the counter climbs. Miss a day and it resets to zero the next time you play. Playing at 11 PM one day and 8 AM the next counts as two consecutive days.",
+    a: "Finish the Krillion daily on consecutive calendar days — by your local clock — and the counter climbs. Miss a day and it resets to zero the next time you play. Playing at 11 PM one day and 8 AM the next counts as two consecutive days, because the date changed.",
   },
   {
     q: "Can I redo today's Krillion dive?",

@@ -29,13 +29,14 @@ export default function PrivacyPolicyPage() {
   return (
     <div className="ku-page-enter mx-auto max-w-3xl px-4 py-10">
       <h1 className="mt-4 ku-h1">Privacy Policy</h1>
-      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: November 1, 2026</p>
+      <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: December 11, 2026</p>
 
       <P>
         This Privacy Policy explains what information {SITE.name} (&ldquo;we&rdquo;, &ldquo;the
         site&rdquo;, &ldquo;{SITE.url}&rdquo;) collects when you visit and play our games. The
         short version: <strong>we do not collect personal information, we do not run
-        accounts, and we do not track you.</strong>
+        accounts, and we do not track you.</strong> The site is independent and is not
+        affiliated with krillion.io or any other game maker.
       </P>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">1. Information stored on your device</h2>
@@ -67,9 +68,10 @@ export default function PrivacyPolicyPage() {
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">4. Advertising</h2>
       <P>
         Pages contain clearly-labelled advertising placeholder areas. As of the date above,
-        these render nothing and load nothing. If advertising is introduced later, this
-        policy will be updated before that happens, and any ad technology would be subject to
-        its own providers&apos; policies. We will never load third-party ad scripts silently.
+        these render nothing and load nothing — no ad scripts run on the site today. If
+        advertising is introduced later, this policy will be updated before that happens, and
+        any ad technology would be subject to its own providers&apos; policies. We will never
+        load third-party ad scripts silently.
       </P>
 
       <h2 className="mt-10 border-b border-border pb-2 font-serif text-2xl font-bold">5. Children</h2>

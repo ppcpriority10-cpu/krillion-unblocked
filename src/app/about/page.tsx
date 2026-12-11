@@ -39,11 +39,13 @@ export default function AboutPage() {
 
       <div className="mt-6 max-w-3xl space-y-5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
         <P>
-          Krillion Unblocked started with a small annoyance: trivia games reward the people
-          who memorise facts, not the people who think interestingly. Knowing that a banana
-          is a fruit tells us nothing about you; knowing that your mind goes to quince when
-          everyone else is reaching for apples — that is a personality trait. The flagship
-          game was built to measure exactly that, and the rest of the site grew around it.
+          Krillion Unblocked started with a small annoyance: most trivia games reward the
+          people who memorise facts, not the people who think interestingly. Knowing that
+          a banana is a fruit tells us nothing about you; knowing that your mind goes to
+          quince when everyone else is reaching for apples — that is a personality trait.
+          The flagship game was built to measure exactly that, and the other nineteen
+          games grew around it, one idea at a time, over months of playing our own dailies
+          every morning before writing a line about them.
         </P>
         <P>
           The name is a quiet pun. A &ldquo;krillion&rdquo; is our invented unit for the
@@ -56,10 +58,11 @@ export default function AboutPage() {
           Behind the games sits one answer bank: 7,704 prompts, sorted into nine
           categories, with general knowledge the largest at 1,904 and food the smallest at
           430. Geography (1,536) and history (1,277) follow close behind, and animals,
-          music, movies, science and sports fill the middle of the table. The bank is ours
-          alone — built prompt by prompt, never scraped — and the site itself is
-          independent: no connection to the official Krillion game, no borrowed puzzles,
-          no borrowed art.
+          music, movies, science and sports fill the middle of the table. We publish those
+          exact counts because a bank you can count is a bank you can trust. The bank is
+          ours alone — built prompt by prompt, never scraped — and the site itself is
+          independent: no connection to the official Krillion game at krillion.io, no
+          borrowed puzzles, no borrowed art.
         </P>
       </div>
 
@@ -74,7 +77,8 @@ export default function AboutPage() {
           <strong className="text-foreground">Honest dailies.</strong> Everyone gets the same
           puzzle on the same calendar day, scored by the same rules, resetting at midnight in
           your own time zone. Results are spoiler-free so sharing never ruins a friend&apos;s
-          puzzle.
+          puzzle — and we never sell a second attempt, a hint, or a way to skip the queue.
+          The daily is the same for everyone, or it means nothing.
         </P>
         <P>
           <strong className="text-foreground">Local-first privacy.</strong> Your scores,
@@ -189,7 +193,16 @@ export default function AboutPage() {
         <P>
           The games keep growing: new prompts, new questions and new stories are added
           regularly, and suggestions from players become content. If an answer you love is
-          missing from the board, tell us — it might join the krillion.
+          missing from the board, tell us — it might join the krillion. You can browse the
+          questions themselves, never the answers, in the{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/prompt-explorer">
+            Prompt Explorer
+          </Link>
+          , and send a prompt idea through{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/submit-prompt">
+            Submit a Prompt
+          </Link>
+          .
         </P>
       </div>
 

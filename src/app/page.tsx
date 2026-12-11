@@ -157,25 +157,30 @@ export default function HomePage() {
           </div>
           <div className="space-y-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              Krillion Unblocked is a collection of twenty original free browser games built
-              around one daily ritual: a shared puzzle that everyone plays on the same day
-              and that resets at midnight in your own time zone. There is nothing to
-              install, nothing to sign up for, and nothing to pay — the games load in
-              seconds and run entirely on your device.
+              Krillion Unblocked is twenty free browser games built around one shared
+              daily ritual: a puzzle everyone plays on the same day, scored by the same
+              rules, that resets at midnight in your own time zone — not New York&apos;s,
+              not London&apos;s, yours. There is nothing to install, nothing to sign up
+              for and nothing to pay. The games load in seconds and run entirely on your
+              device, phone or decade-old laptop alike.
             </p>
             <p>
               The flagship game flips trivia on its head. Instead of rewarding the answer
               everyone knows, it rewards the answer almost nobody gives: type
-              &ldquo;banana&rdquo; and you scrape the seabed, type &ldquo;quince&rdquo; and
-              you are suddenly 850 metres closer to the trench. Its mirror game, Noillirk,
-              flips the rule back — the most popular answer wins — so you can train both
-              ends of your crowd-reading instincts.
+              &ldquo;mango&rdquo; and you barely leave the surface, type
+              &ldquo;medlar&rdquo; and you drop hundreds of metres toward the trench.
+              Its mirror game, Noillirk, flips the rule back — the most popular answer
+              wins — so the same seven-prompt habit trains both ends of your
+              crowd-reading instincts. Before the daily counts, the Rarity Checker lets
+              you test whether an answer is genuinely rare or merely feels clever.
             </p>
             <p>
-              Around the dailies you will find a word-grid chase, an estimation quiz, a
-              colour-perception test and a pattern-memory classic, plus a Stories section
-              full of honest strategy writing. Your scores, streaks and personal bests live
-              in your browser via local storage — no account, no tracking, no nonsense.
+              Around the dailies sit a word-grid chase, an estimation quiz, a
+              colour-perception test, a pattern-memory classic and fifteen more games —
+              nine daily, eleven unlimited — plus a Stories section of honest strategy
+              writing that shows its working instead of handing you answers. Your
+              scores, streaks and personal bests live in your browser via local storage:
+              no account, no tracking, no nonsense.
             </p>
             <p>
               The answer bank holds 7,704 prompts across nine categories: general knowledge

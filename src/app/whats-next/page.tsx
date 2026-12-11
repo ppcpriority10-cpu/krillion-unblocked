@@ -26,31 +26,23 @@ const FAQS = [
   },
   {
     q: "How many sequences are there?",
-    a: "Endless. Every round is generated fresh from a real mathematical rule — arithmetic, geometric, squares, cubes, Fibonacci, primes and more — so no two runs ever show the same set of sequences and the game never runs out.",
+    a: "Endless. Every round is generated fresh from a real mathematical rule — arithmetic, geometric, squares, cubes, Fibonacci, primes and more — so no two runs ever show the same set of sequences and the game never runs out. There is no puzzle of the day; every round generates a new sequence.",
   },
   {
     q: "What happens when I answer wrong?",
-    a: "Nothing bad. The correct answer lights up green and the rule is explained — for example, “Add 7 each time” — so you always learn the pattern before the next sequence arrives. Wrong answers cost you nothing but the 100 points you would have earned.",
+    a: "Nothing bad. The right number turns green and the rule is written out — for example, “Add 7 each time” — so every round teaches you its pattern before the next one arrives. A wrong answer loses you only the 100 points that sequence was worth.",
   },
   {
     q: "How does scoring work?",
-    a: "Every correct answer is worth 100 points, flat. There is no timer and no combo, so your score is simply 100 times the number of sequences you solved in the run. Your personal best is saved on your device.",
+    a: "Every correct answer is worth 100 points, flat. There is no timer and no combo, so your score is simply 100 times the number of sequences you solved in the run. A run ends only when you tap End run, and you will see your points total, how many sequences you solved, your best run so far and a share card.",
   },
   {
     q: "Do the sequences get harder?",
     a: "Yes. The first three rounds use easy patterns — counting in steps, multiples, countdowns. From round 4 the patterns widen to geometric, squares and triangular numbers, and from round 8 the full set joins in: cubes, Fibonacci, primes, powers and interleaved sequences.",
   },
   {
-    q: "When does a run end?",
-    a: "Only when you choose to end it — tap End run and your results screen shows your score, how many you got right, your personal best and a share card. Play again deals freshly generated sequences.",
-  },
-  {
     q: "Can I play What's Next? on my phone?",
     a: "Yes. Tap a number, or use the number keys 1–4 on a keyboard. It works in any modern browser on phones, tablets, laptops and school computers.",
-  },
-  {
-    q: "Are the sequences the same every day?",
-    a: "No — What's Next? is an unlimited game, not a daily. There is no puzzle of the day; every round generates a new sequence, so you can play as many runs as you like.",
   },
 ];
 
@@ -87,11 +79,11 @@ export default function WhatsNextPage() {
           </h1>
           <P>
             Four numbers, one hidden pattern, four possible next numbers —
-            only one of them is right. Every correct answer is worth 100
-            points, every wrong answer teaches you the rule, and the
-            sequences are generated fresh every round, so the game never
-            runs out. No timer, no lives, no daily lock: the run ends only
-            when you say so.
+            only one of them is right. What&apos;s Next? is the site&apos;s
+            number-sequence game: every correct answer is worth 100 points,
+            every wrong answer teaches you the rule, and the sequences are
+            generated fresh every round from seventeen rule families, so the
+            game never runs out. No timer, no lives, no daily lock: you decide when the run ends.
           </P>
         </header>
 
@@ -104,22 +96,47 @@ export default function WhatsNextPage() {
           might be as plain as adding 7 each time, or as sneaky as two
           sequences woven together — but it is always a real rule, and the
           reveal always names it, so a wrong answer is a lesson, not a
-          dead end.
+          dead end. Number series are the classic inductive-reasoning test
+          in IQ and aptitude exams, and this game is that test with the
+          timer taken away.
         </P>
         <P>
           The sequences are not written out in advance. Each round is
-          generated from one of seventeen rule families — arithmetic,
-          multiples, countdowns, geometric, squares, cubes, triangular
-          numbers, Fibonacci, primes, powers, multiply-and-add and more —
-          with fresh numbers every time. That means no two runs ever show
-          the same set of sequences, and there is no deck to exhaust.
-          Below the game you will find the full rules, the scoring table,
-          honest tips and answers to every question new players ask.
+          generated from one of seventeen rule families, with fresh numbers
+          every time. That means no two runs ever show the same set of
+          sequences, and there is no deck to exhaust. The full list of
+          families is below — it is the whole game, in one table.
+        </P>
+        <CopyTable
+          headers={["Rule family", "What it does", "Example"]}
+          rows={[
+            ["Arithmetic", "Adds the same number each step", "3, 7, 11, 15, …"],
+            ["Countdown", "Subtracts the same number each step", "20, 17, 14, 11, …"],
+            ["Multiples", "Counts in multiples of a number", "6, 12, 18, 24, …"],
+            ["Geometric", "Multiplies by the same number", "2, 6, 18, 54, …"],
+            ["Halving", "Divides by the same number", "64, 32, 16, 8, …"],
+            ["Squares", "Square numbers in order", "1, 4, 9, 16, …"],
+            ["Cubes", "Cube numbers in order", "1, 8, 27, 64, …"],
+            ["Triangular", "Adds 1, then 2, then 3…", "1, 3, 6, 10, …"],
+            ["Growing steps", "The gaps themselves grow steadily", "5, 8, 14, 23, …"],
+            ["Prime steps", "Steps are prime numbers in order", "2, 5, 10, 17, …"],
+            ["Fibonacci", "Each term is the sum of the two before", "1, 1, 2, 3, 5, …"],
+            ["Primes", "Prime numbers in order", "2, 3, 5, 7, 11, …"],
+            ["Powers", "Powers of the same base", "1, 2, 4, 8, 16, …"],
+            ["Multiply and add", "Multiply, then add, then repeat", "3, 7, 15, 31, …"],
+            ["Squares, shifted", "Squares plus a fixed number", "2, 5, 10, 17, …"],
+            ["Two interleaved", "Two patterns woven together", "1, 10, 2, 20, …"],
+            ["Double and drop", "Double, then drop by a fixed amount", "5, 8, 14, 26, …"],
+          ]}
+        />
+        <P>
+          Everything below the game covers the rules, the points table,
+          honest tips and the questions new players ask most.
         </P>
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play What&rsquo;s Next?</SectionTitle>
-        <P>A run lasts as long as you want it to — two minutes or two hundred sequences. Here is the whole flow:</P>
+        <P>A run lasts as long as you want it to — two minutes or two hundred sequences. Here is the whole flow, and the checklist that solves most rounds:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Read the four numbers.</strong>{" "}
@@ -135,9 +152,9 @@ export default function WhatsNextPage() {
           </li>
           <li>
             <strong className="text-ink">3. See the rule.</strong>{" "}
-            A correct pick lights up green for +100. A wrong pick shows red,
-            the right answer lights up green, and the rule is spelled out —
-            so you always learn the pattern before moving on.
+            A right pick turns green and adds 100. A wrong pick turns red,
+            the correct number turns green, and the rule is written out —
+            so every round teaches you its pattern.
           </li>
           <li>
             <strong className="text-ink">4. Keep going.</strong>{" "}
@@ -147,8 +164,8 @@ export default function WhatsNextPage() {
           </li>
           <li>
             <strong className="text-ink">5. End the run when you like.</strong>{" "}
-            Tap End run and your results screen shows your score, how many
-            you got right, your personal best and a share card. Play again
+            Tap End run to see your points, how many sequences you solved,
+            your best run and a share card. Play again
             generates fresh sequences.
           </li>
         </ol>
@@ -159,7 +176,9 @@ export default function WhatsNextPage() {
           Scoring is deliberately simple: every correct answer is worth 100
           points, and nothing else pays. There is no time bonus, no combo and
           no penalty for a wrong answer — your score is exactly 100 times the
-          number of sequences you solved.
+          number of sequences you solved. That flat rate is the point of the
+          game: the only thing being measured is how many patterns you can
+          spot, not how fast you spot them.
         </P>
         <CopyTable
           headers={["What happens", "Points"]}
@@ -178,16 +197,20 @@ export default function WhatsNextPage() {
         </P>
 
         {/* tips */}
-        <SectionTitle id="tips">Six tips to spot more patterns</SectionTitle>
+        <SectionTitle id="tips">Seven tips to spot more patterns</SectionTitle>
         <Tips
           items={[
             {
               title: "Check the gaps first",
-              body: "Subtract each number from the next one. If the gaps are all the same, it is arithmetic. If the gaps grow by the same amount each time, it is a growing-steps pattern — and the next gap is one step bigger again.",
+              body: "Subtract each number from the next one and write the gaps underneath. If the gaps are all the same, it is arithmetic. If the gaps grow by the same amount each time, it is a growing-steps pattern — and the next gap is one step bigger again.",
+            },
+            {
+              title: "If the gaps have gaps, follow them down",
+              body: "When the gaps are not constant, subtract again: the gaps of the gaps. A constant second row means the pattern is quadratic — a square rule in disguise — and you can extend the bottom row and add back up. Two rounds of differences settle almost every placement question.",
             },
             {
               title: "Divide before you add",
-              body: "If the numbers grow fast — 2, 6, 18, 54 — try dividing each number by the one before it. A steady ratio means multiply each time, and the next number is just one more multiplication away.",
+              body: "If the numbers grow fast — 2, 6, 18, 54 — try dividing each number by the one before it. A steady ratio means multiply each time, and the next number is just one more multiplication away. When the jumps get large quickly, check a ratio before you trust a difference.",
             },
             {
               title: "Square and cube numbers are worth memorising",

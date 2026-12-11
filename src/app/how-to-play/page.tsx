@@ -38,7 +38,7 @@ const FAQS = [
   },
   {
     q: "Can I play the dailies more than once a day?",
-    a: "One attempt per daily game per day. Unlimited mode of the flagship answer game exists precisely for when you want more — it has no daily lock.",
+    a: "One attempt per daily game per day. Unlimited mode of the flagship answer game exists precisely for when you want more — it has no daily lock, no streak effect, and the same six tiers as the daily dive.",
   },
   {
     q: "Are the daily puzzles the same for everyone?",
@@ -69,10 +69,19 @@ export default function HowToPlayPage() {
           <P>
             This is the combined rulebook for Krillion Unblocked: twenty free browser games,
             nine daily and eleven unlimited, all playable with no login and no download. The
-            flagship daily dive deals seven prompts, 25 seconds each, from a 7,704-prompt
-            bank across nine categories, and the rarest answer scores most. Below, each game
-            gets its own section — the rule in one paragraph, the scoring in one table, and
-            a link to the full guide on its own page.
+            flagship{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+              daily dive
+            </Link>{" "}
+            deals seven prompts, 25 seconds each, from a 7,704-prompt bank across nine
+            categories, and the rarest answer scores most. Unsure whether an answer is
+            rare or merely feels clever? Test it in the{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/rarity-checker">
+              Rarity Checker
+            </Link>{" "}
+            before the daily counts. Below, each game gets its own section — the rule in
+            one paragraph, the scoring in one table, and a link to the full guide on its
+            own page.
           </P>
         </header>
 
@@ -92,9 +101,12 @@ export default function HowToPlayPage() {
         <SectionTitle id="krillion">1. Krillion Unblocked — the daily dive</SectionTitle>
         <P>
           Seven prompts, 25 seconds each, one typed answer per prompt, one attempt per day.
-          Answers are scored against a survey-style bank by popularity:{" "}
+          Answers are scored against a fixed survey-style bank by popularity:{" "}
           <strong>the rarer your answer, the more it scores.</strong> Each point is ten
-          metres of depth; 700 points reaches the 7,000 m trench floor.
+          metres of depth; 700 points reaches the 7,000 m trench floor. The descent itself
+          is the scoreboard: under 200 points you are still in the sunlit shallows, past
+          300 you are in the twilight, past 500 in the midnight dark, and only a near-perfect
+          dive reaches the hadal trench at 7,000 m.
         </P>
         <CopyTable
           headers={["Tier", "Answer popularity", "Points"]}
@@ -109,7 +121,11 @@ export default function HowToPlayPage() {
           ]}
         />
         <P>
-          Full guide, tips and FAQ live on the{" "}
+          The method that works: list three valid answers in your head before you commit,
+          then throw the first two away — the first is the crowd&apos;s answer and the
+          second is the clever dodge a whole school of players had too. Go specific, then
+          go sideways: a small island capital beats a famous one, and an answer from
+          another country beats one from your own. Full guide, tips and FAQ live on the{" "}
           <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
             Krillion Unblocked page
           </Link>
@@ -127,7 +143,8 @@ export default function HowToPlayPage() {
           <strong>the most popular answer wins.</strong> Crowd Favourite (popularity 90–100)
           scores 100, then Headline Act 85, Open Skies 60, Gentle Breeze 30, Drifting Cloud
           15, Faint Whisper 10, No Catch 0. Points become altitude — 7,000 m at a perfect
-          game. Play it at{" "}
+          game. The thinking flips too: ask what your least trivia-obsessed friend would
+          say first, not what you know best. Play it at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/noillirk">
             /noillirk
           </Link>
@@ -148,7 +165,8 @@ export default function HowToPlayPage() {
         />
         <P>
           The dictionary holds over 12,000 common English words (Qu counts as its two
-          letters). The daily grid is identical for everyone, and the post-game report tells
+          letters). Chain by morpheme: STAR becomes STARS, STARE and STARED, and
+          endings like -ED, -ER and -ING turn one find into three. The daily grid is identical for everyone, and the post-game report tells
           you how many words were hiding. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/word-hunt">
             /word-hunt
@@ -164,7 +182,8 @@ export default function HowToPlayPage() {
           total. For example, if the real answer is 200 and you guess 160, you are 160 ÷ 200
           = 80% accurate, so that question scores 80 — an exact guess scores the full 100.
           The real answer, your accuracy bar and a one-line explanation appear after
-          every question. Play at{" "}
+          every question. Anchor on powers of ten first — 8 billion people, 40,000 km
+          around the Earth, 31.5 million seconds in a year — then narrow from there. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/whats-your-guess">
             /whats-your-guess
           </Link>
@@ -175,7 +194,9 @@ export default function HowToPlayPage() {
         <SectionTitle id="colour-memory">5. Colour Memory — match the shade</SectionTitle>
         <P>
           A colour is shown for three seconds, then hidden. Recreate it with red, green and
-          blue sliders (0–255 each) and lock in. Your round score is the match percentage
+          blue sliders (0–255 each) and lock in. Name the colour in words before you touch
+          a slider — a blue that leans green — then set hue first, lightness second,
+          saturation last. Your round score is the match percentage
           across the RGB cube — 100% is a perfect recreation. Five rounds a day, 500 points
           maximum. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/colour-memory">
@@ -190,7 +211,9 @@ export default function HowToPlayPage() {
           Four pads flash a pattern; echo it back in order and it grows by one step, with
           playback speeding up as you climb. One wrong press ends the run, and your score is
           the longest sequence you fully repeated. Unlimited play, personal best stored
-          locally, numbered pads so you can memorise patterns as digit strings. Play at{" "}
+          locally, numbered pads so you can memorise patterns as digit strings. Chunk
+          the pattern into groups of three or four, and hum the tones back as a melody
+          instead of reciting colours. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/sequence">
             /sequence
           </Link>
@@ -204,7 +227,7 @@ export default function HowToPlayPage() {
           rule: <strong>the rarer your answer, the more it scores.</strong> The six scoring
           tiers are identical — only the direction changes. Each point is ten metres of
           height instead of depth, so 700 points lifts you to the 7,000 m top of the
-          skyline. Play it at{" "}
+          skyline — past the rooftops, through the clouds, and out to the edge of space. Play it at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/krillion-city">
             /krillion-city
           </Link>
@@ -215,7 +238,8 @@ export default function HowToPlayPage() {
         <SectionTitle id="color-logo">8. Color Logo — rebuild the brand colour</SectionTitle>
         <P>
           A famous logo is shown with one part recoloured wrong. Rebuild the brand&apos;s
-          true colour with three sliders — hue, saturation, brightness — and lock in. Each
+          true colour with three sliders — hue, saturation, brightness — and lock in. Set
+          the hue first: everyone knows the brand is red, almost nobody knows which red. Each
           logo is scored out of 10 by how close your colour is to the real one (CIEDE2000,
           the standard measure of how different two colours look); a round is 3 logos for
           30 points. The library holds 164 famous logos, and rounds are unlimited. Play at{" "}
@@ -229,7 +253,8 @@ export default function HowToPlayPage() {
         <SectionTitle id="tipping-point">9. Tipping Point — find the balance point</SectionTitle>
         <P>
           Every object has one spot where it balances on a point — almost never the middle.
-          Slide the object over the fulcrum and test it: while the true balance point sits
+          Slide the object over the fulcrum and test it: the heavy end pulls the balance
+          point toward it, so a hammer balances near its head, never its middle. While the true balance point sits
           over the flat top the object stands, and the top narrows with every test until it
           tips. Each round is scored out of 100 by how far your pivot was from the true
           balance point, and rounds are weighted ×1, ×1, ×2, ×3, ×3 — a perfect run is
@@ -247,7 +272,8 @@ export default function HowToPlayPage() {
           Sixteen words sit on a grid. Tap four you think share one connection, then
           submit: a correct group locks in with its colour and the link explained, a wrong
           group costs one of your four mistakes. Groups are coloured by difficulty — yellow
-          easiest, then green, then blue, then purple hardest. Submit three words of one
+          easiest, then green, then blue, then purple hardest. Count candidates first: if
+          five words could fit one group, one of them belongs elsewhere. Submit three words of one
           group and the game tells you &ldquo;One away&rdquo;. One shared puzzle a day,
           plus endless practice that never touches your daily result. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/group-up">
@@ -261,7 +287,9 @@ export default function HowToPlayPage() {
         <P>
           Five original statements a day — capitals, science, animals, history and more.
           Tap TRUE or FALSE: every correct answer scores exactly 100 points, every wrong
-          answer scores 0, and a perfect round is 500. Each reveal gives a one-line
+          answer scores 0, and a perfect round is 500. A 50/50 is not a coin flip —
+          knowledge beats guessing, and the myths are the questions: goldfish memory,
+          the Great Wall, Cleopatra&apos;s timeline. Each reveal gives a one-line
           explanation of the true fact, so you learn five new things either way. Practice
           mode deals endless random rounds and never touches your daily result. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/true-or-false">
@@ -276,7 +304,8 @@ export default function HowToPlayPage() {
           One press sends you sliding along a whole corridor until a hedge stops you — you
           cannot stop halfway or move one cell at a time. Collect every sun coin across
           three garden mazes while the chaser replays your exact route eight seconds behind
-          you: keep moving and it can never catch you, hesitate and it will. Your best
+          you: keep moving and it can never catch you, hesitate and it will. Plan the
+          whole route before your first slide — the coins on the way back are the trap. Your best
           time is stored on your device. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/coin-maze">
             /coin-maze
@@ -306,7 +335,8 @@ export default function HowToPlayPage() {
           the right edge of the middle row. Every other car and truck slides only along its
           own long axis — drag with mouse or finger, or tap a car and nudge it with the
           arrow keys. Three hand-designed stages, then endless generated jams, with a
-          single clock running across every stage. Play at{" "}
+          single clock running across every stage. Work backward from the red car: clear
+          its exit lane first, then worry about the rest. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/traffic-jam">
             /traffic-jam
           </Link>
@@ -319,7 +349,8 @@ export default function HowToPlayPage() {
           Three pieces in the tray, a 9×9 board, and one rule: fit them in. Fill a row, a
           column or a 3×3 box and it clears for +100 points. Pieces are placed in the
           orientation they are dealt — no rotation — and every ten placements a big grey
-          block arrives to test how much room you kept. No timer, no countdown, no fail
+          block arrives to test how much room you kept. Guard one open 3×3 box, and aim
+          placements at the seams between boxes so one piece can clear two units at once. No timer, no countdown, no fail
           state except a board so full that nothing fits. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/tile-fit">
             /tile-fit
@@ -337,6 +368,8 @@ export default function HowToPlayPage() {
           start: 0.5 seconds is worth 7,388, one second 6,417, three seconds 5,093, ten
           seconds 4,006, and the full 30 seconds 3,500. A wrong guess costs 500 points
           and crosses that title out, but guesses are unlimited; Skip ends the song, shows
+          the answer and scores 0 — so a skip beats a wild guess. Listen for era and
+          style in the first blip before you spend points on more audio.
           the answer and scores 0. A run of five songs is out of 50,000, with titles from
           Shower Singer to Music Genius. The clips are 30-second previews from Apple /
           iTunes, fetched by your browser as you play — if a clip will not load, the game
@@ -355,7 +388,8 @@ export default function HowToPlayPage() {
           Two silhouettes, one real size. The white reference silhouette is labelled with
           its true size; resize the pink target — drag its corner, slide along the ruler,
           or press the arrow keys — until it looks right next to the reference, then lock
-          it in. Each round is scored out of 100 by the <em>factor</em> you are off by,
+          it in. Anchor on the reference, not on feel: a human is about 1.7 m, and maps
+          and eyes both lie about scale. Each round is scored out of 100 by the <em>factor</em> you are off by,
           not the absolute gap: within 5% of the true size scores 100, twice as big or
           half the size scores 37, and four times off either way scores 0. Rounds are
           weighted ×1, ×1, ×2, ×3, ×3, so a perfect run is 1,000 points and the last two
@@ -373,8 +407,9 @@ export default function HowToPlayPage() {
         <P>
           One crowded scene a day, 500 dressed-up animals, and one of them is Otto. Read
           the clue first — it names the species, the scarf (colour and pattern), the hat
-          (colour and type), the top colour and the item Otto is carrying — then pan and
-          zoom around the crowd to check the full combination. Dozens of lookalikes share
+          (colour and type), the top colour and the item Otto is carrying — then scan in
+          bands, species first and accessories second, panning and zooming to check the
+          full combination. Dozens of lookalikes share
           part of Otto&apos;s look; only the full combination is Otto. Tap the right
           animal and the clock stops. Your score is your final time: a wrong tap adds 10
           seconds, and each of your three daily hints adds 60 seconds and greys out the
@@ -394,7 +429,9 @@ export default function HowToPlayPage() {
         <SectionTitle id="riddle">19. Riddle — one right answer out of four</SectionTitle>
         <P>
           150 original riddles in a shuffled deck, four answers each and only one of
-          them right. Read the riddle, pick an answer — tap it, or press keys 1–4. A
+          them right. Read the riddle twice: the answer usually hides in a word used a
+          different way — a clock&apos;s hands, a shoe&apos;s tongue, a river&apos;s bed.
+          Pick an answer — tap it, or press keys 1–4. A
           correct answer is worth 100 points; a wrong answer shows you the right one
           and the next riddle arrives on its own. There is no timer and no daily lock:
           no riddle repeats until you have seen all 150, then the deck reshuffles. End
@@ -410,12 +447,14 @@ export default function HowToPlayPage() {
         <SectionTitle id="whats-next">20. What&rsquo;s Next? — spot the pattern</SectionTitle>
         <P>
           Four numbers hide one real mathematical pattern — arithmetic, geometric,
-          squares, cubes, Fibonacci, primes and more. Pick the number that comes
+          squares, cubes, Fibonacci, primes and more. Write the gaps between the numbers
+          first: constant gaps mean adding, fast-growing gaps mean multiplying, and gaps
+          that look like the sequence mean adding the last two. Pick the number that comes
           next from four options, tap it or press keys 1–4. A correct answer is
           worth 100 points; a wrong answer shows you the right number and explains
           the rule, and the next sequence arrives on its own. There is no timer and
           no daily lock: every round is generated fresh, so the game never runs out.
-          The patterns get trickier as the run goes on. End the run whenever you
+          The sequences get harder the longer you keep going. End the run whenever you
           like and your results screen shows your score, your correct count and
           your personal best. Play at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/whats-next">
@@ -432,6 +471,7 @@ export default function HowToPlayPage() {
           <li>Streaks count consecutive calendar days of the Krillion daily on your device.</li>
           <li>Share texts are always spoiler-free: tier squares and totals, never answers.</li>
           <li>No accounts, no tracking, no third-party calls — the site works entirely from its own files.</li>
+          <li>Test an answer in the Rarity Checker before spending a daily attempt on it — a guess that feels rare and a guess that is rare are different things.</li>
         </ul>
 
         <SectionTitle id="faq">Quick FAQ</SectionTitle>

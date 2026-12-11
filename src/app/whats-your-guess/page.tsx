@@ -48,7 +48,7 @@ const FAQS = [
   },
   {
     q: "Why do I see the real answer after every question?",
-    a: "Because the learning is the game. Each reveal shows the true figure, your accuracy and a one-line explanation, so by question five you genuinely know four new things about the world.",
+    a: "Because the learning is the game. Each reveal shows the true figure, your accuracy and a one-line explanation, so by question five you genuinely know five new things about the world — whether your guesses were close or not.",
   },
   {
     q: "Should I guess precisely or round?",
@@ -94,10 +94,12 @@ export default function GuessPage() {
             What&apos;s Your Guess?
           </h1>
           <P>
-            How many keys does a standard piano have? How far is it to the Moon? You will
-            never know exactly — and that is the point.{" "}
-            <strong>Five estimation questions a day</strong>: type a number, your accuracy
-            percentage becomes your score. Being 90% close earns 90 points.
+            What&apos;s Your Guess? is a daily estimation game — a Fermi game, named
+            for physicist Enrico Fermi: five questions a day that nobody can answer
+            from memory, one typed number each, scored by how close you land.{" "}
+            <strong>Being 90% close earns 90 points</strong>; being half right earns
+            50. The reveal shows the real figure and a one-line explanation, so every
+            round leaves you knowing five new numbers.
           </P>
         </header>
         <div className="mt-10">
@@ -110,7 +112,14 @@ export default function GuessPage() {
           After every answer you see the real figure, how close you landed and a one-line
           explanation — so a five-question round quietly makes you the most interesting
           person at dinner. Nailing a question earns the full 100 points, and the same
-          five questions for everyone each day reset at midnight.
+          five questions for everyone each day reset at local midnight. The trick is
+          not knowing the answer: it is breaking the question into smaller pieces you
+          can estimate, then multiplying them. If you would rather judge statements
+          than estimate numbers,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/true-or-false">
+            True or False
+          </Link>{" "}
+          is the same instinct with two buttons instead of a keyboard.
         </P>
 
         <SectionTitle id="how-to-play">How to play</SectionTitle>
@@ -151,7 +160,13 @@ export default function GuessPage() {
         <P>
           Notice that over- and under-guessing score identically: the game measures your
           calibration, not your optimism. That also means the second guess is never
-          &ldquo;safer&rdquo; than the first thought — commit and move on.
+          &ldquo;safer&rdquo; than the first thought — commit and move on. The Fermi
+          chain works like this: take &ldquo;how many cups of tea are drunk in Pakistan
+          each day?&rdquo; — about 250 million people, roughly seven in ten drink tea,
+          about two cups each: 250M × 0.7 × 2 ≈ 350 million. That chain is the whole
+          skill, and it works on any question in the game. Most rival estimation games
+          score by ratio or by log scale; this one scores by straight percentage
+          accuracy, so the number on the screen is exactly how close you were.
         </P>
 
         <SectionTitle id="tips">Three habits of well-calibrated guessers</SectionTitle>
@@ -159,7 +174,7 @@ export default function GuessPage() {
           items={[
             {
               title: "Anchor to something you know",
-              body: "A standard keyboard has about 100 keys; a school bus seat fits about 60 kids at a squeeze. Building every estimate from a known object keeps you within striking distance of the truth.",
+              body: "A standard keyboard has about 100 keys; a school bus seat fits about 60 kids at a squeeze. Building every estimate from a known object keeps you within striking distance of the truth. Memorise six anchors and they cover most questions: 8 billion people on Earth, 40,000 km around it, 31.5 million seconds in a year, 384,400 km to the Moon, 88 piano keys, 206 bones in your body.",
             },
             {
               title: "Get the zeros right first",

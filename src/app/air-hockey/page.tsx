@@ -24,31 +24,27 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Air Hockey free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser.",
+    a: "Yes, completely free, with no account, no download and no paywall of any kind. The game runs entirely in your browser on a phone, tablet, laptop or school computer, and your best run is saved on your own device for the next visit.",
+  },
+  {
+    q: "Is this the table sport with mallets?",
+    a: "No. The name is the same, but the game is not. There is no opponent, no mallet and no goal to defend. This is a sliding puzzle: one puck on a 12×12 board, three keys to collect in order, and an exit to reach. If you came looking for the table game, give the puzzle three slides first.",
   },
   {
     q: "How does the puck move?",
-    a: "One press of an arrow key, WASD key, or on-screen pad button slides the puck in a straight line until it hits a wall, an obstacle, or the edge of the board. It cannot stop mid-slide, move one cell at a time, or reverse — so every move is a commitment, and the walls are your brakes.",
+    a: "One press of an arrow key, WASD or the on-screen pad sends the puck sliding in a straight line until it hits a wall, a grey block or the board edge. It cannot stop halfway, move one cell at a time or reverse mid-slide, so every press is a commitment and the walls are your brakes.",
   },
   {
     q: "Why can't I collect the second key first?",
-    a: "The three keys in each stage have a fixed order, and only the next key is lit up. Sliding through a later key early does nothing — it stays dimmed until the keys before it are collected. The glowing key is always your current target.",
+    a: "The three keys in each stage have a fixed order, and only the next key glows. Sliding through a later key early does nothing — it stays dimmed until the keys before it are collected. The glowing key is always your current target, so follow the light and ignore the rest.",
   },
   {
     q: "What happens if I get stuck?",
-    a: "Nothing bad — there is no lose state, no lives and no time limit. Press Reset to put the puck and keys back to the start of the current stage and try a different route. The clock keeps running, so a reset costs you the time you have already spent, but nothing else.",
+    a: "Nothing bad. There is no lose state, no lives and no time limit. Press Reset to put the puck and keys back to the start of the current stage and try a different route. The clock keeps running, so a reset costs you the seconds already spent, but nothing else.",
   },
   {
     q: "Does the timer reset between stages?",
-    a: "No. One cumulative clock starts when you press Play and runs through every stage, including the short stage splash screens. There is no final stage — the clock never stops, and your stage count is your score.",
-  },
-  {
-    q: "Can I play Air Hockey on my phone?",
-    a: "Yes. The on-screen arrow pad below the board works exactly like the keyboard — tap a direction and the puck slides. It works in any modern browser on phones, tablets, laptops and school computers.",
-  },
-  {
-    q: "How do I get further?",
-    a: "Plan the whole route before your first slide, and count slides rather than rushing: a short route with few slides almost always beats a fast, wandering one. Learn where each stage's stops are, and use Reset early when a slide goes wrong instead of sliding around to recover.",
+    a: "No. One cumulative clock starts when you press Play and runs through every stage, including the short splash screens between them. There is no final stage, so the clock never stops — your stage count is your score, and your best run is the one with the most stages in the least time.",
   },
 ];
 
@@ -60,7 +56,7 @@ export default function AirHockeyPage() {
           name: "Air Hockey",
           slug: "air-hockey",
           description:
-            "A sliding puzzle game. Slide the puck across a 12×12 board until it stops, collect 3 keys in fixed order per stage, unlock the exit, and clear stage after stage — Easy, Medium and Hard first, then endless new stages — against one cumulative clock.",
+            "A sliding puzzle game, not the table sport. Slide the puck across a 12×12 board until a wall or block stops it, collect 3 keys in fixed order per stage, unlock the exit, and clear stage after stage — Easy, Medium and Hard first, then endless generated stages — against one cumulative clock.",
           genre: "Puzzle / Sliding Puzzle",
         })}
       />
@@ -84,40 +80,55 @@ export default function AirHockeyPage() {
             Air Hockey
           </h1>
           <P>
-            A puck that never stops where you want it to. One press sends it
-            sliding in a straight line until something stops it — so every move
-            is a puzzle: line up the next key, use the walls as brakes, unlock
-            the exit, and keep clearing stages before the clock embarrasses you — the stages never end.
+            Air Hockey is a sliding puzzle, not the table sport: one puck, a
+            12×12 board, and a rule with no exceptions — the puck slides in a
+            straight line until a wall, a block or the edge stops it. Every
+            stage hides three keys in a fixed order behind that rule, and the
+            exit stays locked until the last key is collected. There is no
+            finish line and no time limit; one clock runs through every stage,
+            and how far you get is the score.
           </P>
         </header>
 
         {/* about the game — moved under the board */}
-        <SectionTitle id="about">A puck that only knows one speed: full</SectionTitle>
+        <SectionTitle id="about">A puck with no brakes</SectionTitle>
         <P>
-          Air Hockey is a sliding puzzle built on a single, unforgiving rule:{" "}
-          <strong>the puck never stops until something stops it.</strong> There
-          is no nudging, no one-cell steps, no changing your mind halfway. You
-          pick a direction and the puck goes — across open floor, past keys,
-          around corners it can&apos;t turn — until a wall, an obstacle, or the
-          edge of the board brings it to a halt. The skill is not in your
-          fingers; it is in your head, working out which line ends exactly
-          where you need to be.
+          The whole game is one rule: <strong>press a direction and the puck
+          goes until something stops it.</strong> There is no nudging, no
+          single-cell step, no changing your mind halfway through a slide — and
+          no opponent across a table, because this is a puzzle, not the arcade
+          sport the name suggests. The skill sits in your head, not your
+          hands: before the first press, you work out which line ends exactly
+          where the next key is. If you like one-rule sliding games, the{" "}
+          <a href="/coin-maze">Coin Maze</a> slide-and-collect maze plays by
+          the same idea, with a chaser replaying your route behind you.
         </P>
         <P>
-          Each stage hides three keys behind that rule, in a
-          fixed order, with the exit locked until the last one is collected.
-          The first three stages — Easy, Medium, Hard — teach the slide, then
-          make you plan around the obstacles, then ask for a full route
-          worked out in advance. After that the stages keep coming, each one
-          freshly generated, and one clock runs through all of them. The real
-          game is not finishing — there is no finish — it is how far you can
-          go. Below the game you will find the full rules, the timing table,
-          honest tips and answers to every question new players ask.
+          Each stage hides three keys in a fixed order, with only the next one
+          glowing, and the exit locked until all three are collected. The first
+          three stages — Easy, Medium, Hard — are hand-designed to teach the
+          slide, then the obstacles, then the full route; after that every
+          stage is freshly generated, so no two runs share the same boards.
+          One clock starts when you press Play and never stops, through
+          stages, splashes and resets alike. Below the board are the facts,
+          the full rules, the timing table, honest tips and the questions new
+          players ask most.
         </P>
+        <CopyTable
+          headers={["The facts", "Air Hockey here"]}
+          rows={[
+            ["Board", "12 × 12 grid, with walls and grey blocks as stops"],
+            ["Keys per stage", "3, in a fixed order — only the next one glows"],
+            ["Stages", "Easy, Medium and Hard hand-designed, then endless generated stages"],
+            ["Scoring", "Stages cleared against one clock that never stops"],
+            ["Par", "Every stage has a shortest-slide count — match it for a perfect rating"],
+            ["Cost", "Free, no account, no download"],
+          ]}
+        />
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Air Hockey</SectionTitle>
-        <P>Each stage takes a minute or two. Here is the whole flow, step by step:</P>
+        <P>Each stage takes a minute or two — here is the whole flow:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Press Play and read the board.</strong>{" "}
@@ -127,7 +138,7 @@ export default function AirHockeyPage() {
           </li>
           <li>
             <strong className="text-ink">2. Slide the puck with an arrow key, WASD, or the on-screen pad.</strong>{" "}
-            The puck travels in a straight line until it hits a wall, an obstacle,
+            The puck travels in a straight line until it hits a wall, a block,
             or the board edge. Pressing into something directly beside the puck
             does nothing.
           </li>
@@ -161,24 +172,44 @@ export default function AirHockeyPage() {
           Play and never stops — your score is how many stages you clear, and how fast you clear them.
         </P>
         <CopyTable
-          headers={["What happens", "Time effect"]}
+          headers={["What happens", "What it means"]}
           rows={[
             ["Collecting a key", "Next key lights up — no time change"],
             ["All 3 keys collected", "Exit opens — slide in to clear the stage"],
-            ["Clearing a stage", "Next stage loads; the clock keeps running"],
+            ["Clearing a stage", "A rating against par: match par for a perfect clear"],
             ["Reset", "Restores the puck and keys on this stage; timer keeps running"],
             ["Reaching a new stage", "Your stage count grows — that is your score"],
-            ["Stage count", "How many stages you have cleared — the clock never stops"],
+            ["The clock", "Runs from Play through every stage; there is no last stage"],
           ]}
         />
         <P>
-          A first stage usually takes a minute or two, most of it
-          spent staring at the board working out a route. Once you know the
-          slide, a clean stage comes down to slide count: the shortest routes
-          use only a handful of slides per stage, and every wasted slide is a
-          second or two you will never get back. The stages after the first
-          three are freshly generated each run, so there is always a new board
-          to work out.
+          Every stage carries a par: the fewest slides a solver needs to clear
+          it. Match par and the clear is rated perfect; a couple of slides over
+          is still sharp; further over and the rating says so plainly. Because
+          each slide takes about the same time to animate, the fastest runs are
+          the ones with the fewest slides — so par is not a decoration, it is
+          the target. The stages after the first three are freshly generated
+          each run, so there is always a new board to work out.
+        </P>
+
+        {/* what the name gets wrong */}
+        <SectionTitle id="name">What the name gets wrong</SectionTitle>
+        <P>
+          Search for air hockey and you will mostly find the table sport: two
+          mallets, a first to seven goals, bank shots off the rails. This game
+          keeps the puck and the low-friction slide and drops everything else.
+          That is why the first line of this page says it plainly — if you
+          arrived expecting a mallet, give the puzzle three slides before you
+          leave. The slide-until-you-stop rule is the whole game, and it comes
+          from the old ice-cave puzzles of role-playing games, where a frozen
+          floor carried you in a straight line until a rock stopped you.
+        </P>
+        <P>
+          The other thing the name hides is the par system. Most sliding
+          puzzles only ask you to finish; this one tells you, after every
+          stage, how many slides the shortest route needed. That number turns
+          a casual clear into a target: finish a stage in seven slides when
+          par is five, and you know exactly where the two wasted slides went.
         </P>
 
         {/* tips */}
@@ -191,7 +222,7 @@ export default function AirHockeyPage() {
             },
             {
               title: "Use the walls as brakes",
-              body: "The puck only stops at walls, obstacles and edges, so every stop on your route has to be one of those. When a key sits in open floor, look for the wall or block behind it that the puck will actually stop against.",
+              body: "The puck only stops at walls, blocks and edges, so every stop on your route has to be one of those. When a key sits in open floor, look for the wall or block behind it that the puck will actually stop against.",
             },
             {
               title: "Count slides, not seconds",

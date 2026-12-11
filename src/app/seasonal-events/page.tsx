@@ -62,62 +62,62 @@ const EVENTS: SeasonalEvent[] = [
     name: "New Year's Day",
     month: 1,
     day: 1,
-    blurb: "A fresh year, a fresh set of dailies. Start the streak on day one.",
+    blurb: "The first dive of the year — and the best day to start a streak you can still be keeping in December.",
     keywords: ["new year"],
   },
   {
     name: "Valentine's Day",
     month: 2,
     day: 14,
-    blurb: "For the romantics — and for everyone who knows the most popular answer is usually 'love'.",
+    blurb: "Hearts, roses and the answers everyone gives first. In Noillirk, love is probably the winning answer.",
     keywords: ["love", "valentine", "romantic", "heart"],
   },
   {
     name: "St. Patrick's Day",
     month: 3,
     day: 17,
-    blurb: "All things green and Irish — a good day to think past the obvious.",
+    blurb: "Shamrocks, rainbows and everything green. The obvious answers are easy today — the rare ones take some thinking.",
     keywords: ["ireland", "irish", "green"],
   },
   {
     name: "April Fools' Day",
     month: 4,
     day: 1,
-    blurb: "The one day a year when the obvious answer is probably a trick.",
+    blurb: "The one day a year when the obvious answer is probably a joke. Trust nothing, and check the brackets on every prompt.",
     keywords: ["joke", "prank", "funny"],
   },
   {
     name: "Easter Sunday",
     easter: true,
-    blurb: "Spring's big day — eggs, bunnies and a fresh round of prompts.",
+    blurb: "Eggs, bunnies and the first real weekend of spring. The bank's spring prompts come out of hiding for one day.",
     keywords: ["easter", "egg", "bunny", "spring"],
   },
   {
     name: "Earth Day",
     month: 4,
     day: 22,
-    blurb: "Animals, oceans and the planet — the bank's nature prompts get their day.",
+    blurb: "Animals, oceans and the planet itself. The bank holds hundreds of nature prompts, and today they are the main event.",
     keywords: ["ocean", "animal", "planet", "earth", "tree"],
   },
   {
     name: "Halloween",
     month: 10,
     day: 31,
-    blurb: "Ghosts, witches and things that go bump — the spookiest prompts in the bank.",
+    blurb: "Ghosts, witches, pumpkins and everything that goes bump. The spooky prompts only get one night a year — make it count.",
     keywords: ["halloween", "ghost", "witch", "scary", "pumpkin", "monster"],
   },
   {
     name: "Christmas Day",
     month: 12,
     day: 25,
-    blurb: "Santa, snow and the season's prompts — play a round before the turkey.",
+    blurb: "Santa, snow and a quiet round before the house fills up. The winter prompts are at their best on the day itself.",
     keywords: ["christmas", "santa", "snow", "winter"],
   },
   {
     name: "New Year's Eve",
     month: 12,
     day: 31,
-    blurb: "Last dive of the year. Finish the year with a streak intact.",
+    blurb: "The last dive of the year. Fireworks at midnight, a new puzzle after it — finish the year with the streak intact.",
     keywords: ["new year", "firework", "party"],
   },
 ];
@@ -164,11 +164,15 @@ export default function SeasonalEventsPage() {
         Seasonal Events
       </h1>
       <p className="ku-lede">
-        Holiday-themed prompt sets from the bank — the questions the games
-        could ask on that day. Dates are real calendar dates only (Easter is
-        computed with the standard Gregorian rule). The daily games themselves
-        run every day of the year; these sets are a way to browse what the
-        bank holds for each season.
+        Holiday-themed prompt sets drawn from the{" "}
+        <Link href="/prompt-explorer" className="font-bold text-steel hover:underline">
+          Prompt Explorer
+        </Link>{" "}
+        bank of 7,704 prompts — the questions the games could ask on that
+        day. Dates are real calendar dates only (Easter is computed with the
+        standard Gregorian rule). The daily games themselves run every day of
+        the year; these sets are a way to browse what the bank holds for each
+        season, and a reason to play on the day itself.
       </p>
 
       <div className="mt-8 space-y-5">
@@ -224,7 +228,10 @@ export default function SeasonalEventsPage() {
       </div>
 
       <p className="mt-8 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Browse the whole bank by category on the{" "}
+        Every event above is a browse of the bank, not a separate game: the
+        daily puzzle on the day itself is still the ordinary daily, drawn
+        from the same 7,704 prompts across nine categories. Browse the whole
+        bank by category on the{" "}
         <Link href="/prompt-explorer" className="font-bold text-steel hover:underline">
           Prompt Explorer
         </Link>{" "}

@@ -25,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Songless free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser, and your best run is stored on your own device.",
+    a: "Yes. There is no account, no download and no paywall — open the page and play. Your best run is stored on your own device, and runs are unlimited.",
   },
   {
     q: "Where do the song clips come from?",
@@ -42,10 +42,6 @@ const FAQS = [
   {
     q: "How many songs are in a run, and do they get harder?",
     a: "Five songs per run, in rising difficulty: Easy, Medium, Hard, Expert, then Brutal. The first song is one of the most familiar hits in the library; the last is a famous song whose opening seconds are much harder to place. Recently played songs are held back so back-to-back runs feel fresh.",
-  },
-  {
-    q: "Can I play Songless on my phone?",
-    a: "Yes. The game is built mobile-first: the scrubber works with touch, the quick-jump buttons are thumb-sized, and the search box narrows the song list as you type. It works in any modern browser on phones, tablets, laptops and school computers.",
   },
   {
     q: "What if a song's clip won't load?",
@@ -85,10 +81,12 @@ export default function SonglessPage() {
             Songless
           </h1>
           <P>
-            How little of a song do you need to name it? Every song starts with just
-            0.1 seconds of audio — a single blip worth 10,000 points. Drag the scrubber
-            for free, but every second you actually play costs points. Five songs, no
-            timer, unlimited runs.
+            Songless is a music guessing game that asks how little of a song you
+            need to name it. Every song starts with just 0.1 seconds of audio — a
+            single blip worth <strong>10,000 points</strong>. Drag the scrubber for
+            free, but every second you actually play costs points, a wrong guess
+            costs 500, and skipping scores nothing. Five songs, Easy to Brutal,
+            no timer, unlimited runs.
           </P>
         </header>
 
@@ -106,12 +104,15 @@ export default function SonglessPage() {
           as you play. Nothing is downloaded or stored, and every run is different:
           songs you just heard are held back so the next run feels fresh. Your best run
           is saved on your own device, and the share button copies a spoiler-free result
-          — your score and title, never the answers.
+          — your score and title, never the answers. The classic Heardle, from 2022,
+          gives you six guesses and a fixed ladder of 1, 2, 4, 7, 11 and 16 seconds;
+          Songless flips it — unlimited guesses, no ladder, and a points curve that
+          charges you for every second you play.
         </P>
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Songless</SectionTitle>
-        <P>A full run takes about five minutes. Here is the whole flow, step by step:</P>
+        <P>A full run takes about five minutes. Here is how a round works, step by step:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Start a run.</strong> Press the button on
@@ -184,8 +185,8 @@ export default function SonglessPage() {
         <Tips
           items={[
             {
-              title: "Learn the first sound, not the chorus",
-              body: "The game only ever plays from the start of the clip, so the opening drum hit, guitar chord or synth stab is the whole puzzle. Replay 0.1s a few times — it is free once paid for — and listen for the instrument before the melody.",
+              title: "Train your ear on the first sound",
+              body: "The game only ever plays from the start of the clip, so the opening drum hit, guitar chord or synth stab is the whole puzzle. Replay 0.1s a few times — it is free once paid for — and listen for the instrument before the melody. After five runs your ear for opening seconds will be noticeably sharper.",
             },
             {
               title: "Guess early — a wrong guess only costs 500",
@@ -204,8 +205,8 @@ export default function SonglessPage() {
               body: "The first two songs are the most familiar hits in the library, so be brave there and bank the points. The fifth song is where buying 3 or even 10 seconds is usually the right call.",
             },
             {
-              title: "Play another run straight away",
-              body: "Runs are unlimited and recently dealt songs are held back, so the next run is always fresh. Five runs in, your ear for opening seconds will be noticeably sharper than it was on the first.",
+              title: "Skip is cheaper than a blind guess spree",
+              body: "Guesses are unlimited, but every wrong one is still −500, and five wild guesses cost more than the song is worth at 30 seconds. If nothing comes to mind after 3 seconds, take the 0 and save your run for the next song.",
             },
           ]}
         />

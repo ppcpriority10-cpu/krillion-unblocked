@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Size It Up free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your best score is stored on your own device.",
+    a: "Yes. No sign-up, no install, nothing to pay — open the page and resize. It runs entirely in your browser, and your best run is kept in your browser, not on an account.",
   },
   {
     q: "How is the score worked out?",
@@ -83,11 +83,12 @@ export default function SizeItUpPage() {
             Size It Up
           </h1>
           <P>
-            How big is a blue whale next to a school bus? Is the Eiffel Tower
-            three times a football pitch, or thirty? Could you fit Israel
-            inside Eritrea five times over? Two silhouettes, one real
-            size — resize the target until it looks right, then lock it in and
-            see how far off you were.
+            Size It Up is a visual scale game: two silhouettes, one real size. The
+            white reference comes labelled with its true measurement — a blue whale
+            at 25 metres, the Eiffel Tower at 330 — and you{" "}
+            <strong>resize the pink target until it looks right beside it</strong>,
+            then lock it in. Five rounds a run, factor-based scoring where twice
+            too big and half too small cost exactly the same, no timer, unlimited runs.
           </P>
         </header>
 
@@ -99,24 +100,34 @@ export default function SizeItUpPage() {
           we can see together and terrible at comparing things we only know by
           name. A giraffe feels enormous until it stands next to a T. rex; the
           Moon feels huge until it sits beside the Earth. Every round puts two
-          real things side by side and asks you to trust your eye.
+          real things side by side and asks you to trust your eye — and if you
+          would rather guess numbers than resize shapes,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/whats-your-guess">
+            What&apos;s Your Guess?
+          </Link>{" "}
+          is the same instinct in number form.
         </P>
         <P>
           Every item in the game carries a real, published size — animals and
           vehicles by length, buildings by height, planets by diameter,
-          countries by area — so every reveal teaches you something true. Five rounds, no timer, and
-          the last two rounds count triple, which is where a run is won or
-          lost. Below the game you will find the full rules, the scoring table,
-          honest tips and answers to every question new players ask.
+          countries by area — so every reveal teaches you something true. Maps
+          lie about countries, by the way: on the usual world map Greenland
+          looks as big as Africa, but Africa is fourteen times larger, and a
+          country round compares area, not length — doubling an outline
+          quadruples its area, so a country twice as big looks only about
+          1.4 times wider. Five rounds, no timer, and the last two rounds
+          count triple, which is where a run is won or lost. Everything else —
+          the full rules, the scoring table, honest tips and the questions new
+          players ask most — is below the game.
         </P>
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Size It Up</SectionTitle>
-        <P>A full run takes about two minutes. Here is the whole flow, step by step:</P>
+        <P>A full run takes about two minutes. Here is how a run plays out, step by step:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
-            <strong className="text-ink">1. Start a run.</strong> Press the
-            button on the game card. You get five rounds, each with a new pair
+            <strong className="text-ink">1. Start a run.</strong> Tap Start on the
+            game card. You get five rounds, each with a new pair
             of silhouettes — nothing repeats within a run.
           </li>
           <li>
@@ -195,8 +206,8 @@ export default function SizeItUpPage() {
               body: "When the pair is far apart, zoom out until both outlines fit comfortably, then compare. A target clipped by the panel edge is a guess made blind.",
             },
             {
-              title: "Anchor on sizes you know cold",
-              body: "A door is about 2 metres, a bus about 11, a football pitch about 105. When the reference is unfamiliar, translate it into one of those first.",
+              title: "Memorise six anchors and use them everywhere",
+              body: "A door is about 2 metres, a school bus about 11, a football pitch about 105, a blue whale 25, a giraffe 5.5, the Eiffel Tower 330. When the reference is unfamiliar, translate it into one of those first — then resize from there.",
             },
             {
               title: "Use the ruler for big jumps, the drag for fine tuning",
@@ -204,7 +215,7 @@ export default function SizeItUpPage() {
             },
             {
               title: "Take your time on rounds 4 and 5",
-              body: "They count triple and they pair things further apart — a careful minute there is worth more than three fast rounds. There is no timer, so use it.",
+              body: "They count triple and they pair things further apart — a careful minute there is worth more than three fast rounds. There is no timer, so use it. And on country rounds, remember the area rule: a country twice as big looks only about 1.4 times wider.",
             },
           ]}
         />

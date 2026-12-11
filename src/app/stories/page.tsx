@@ -38,9 +38,22 @@ export default function StoriesIndexPage() {
           Stories
         </h1>
         <P>
-          Everything we know about playing well: rulebooks that actually match the code,
-          honest strategy, and the small print of daily games explained properly. New
-          stories land as the games evolve.
+          Rulebooks that match the code, honest strategy, and the small print
+          of daily games explained properly. Eleven guides cover the three
+          answer games —{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+            Krillion
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/noillirk">
+            Noillirk
+          </Link>{" "}
+          and{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-city">
+            Krillion City
+          </Link>{" "}
+          — plus Word Hunt, estimation, colour memory, Sequence, streaks and
+          playing together. New stories land as the games evolve.
         </P>
       </header>
 
@@ -62,8 +75,9 @@ export default function StoriesIndexPage() {
           Read the rulebook first, then take your first dive:{" "}
           <Link className="font-semibold text-steel hover:underline" href="/stories/how-to-play-krillion-unblocked">
             How to Play Krillion Unblocked
-          </Link>
-          . When the tiers feel familiar, the tips piece will move your score:{" "}
+          </Link>{" "}
+          covers the tiers, the timer and the depth meter. When the tiers feel
+          familiar, the tips piece will move your score:{" "}
           <Link className="font-semibold text-steel hover:underline" href="/stories/ten-tips-rarer-answers">
             10 Tips to Find Rarer Answers
           </Link>
@@ -71,7 +85,8 @@ export default function StoriesIndexPage() {
           <Link className="font-semibold text-steel hover:underline" href="/stories/when-does-krillion-unblocked-reset">
             When Does Krillion Unblocked Reset?
           </Link>{" "}
-          has the whole picture. The games themselves are linked from{" "}
+          has the whole picture — including why your puzzle is not always the
+          same as a friend's overseas. The games themselves are linked from{" "}
           <Link className="font-semibold text-steel hover:underline" href="/#games">
             the games section
           </Link>{" "}

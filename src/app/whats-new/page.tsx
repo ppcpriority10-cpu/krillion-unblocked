@@ -28,22 +28,22 @@ const ENTRIES = [
   {
     date: "11 December 2026",
     title: "Four new functions: Yesterday, dark mode, a 20th game and favourites.",
-    body: "Missed a day? Yesterday's daily puzzle is now playable for Krillion, Noillirk and Krillion City — practice only, your today's record stays untouched. The header gains a dark-mode switch, the 20th game What's Next? asks you to predict the next number in a sequence, and you can star games as favourites and filter the list to them.",
+    body: "Missed a day? Yesterday's daily puzzle is now playable for Krillion, Noillirk and Krillion City — practice only, so today's record stays untouched. The header gains a dark-mode switch, the 20th game, What's Next?, asks you to predict the next number in a sequence, and you can star games as favourites and filter the list to them.",
   },
   {
     date: "10 December 2026",
     title: "A new look, and a new home on Vercel.",
-    body: "The whole site gets a fresh lagoon-and-navy design with a bigger hero, brighter game cards and a floating header — and it now lives at krillion-unblocked.vercel.app with twenty games, including the new Riddle game.",
+    body: "The whole site gets a fresh lagoon-and-navy design with a bigger hero, brighter game cards and a floating header, and the collection reaches twenty games with the new Riddle game.",
   },
   {
     date: "December 2026",
     title: "New game: Riddle.",
-    body: "150 original riddles in a shuffled deck — one riddle, four answers, only one of them right. 100 points per correct answer, no timer, no daily lock. Play as many runs as you like at /riddle.",
+    body: "150 original riddles in a shuffled deck: one riddle, four answers, only one of them right. 100 points per correct answer, no timer, no daily lock — play as many runs as you like.",
   },
   {
     date: "December 2026",
     title: "Pakistan Pack: forty prompts about Pakistan",
-    body: "The first prompt pack gathers forty Pakistan-themed questions — cities and rivers, cricket and hockey greats, food, films, music, poets and festivals. Twenty come from the main answer bank and twenty were written for the pack. See the full question list on the new Packs pages.",
+    body: "The first prompt pack gathers forty Pakistan-themed questions — cities and rivers, cricket and hockey greats, food, films, music, poets and festivals. Twenty come from the main answer bank and twenty were written for the pack; the full question list is on the new Packs pages.",
   },
   {
     date: "December 2026",

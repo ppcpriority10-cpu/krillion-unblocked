@@ -21,12 +21,88 @@ export default function ForTeachersPage() {
         Krillion for Teachers
       </h1>
       <p className="ku-lede">
-        A daily puzzle the whole class plays together — on the board, on
-        shared screens, or on each student&apos;s own device. No accounts, no
-        sign-ups, no student data collected, and nothing to pay.
+        A free daily puzzle the whole class plays together — on the board, on
+        shared screens, or on each student&apos;s own device. One shared
+        puzzle, no accounts, no sign-ups, no student data collected, and
+        nothing to pay. A full dive takes about three minutes, so it fits a
+        lesson starter, a brain break, or the last five minutes of class.
       </p>
 
       <div className="mt-10 max-w-3xl space-y-6 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <h2 className="font-serif text-2xl font-bold text-foreground">
+            Which game, for which lesson?
+          </h2>
+          <p className="mt-3">
+            Every game on the site is free in the browser, but each one
+            teaches something different. Pick the game that matches the
+            lesson you are actually teaching:
+          </p>
+          <table className="mt-4 w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b-2 border-border text-left">
+                <th className="py-2 pr-2 text-foreground">Game</th>
+                <th className="py-2 pr-2 text-foreground">Best for</th>
+                <th className="py-2 text-right text-foreground">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-border">
+                <td className="py-2 pr-2 font-bold text-foreground">Krillion</td>
+                <td className="py-2 pr-2">Vocabulary and general knowledge</td>
+                <td className="py-2 text-right">~3 min</td>
+              </tr>
+              <tr className="border-b border-border">
+                <td className="py-2 pr-2 font-bold text-foreground">Noillirk</td>
+                <td className="py-2 pr-2">Predicting what a crowd will say</td>
+                <td className="py-2 text-right">~3 min</td>
+              </tr>
+              <tr className="border-b border-border">
+                <td className="py-2 pr-2 font-bold text-foreground">What&apos;s Your Guess?</td>
+                <td className="py-2 pr-2">Estimation and number sense</td>
+                <td className="py-2 text-right">~5 min</td>
+              </tr>
+              <tr className="border-b border-border">
+                <td className="py-2 pr-2 font-bold text-foreground">Word Hunt</td>
+                <td className="py-2 pr-2">Spelling and vocabulary</td>
+                <td className="py-2 text-right">90 sec</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-2 font-bold text-foreground">True or False</td>
+                <td className="py-2 pr-2">Quick fact-checking and myths</td>
+                <td className="py-2 text-right">~2 min</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="mt-3">
+            <Link href="/krillion-unblocked" className="font-bold text-steel hover:underline">
+              Krillion
+            </Link>{" "}
+            is the natural first pick: the rare answer wins, so students learn
+            to think past the first word that comes to mind.{" "}
+            <Link href="/noillirk" className="font-bold text-steel hover:underline">
+              Noillirk
+            </Link>{" "}
+            flips it — the most popular answer wins — so students practise
+            predicting what other people will say.{" "}
+            <Link href="/whats-your-guess" className="font-bold text-steel hover:underline">
+              What&apos;s Your Guess?
+            </Link>{" "}
+            is the maths pick: five estimation questions a day, scored on how
+            close the guess lands.{" "}
+            <Link href="/word-hunt" className="font-bold text-steel hover:underline">
+              Word Hunt
+            </Link>{" "}
+            is the spelling pick: a shared 4×4 letter grid, 90 seconds, words
+            the class finds together.{" "}
+            <Link href="/true-or-false" className="font-bold text-steel hover:underline">
+              True or False
+            </Link>{" "}
+            is the fastest pick: five statements a day, hands up for true or
+            false, then the reveal.
+          </p>
+        </section>
+
         <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-serif text-2xl font-bold text-foreground">
             How it works in a lesson
@@ -57,51 +133,16 @@ export default function ForTeachersPage() {
               activity, a brain break, or the last five minutes of a lesson.
             </li>
           </ol>
-        </section>
-
-        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <h2 className="font-serif text-2xl font-bold text-foreground">
-            Which games suit a classroom?
-          </h2>
-          <ul className="mt-3 space-y-2">
-            <li>
-              <Link href="/krillion-unblocked" className="font-bold text-steel hover:underline">
-                Krillion
-              </Link>{" "}
-              — best for vocabulary and general knowledge: the rare answer
-              wins, so students learn to think past the first word that
-              comes to mind.
-            </li>
-            <li>
-              <Link href="/noillirk" className="font-bold text-steel hover:underline">
-                Noillirk
-              </Link>{" "}
-              — best for thinking about crowds: the most popular answer
-              wins, so students practise predicting what other people will
-              say.
-            </li>
-            <li>
-              <Link href="/whats-your-guess" className="font-bold text-steel hover:underline">
-                What&apos;s Your Guess?
-              </Link>{" "}
-              — best for estimation and number sense: five questions a day,
-              scored on how close the guess lands.
-            </li>
-            <li>
-              <Link href="/word-hunt" className="font-bold text-steel hover:underline">
-                Word Hunt
-              </Link>{" "}
-              — best for spelling and vocabulary: a shared 4×4 letter grid,
-              90 seconds, words the class finds together.
-            </li>
-            <li>
-              <Link href="/true-or-false" className="font-bold text-steel hover:underline">
-                True or False
-              </Link>{" "}
-              — best for quick fact-checking: five statements a day, hands
-              up for true or false, then the reveal.
-            </li>
-          </ul>
+          <p className="mt-3">
+            One honest limit: a daily game gives you one puzzle a day, so a
+            second class cannot run a fresh round on the same device. For
+            repeat rounds,{" "}
+            <Link href="/unlimited" className="font-bold text-steel hover:underline">
+              Unlimited mode
+            </Link>{" "}
+            deals fresh prompts with no daily lock — the practice ground for
+            period three.
+          </p>
         </section>
 
         <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
@@ -122,8 +163,9 @@ export default function ForTeachersPage() {
             <Link href="/my-stats" className="font-bold text-steel hover:underline">
               Family Mode
             </Link>{" "}
-            adds a clear on-screen label for shared devices. The site shows
-            no ads and runs no tracking.
+            adds a clear on-screen label for shared devices. The site
+            currently shows no ads — the ad slots are empty placeholders —
+            and runs no tracking.
           </p>
         </section>
 
@@ -159,6 +201,48 @@ export default function ForTeachersPage() {
                 Submit a Prompt
               </Link>{" "}
               page for review.
+            </li>
+          </ul>
+        </section>
+
+        <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+          <h2 className="font-serif text-2xl font-bold text-foreground">
+            Questions teachers ask
+          </h2>
+          <ul className="mt-3 space-y-4">
+            <li>
+              <strong className="text-foreground">Does it work on school Chromebooks?</strong>{" "}
+              Yes. Everything runs in a normal browser — Chromebooks, tablets,
+              laptops and the classroom screen — with nothing to install and
+              no account. Whether a school network allows the site is the
+              network&apos;s own policy, so check with your IT team first.
+            </li>
+            <li>
+              <strong className="text-foreground">Is any student data collected?</strong>{" "}
+              No. There are no accounts, no names and no tracking. Scores and
+              streaks live only in the browser on the device that played, and
+              clearing the browser&apos;s site data erases them completely.
+            </li>
+            <li>
+              <strong className="text-foreground">Can thirty students play at once?</strong>{" "}
+              Yes, as a class: project the game, collect answers on
+              mini-whiteboards, and type the class&apos;s pick. For pairs,
+              pass-and-play mode on the three answer games lets two players
+              share one device with separate scores.
+            </li>
+            <li>
+              <strong className="text-foreground">What ages is it for?</strong>{" "}
+              The prompts are school-safe and the games need no reading level
+              beyond the prompt itself. Younger players do best with the
+              timer switched off in relaxed mode; use your judgement for your
+              class, as you would for any classroom game.
+            </li>
+            <li>
+              <strong className="text-foreground">Can students write their own prompts?</strong>{" "}
+              Yes. Students can draft “Name a…” questions and submit them on
+              the Submit a Prompt page for review. It doubles as a writing
+              exercise: a good prompt is specific, fair, and has more than
+              one right answer.
             </li>
           </ul>
         </section>

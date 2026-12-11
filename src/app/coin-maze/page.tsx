@@ -24,31 +24,27 @@ export const metadata: Metadata = pageMetadata({
 const FAQS = [
   {
     q: "Is Coin Maze free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your best time is stored on your own device.",
+    a: "Yes — free in full, with no account, no download and nothing to pay for. The maze runs entirely in your browser, your best time is saved on your own device, and no part of your run is ever sent to a server.",
   },
   {
     q: "How does sliding work?",
-    a: "One press of an arrow key, WASD or an on-screen arrow slides you along a whole straight corridor until a hedge is directly ahead — you cannot stop halfway or move one cell at a time. Press into a hedge and nothing happens. Each press takes you to the next corner, where you choose the next turn.",
+    a: "One press of an arrow key, WASD or an on-screen arrow slides you along a whole straight corridor until a hedge is directly ahead. You cannot stop halfway or move one cell at a time, and pressing into a hedge does nothing. Each press takes you to the next corner, where you choose the next turn.",
   },
   {
     q: "What does the chaser do?",
-    a: "Shortly after you start moving, a violet chaser appears and replays the exact route you took, trailing about eight seconds behind you. It never cuts corners or hunts you down — it only follows where you have already been. Keep sliding and it can never reach you; stop in one place for eight seconds and it will catch up.",
+    a: "Shortly after you start moving, a violet chaser appears and replays the exact route you took, trailing about eight seconds behind you. It never cuts corners and never hunts you down live. It only follows where you have already been. Keep sliding and it can never reach you; stop in one place for eight seconds and it will catch up.",
   },
   {
     q: "What happens when the chaser catches me?",
-    a: "Only the current stage restarts: you go back to its start and all of its coins come back. Your stage number stays the same and the clock keeps running — getting caught costs you time, not the run. There are no lives to lose.",
+    a: "Only the current stage restarts, with all its coins back and you at its start. Your stage number stays the same and the clock keeps running, so getting caught costs you time, not the run. There are no lives to lose, and the stage keeps the same layout, so the attempt that just ended teaches you the next one.",
   },
   {
     q: "Are the mazes the same every time I play?",
-    a: "No. Every run grows three fresh mazes, so no two games play alike. Within one run, though, a stage keeps the same layout if you get caught and it restarts — you can learn from the attempt that just ended.",
+    a: "No. Every run grows three fresh mazes, so no two games play alike. Within one run, though, a stage keeps the same layout if you get caught and it restarts — you can learn from the attempt that just ended instead of facing a new maze.",
   },
   {
     q: "Can I play Coin Maze on my phone?",
-    a: "Yes. The on-screen arrow pad below the board works with taps, and the maze scales to fit small screens. On a keyboard, arrow keys and WASD both work.",
-  },
-  {
-    q: "What counts as a good time?",
-    a: "There is no target to beat — your only opponent is your own best time, which is saved on your device after your first finished run. A first clear often lands around three to five minutes; a clean run with no catches and no wasted slides is much faster.",
+    a: "Yes. The on-screen arrow pad below the board works with taps, and the maze scales to fit small screens. On a keyboard, arrow keys and WASD both work, and the game runs in any modern browser on phones, tablets, laptops and school computers.",
   },
 ];
 
@@ -60,7 +56,7 @@ export default function CoinMazePage() {
           name: "Coin Maze",
           slug: "coin-maze",
           description:
-            "A slide-and-collect maze game. Slide through a garden hedge maze, gather every sun coin, and outrun a chaser that replays your exact route eight seconds behind you. Three stages, one clock.",
+            "A slide-and-collect maze game. Slide through a garden hedge maze, gather every sun coin, and outrun a chaser that replays your exact route eight seconds behind you. Three stages — Easy, Medium, Hard — one clock, no lives.",
           genre: "Puzzle / Maze",
         })}
       />
@@ -84,9 +80,11 @@ export default function CoinMazePage() {
             Coin Maze
           </h1>
           <P>
-            One press sends you sliding along a whole corridor until a hedge stops you.
-            Collect every sun coin across three garden mazes — while the chaser replays
-            your exact route eight seconds behind you. Keep moving and it can never catch
+            Coin Maze is a slide-and-collect maze game: one press sends you
+            sliding along a whole corridor until a hedge stops you, and every
+            corridor cell holds a sun coin. Three garden mazes stand between
+            you and your best time — and a violet chaser replays your exact
+            route eight seconds behind you. Keep moving and it can never catch
             you. Hesitate, and it will.
           </P>
         </header>
@@ -94,25 +92,41 @@ export default function CoinMazePage() {
         {/* about the game — moved under the board */}
         <SectionTitle id="about">One rule, three mazes, no hiding</SectionTitle>
         <P>
-          Coin Maze is built on a single readable idea: <strong>slide, collect, don&apos;t
-          stop.</strong> You never steer one cell at a time — every press commits you to a
-          full corridor, so the game is about reading the maze a turn ahead and choosing
-          slides that sweep up coins on the way. The chaser turns that into a race without
-          a countdown: it follows the exact path you already took, so the pressure comes
-          from your own trail, not from a timer ticking down.
+          The game is built on a single readable idea: <strong>slide, collect,
+          don&apos;t stop.</strong> You never steer one cell at a time — every
+          press commits you to a full corridor, so the game is about reading
+          the maze a turn ahead and choosing slides that sweep up coins on the
+          way. The chaser turns that into a race without a countdown: it
+          follows the exact path you already took, so the pressure comes from
+          your own trail, not from a timer ticking down. The closest cousin on
+          this site is the <a href="/air-hockey">Air Hockey</a> sliding
+          puzzle, which plays by the same slide-until-you-stop rule on a
+          12×12 board.
         </P>
         <P>
-          Every run grows three fresh mazes, so no two games play alike — but within a run,
-          a stage keeps its layout after a catch, so the attempt that just ended teaches
-          you the one ahead. There are no points and no lives. Your only score is your
-          total time, and your best time is saved on your own device. Below the game you
-          will find the full rules, the stage table, honest tips and answers to every
+          Every run grows three fresh mazes, so no two games play alike — but
+          within a run, a stage keeps its layout after a catch, so the attempt
+          that just ended teaches you the one ahead. There are no points and
+          no lives. Your only score is your total time, and your best time is
+          saved on your own device. Below the game you will find the facts,
+          the full rules, the stage table, honest tips and answers to every
           question new players ask.
         </P>
+        <CopyTable
+          headers={["The facts", "Coin Maze here"]}
+          rows={[
+            ["Movement", "Slide a whole corridor at a time — no single-cell steps"],
+            ["Stage 1 — Easy", "13 × 11 snake path, 29 coins, no branches"],
+            ["Stage 2 — Medium", "19 × 17 maze with 3 loops, 60–71 coins"],
+            ["Stage 3 — Hard", "23 × 19 maze with 4 loops, 90–99 coins"],
+            ["Chaser", "Replays your exact route, 8 seconds behind you"],
+            ["Score", "Total time across all three stages; best time saved on your device"],
+          ]}
+        />
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Coin Maze</SectionTitle>
-        <P>A full run takes about three to five minutes. Here is the whole flow, step by step:</P>
+        <P>A full run takes about three to five minutes. Here is the run, step by step:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Press Play.</strong> The clock starts at once
@@ -168,6 +182,30 @@ export default function CoinMazePage() {
           fast you commit to each turn. Medium adds loops, so a wrong turn costs time
           instead of ending in a dead end. Hard is simply more maze — more coins, more
           junctions, and more chances to hesitate while the chaser closes in.
+        </P>
+
+        {/* the twist */}
+        <SectionTitle id="chaser">Your own trail is the danger</SectionTitle>
+        <P>
+          Most maze chasers hunt you; this one does something stranger — it
+          replays you. The violet chaser follows the exact route you took,
+          eight seconds behind, which means the danger is not a monster with a
+          plan — it is your own history. A straight, purposeful route is safe,
+          because by the time the chaser reaches a corner you left it long ago.
+          A hesitant route is dangerous, because every pause and every backtrack
+          is a place the chaser will visit, on schedule.
+        </P>
+        <P>
+          That changes how you play: backtracking is the one thing you should
+          almost never do, because the chaser is already on that path, coming
+          toward you. Dead ends are the second trap — a coin at the end of a
+          dead end is only worth taking on the way in, because coming back out
+          walks you straight toward the chaser. And the mazes themselves are
+          built for this movement: every junction sits at the end of a corridor,
+          never halfway along one, so a slide always ends where a turn is
+          possible and every coin is reachable. No other sliding maze game
+          explains its chaser this honestly — most just call it a hunter and
+          leave it there.
         </P>
 
         {/* tips */}

@@ -44,10 +44,6 @@ const FAQS = [
     a: "No — one attempt per day. Once you finish the five, the game shows your score, your share grid and a countdown to midnight. If you want more, Practice mode is right there.",
   },
   {
-    q: "What does the share grid mean?",
-    a: "One ✅ for every statement you got right and one ❌ for every one you missed, in order. It never shows the statements or the answers, so it is safe to share without spoiling the quiz for anyone.",
-  },
-  {
     q: "What kinds of statements are in the quiz?",
     a: "General knowledge you can check: capitals, languages and currencies, animals and nature, science, space, history, the human body, sport, music and art, maths, language and everyday life. Every statement is one short sentence, clearly true or clearly false — no trick wording, no invented statistics.",
   },
@@ -85,9 +81,12 @@ export default function TrueOrFalsePage() {
             True or False
           </h1>
           <P>
-            Five statements, two buttons, no hiding place.{" "}
-            <strong>Tap TRUE or FALSE — 100 points for every correct answer</strong>,
-            a one-line explanation after each, and a perfect round is 500.
+            True or False is a daily true/false quiz: five original statements a
+            day, one tap for TRUE or FALSE,{" "}
+            <strong>100 points for every correct answer</strong>, a perfect round
+            is 500. Every reveal carries a one-line explanation, so a wrong answer
+            still teaches you the fact. Same five statements for everyone today;
+            endless Practice rounds when the daily is done.
           </P>
         </header>
 
@@ -100,14 +99,20 @@ export default function TrueOrFalsePage() {
           the human body, sport, music and everyday life. Each one is written to be
           clearly true or clearly false, and each reveal tells you the fact behind
           it, so a wrong answer still leaves you smarter. The same five statements
-          for everyone each day reset at midnight.
+          go to everyone each day, and the daily resets at local midnight, like the
+          flagship{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+            Krillion Unblocked
+          </Link>{" "}
+          daily.
         </P>
 
         <SectionTitle id="how-to-play">How to play</SectionTitle>
         <ol className="mt-4 max-w-3xl list-decimal space-y-3 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-steel">
           <li>
             <strong className="text-foreground">Read the statement.</strong> Five are
-            drawn daily from a bank of 1,825 — one short sentence each.
+            drawn daily from a bank of 1,825 — one short sentence each, and every one
+            of them is either clearly true or clearly false.
           </li>
           <li>
             <strong className="text-foreground">Tap TRUE or FALSE.</strong> Big
@@ -128,7 +133,7 @@ export default function TrueOrFalsePage() {
           </li>
         </ol>
 
-        <SectionTitle id="scoring">Scoring</SectionTitle>
+        <SectionTitle id="scoring">Scoring: flat, fair, 500 at the top</SectionTitle>
         <CopyTable
           headers={["Result", "Points", "What it means"]}
           rows={[
@@ -142,15 +147,17 @@ export default function TrueOrFalsePage() {
           The scoring is deliberately flat: no streak bonus, no speed bonus, no
           partial credit. A statement about the capital of Japan is worth exactly
           the same as a statement about the Moon landing, so the only skill that
-          matters is knowing — or honestly guessing — what is true.
+          matters is knowing — or honestly guessing — what is true. Most rival
+          true-or-false games add a countdown or a speed bonus; here the clock
+          never appears, and the score is a pure record of judgement.
         </P>
 
         <SectionTitle id="tips">Three habits of good true-or-false players</SectionTitle>
         <Tips
           items={[
             {
-              title: "Distrust the confident-sounding wrong one",
-              body: "False statements are written to sound plausible — a wrong capital, a swapped planet, a number one off. If a statement feels a little too neat, slow down and check it against what you actually know.",
+              title: "Watch for always, never and every",
+              body: "False statements are written to sound plausible — a wrong capital, a swapped planet, a number one off. But a statement that claims something universal is usually the false one: the world is full of exceptions, and the word 'always' is the tell. If a statement feels a little too neat, slow down.",
             },
             {
               title: "Read the explanation, not just the tick",

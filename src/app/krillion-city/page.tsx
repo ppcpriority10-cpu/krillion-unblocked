@@ -45,31 +45,27 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Is Krillion City free to play?",
-    a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your scores are stored on your own device.",
+    a: "Yes — free from the first prompt to the last, with no account to create, nothing to download and no paywall waiting further up the climb. Everything runs in your browser, and your results stay on your own device.",
   },
   {
     q: "When does the daily game reset?",
-    a: "At midnight in your own local time zone. After you finish, the result screen shows a countdown to the next climb. Streaks count consecutive calendar days on your device's clock.",
-  },
-  {
-    q: "What does 'One in a Krillion' mean?",
-    a: "It is the top tier: 100 points for an answer so rare that almost nobody in our survey crowd gave it. Answers are scored on a popularity scale from 1 (nearly unique) to 100 (the first word everyone blurts out).",
-  },
-  {
-    q: "Why did my answer score zero?",
-    a: "A 'No Catch' means your answer was not on the answer board for that prompt at all. The board is broad — hundreds of answers across the bank — but it cannot contain everything. Light plural and spelling variations are matched automatically.",
-  },
-  {
-    q: "Can I play Krillion City on my phone?",
-    a: "Yes. The game is built mobile-first: big touch targets, a comfortable keyboard layout and a timer that is easy to read at a glance. It works in any modern browser on phones, tablets, laptops and school computers.",
+    a: "When your device's clock passes midnight, local time. The result screen counts down to the next climb, and a streak is simply a run of consecutive calendar days on that clock.",
   },
   {
     q: "How is Krillion City different from Krillion Unblocked?",
     a: "Same rules, its own seven daily prompts, opposite direction. In Krillion Unblocked the rarest answer dives you deeper into the ocean; in Krillion City the rarest answer flies you higher up the skyline — from street level, past the rooftops, above the clouds and into the night sky.",
   },
   {
+    q: "Why did my answer score zero?",
+    a: "That is a 'No Catch': the answer you gave was not on the board for that prompt. Hundreds of answers sit on each board, but no board can hold every valid word — and small plural or spelling slips are forgiven automatically, so a zero means the board genuinely did not have it.",
+  },
+  {
+    q: "Can I play Krillion City on my phone?",
+    a: "Yes. The game is built mobile-first: big touch targets, a comfortable keyboard layout and a timer that is easy to read at a glance. It works in any modern browser on phones, tablets, laptops and school computers.",
+  },
+  {
     q: "Can I play yesterday's Krillion City?",
-    a: "Yes — Yesterday mode replays yesterday's seven prompts with the same scoring. It is practice only: it does not count toward today's climb, your streak or your daily record, and you can play it as often as you like. Use the 'Play yesterday's climb' link under the game.",
+    a: "Yes — Yesterday mode deals yesterday's seven prompts again with the same scoring, purely as practice. It leaves today's climb, your streak and your daily record untouched, and you can replay it as often as you like. Look for the 'Play yesterday's climb' link under the game.",
   },
 ];
 
@@ -105,74 +101,102 @@ export default function KrillionCityPage() {
             Krillion City
           </h1>
           <P>
-            The most obvious answer scores the least, and the rarest answer scores the
-            most. Seven prompts, 25 seconds each, one answer per prompt — and one attempt
-            a day. Everyone playing today gets the same seven prompts.
+            Krillion City is a free daily answer game where the rarest answer wins — and
+            every point lifts you ten metres up the skyline. Seven open prompts a day, 25
+            seconds each, one attempt: a perfect 700-point climb reaches 7,000 metres,
+            above the clouds and into the night sky.
+          </P>
+          <P>
+            It is the Krillion family&apos;s climbing game: the same rare-answer rules as{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
+              Krillion Unblocked
+            </Link>
+            , its own seven prompts, and the opposite direction — up instead of down. No
+            login, no download, and a fresh set every day at your local midnight, drawn
+            from our own 7,704-prompt bank across nine categories. This site is
+            independent, not affiliated with krillion.io.
           </P>
         </header>
         <div className="mt-10">
           <AdSlot format="leaderboard" />
         </div>
 
+        <CopyTable
+          headers={["At a glance", "Krillion City"]}
+          rows={[
+            ["Daily prompts", "7, its own set — never Krillion's"],
+            ["Time per prompt", "25 seconds, one answer each"],
+            ["Top score", "700 points = 7,000 metres of height"],
+            ["Reset", "Local midnight, on your device's clock"],
+            ["Cost", "Free — no login, no download"],
+            ["Prompt bank", "7,704 prompts in 9 categories"],
+            ["Streak", "Consecutive days, stored in your browser"],
+          ]}
+        />
+
         {/* about the game — moved under the board */}
-        <SectionTitle id="about">What makes the climb addictive</SectionTitle>
+        <SectionTitle id="about">What is Krillion City?</SectionTitle>
         <P>
-          Krillion City is a daily answer game with a simple twist that changes
-          everything: <strong>the most obvious answer scores the least, and the rarest
-          answer scores the most.</strong> One attempt a day, so every choice matters — and
-          comparing heights with friends is irresistibly unfair.
+          Krillion City takes the rare-answer idea — the correct answer almost nobody else
+          gives scores the most — and points it at the sky. There is no separate game out
+          in the world called Krillion City to copy: this is our own sibling game, built
+          on the same bank and the same tiers as Krillion Unblocked, with a skyline
+          instead of an ocean. The question on every prompt is the same kind of open
+          question, and the skill is the same too.
         </P>
         <P>
-          Every point you earn is ten metres of height. A perfect game reaches 7,000
-          metres — above the clouds and into the night sky. Most good climbs land between
-          1,500 and 4,500 metres; great ones keep going. Below the game you will find the
-          full rules, the tier table, honest tips and answers to every question new
-          climbers ask.
+          The climb gives the game its character. A common answer leaves you near the
+          street, watching the rooftops from below. A rare answer carries you past the
+          towers, through the cloud layer, and — on a great day — to a height where the
+          city below looks like a lit map. One attempt a day keeps every answer honest,
+          and the shared daily set means friends climb the same seven prompts you do.
         </P>
 
         {/* how to play */}
         <SectionTitle id="how-to-play">How to play Krillion City</SectionTitle>
-        <P>A full climb takes about three minutes. Here is the whole flow, step by step:</P>
+        <P>A full climb takes about three minutes. Here is how a climb unfolds, step by step:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
-            <strong className="text-ink">1. Start today&apos;s climb.</strong> Press the
-            button on the game card. You get seven prompts drawn from the answer bank — the
-            same seven for every player on the same calendar day.
+            <strong className="text-ink">1. Begin the climb.</strong> Tap the button on
+            the game card. Seven prompts arrive from the answer bank — the same seven for
+            every player on the same calendar day.
           </li>
           <li>
-            <strong className="text-ink">2. Read the prompt.</strong> Something like
-            &ldquo;Name a fruit&rdquo; or &ldquo;Name something people are afraid of&rdquo;.
-            The timer ring starts draining immediately — you have 25 seconds.
+            <strong className="text-ink">2. Read the whole prompt.</strong> Something like
+            &ldquo;Name a spice&rdquo; or &ldquo;Name a city in Asia&rdquo;. Rules in
+            brackets decide what counts, so read them before you answer. The timer ring
+            starts draining at once — 25 seconds.
           </li>
           <li>
-            <strong className="text-ink">3. Type one single answer.</strong> Not a list, not
-            a sentence. If the timer dies first, the prompt scores zero and the climb moves
-            on. Press Enter or tap Submit when you are happy.
+            <strong className="text-ink">3. Type one answer.</strong> A single word or name,
+            never a list or a sentence. If the clock runs out, that prompt scores zero and
+            the climb carries on. Press Enter or tap Submit when you are ready.
           </li>
           <li>
-            <strong className="text-ink">4. See your tier.</strong> The reveal shows which
-            of the six tiers your answer landed in, how many points it earned and a hint
-            about how the crowd behaves. Then you choose when to continue.
+            <strong className="text-ink">4. See where you landed.</strong> The reveal shows
+            your tier, your points and a hint about how the crowd thinks. Then you decide
+            when to move on to the next prompt.
           </li>
           <li>
-            <strong className="text-ink">5. Repeat until prompt seven.</strong> Your height
-            climbs with every point. There is no way to go back and change an answer —
-            choose like it matters.
+            <strong className="text-ink">5. Keep climbing to prompt seven.</strong> Height
+            builds with every point, and there is no going back to fix an earlier answer —
+            treat each one as final.
           </li>
           <li>
-            <strong className="text-ink">6. Collect your result.</strong> The result screen
-            shows your score out of 700, your height, a tier square for each prompt and your
-            streak. The share box copies a spoiler-free result — no answers, ever.
+            <strong className="text-ink">6. Take your result.</strong> The result screen
+            shows your score out of 700, your height, a tier square per prompt and your
+            streak. The share box copies your result without any answers in it, so friends
+            see the height, never the words.
           </li>
         </ol>
 
         {/* scoring */}
         <SectionTitle id="scoring">Scoring and the six tiers</SectionTitle>
         <P>
-          Every accepted answer in our bank carries a popularity score from 1 to 100 based
-          on how commonly a survey crowd gives it. Your answer&apos;s popularity decides its
-          tier and points. Plurals and small spelling variations are matched automatically,
-          so &ldquo;tomatoes&rdquo; scores the same as &ldquo;tomato&rdquo;.
+          Each accepted answer in our bank holds a popularity score from 1 to 100, set by
+          how often a survey crowd gave it. That score decides the tier, and the tier
+          decides the points. Plurals and small spelling slips are matched for you, so
+          &ldquo;tomatoes&rdquo; counts the same as &ldquo;tomato&rdquo;.
         </P>
         <CopyTable
           headers={["Tier", "How common the answer is", "Points"]}
@@ -187,40 +211,76 @@ export default function KrillionCityPage() {
           ]}
         />
         <P>
-          Points convert to height at ten metres per point, so 700 points reaches the full
-          7,000 metres. The animated height meter fills as your total grows, passing street
-          level, the rooftops, the skyline, above the clouds and finally the edge of space.
-          A &ldquo;Too Clever&rdquo; is the tier that teaches the most: it means your answer
-          was on the board but far more popular than your instinct claimed.
+          Points become height at ten metres each, so 700 points is the full 7,000 metres.
+          The height meter rises as your total grows, past street level, the rooftops, the
+          skyline, above the clouds and finally the edge of space. A &ldquo;Too
+          Clever&rdquo; is the most useful tier to study: it means your answer felt rare
+          to you and to plenty of other players too.
         </P>
+
+        {/* the climb in heights */}
+        <SectionTitle id="height-milestones">The climb, floor by floor</SectionTitle>
+        <P>
+          Height makes the score easy to picture. Around 100 metres you are at the top of
+          a tall tower; at 1,000 metres you are level with the highest rooftops and
+          antennas of a real city. By 2,000 metres you are inside the cloud layer, and at
+          7,000 metres you are above most clouds entirely, higher than many mountain
+          summits, looking down on weather.
+        </P>
+        <P>
+          Most solid climbs end somewhere between 1,500 and 4,500 metres — comfortably
+          above the rooftops, short of the clouds. Past 5,000 metres means at least a
+          couple of Deep Cuts went in. The full 7,000 takes seven answers almost nobody
+          else found, which is why it is worth chasing for weeks rather than expecting on
+          day one.
+        </P>
+
+        {/* city vs krillion */}
+        <SectionTitle id="vs-krillion">Krillion City vs Krillion Unblocked</SectionTitle>
+        <P>
+          The two games are siblings, not rivals. Play both each morning and you get
+          fourteen prompts of practice instead of seven — and because their sets never
+          overlap, nothing you learn in one spoils the other.
+        </P>
+        <CopyTable
+          headers={["", "Krillion Unblocked", "Krillion City"]}
+          rows={[
+            ["Direction", "Down, to 7,000 m depth", "Up, to 7,000 m height"],
+            ["Daily prompts", "7, its own set", "7, its own set"],
+            ["Timer", "25 seconds per prompt", "25 seconds per prompt"],
+            ["Top tier", "One in a Krillion — 100", "One in a Krillion — 100"],
+            ["Reset", "Local midnight", "Local midnight"],
+            ["Cost", "Free", "Free"],
+          ]}
+        />
 
         {/* tips */}
         <SectionTitle id="tips">Six tips to climb higher today</SectionTitle>
         <Tips
           items={[
             {
-              title: "Let the obvious answer pass",
-              body: "Whatever arrives first — banana, lion, Christmas — is what a million people type. Name it silently, then reach one branch lower: a variety, a cousin, a region.",
+              title: "Start from the edge of the map",
+              body: "The crowd names the famous places and the famous things. Think of the small town, the minor river, the second city — the edges of the map are where the rare answers live.",
             },
             {
-              title: "Go from category to member",
-              body: "The crowd answers in categories; the height lives in specific members. Fruit → not apple but loquat. Instrument → not guitar but ocarina. Specificity is the single most reliable points-gainer.",
+              title: "Borrow a word from another language",
+              body: "Spice prompts love asafoetida and grains of paradise; fruit prompts love quince and medlar. A word from another food culture is specific, valid, and usually far from the crowd.",
             },
             {
-              title: "Borrow from other cuisines and languages",
-              body: "Bread prompts love lavash and injera. Drink prompts love lassi and horchata. Food culture outside your own is a deep-cut farm that never runs out.",
+              title: "Name the odd one out in the family",
+              body: "Instrument → not violin but balalaika. Animal → not lion but okapi. The crowd picks the family favourite; the height is in the cousin nobody mentions.",
             },
             {
-              title: "Use the full 25 seconds on hard prompts",
-              body: "An answer at second 23 scores exactly like one at second 3 — but is usually two tiers rarer, because you had to dig for it. Fast is only good when the fast answer is already rare.",
+              title: "Answer late on purpose",
+              body: "Nothing rewards speed here — an answer at second 23 is worth exactly what it is worth at second 3. Spend the time hunting for the third answer instead of submitting the first.",
             },
             {
-              title: "Respect Plankton on a risky hunch",
-              body: "Ten sure points beat a hoped-for No Catch-turned-zero. If your exotic answer is really an invented word, take the safe on-board answer and keep the height.",
+              title: "Keep a safe answer in your pocket",
+              body: "Before you gamble on an exotic guess, know your safe fallback. Ten certain points keep the climb moving; a guessed word that is not on the board at all scores nothing.",
             },
             {
-              title: "Train in Unlimited before you climb",
-              body: "Unlimited mode uses the same bank with no daily lock. Twenty practice prompts teaching your rarity instinct will do more for tomorrow's score than any lucky guess today.",
+              title: "Warm up in Unlimited first",
+              body: "Krillion Unlimited uses the same bank with no daily lock. Twenty practice prompts before the climb sharpen the exact instinct — spotting the crowd's answer and stepping past it — that the daily set will test.",
             },
           ]}
         />

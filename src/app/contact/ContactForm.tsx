@@ -1,10 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+const TOPICS = [
+  "Feedback",
+  "Suggest a game",
+  "New prompt idea",
+  "New estimation question",
+  "Bug report",
+  "Business / advertising",
+  "Other",
+];
 
 /**
  * Demo contact form — no backend. On submit it shows a confirmation note
  * and offers a prefilled mailto: link so the message still reaches us.
+ *
+ * A `?subject=` link (e.g. the "Suggest a game" card on the home page)
+ * prefills the topic — and therefore the mailto subject — when it matches
+ * a known topic. A `?game=` link (the "Report a problem" link under each
+ * game) adds the game slug to the mailto subject. Mailto only: nothing is
+ * sent or auto-added anywhere.
  */
 export function ContactForm({ email }: { email: string }) {
   const [name, setName] = useState("");
@@ -12,9 +28,23 @@ export function ContactForm({ email }: { email: string }) {
   const [message, setMessage] = useState("");
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
+  const [game, setGame] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const subject = params.get("subject");
+    if (subject && TOPICS.includes(subject)) {
+      setTopic(subject);
+    }
+    const gameParam = params.get("game");
+    if (gameParam) {
+      setGame(gameParam);
+    }
+  }, []);
 
   const mailtoHref = () => {
-    const subject = encodeURIComponent(`[Krillion] ${topic} — ${name || "visitor"}`);
+    const gameSuffix = game ? ` (${game})` : "";
+    const subject = encodeURIComponent(`[Krillion] ${topic}${gameSuffix} — ${name || "visitor"}`);
     const body = encodeURIComponent(`${message}\n\n— ${name || "A visitor"}`);
     return `mailto:${email}?subject=${subject}&body=${body}`;
   };
@@ -96,12 +126,9 @@ export function ContactForm({ email }: { email: string }) {
             onChange={(e) => setTopic(e.target.value)}
             className={`mt-1.5 ${inputCls}`}
           >
-            <option>Feedback</option>
-            <option>New prompt idea</option>
-            <option>New estimation question</option>
-            <option>Bug report</option>
-            <option>Business / advertising</option>
-            <option>Other</option>
+            {TOPICS.map((t) => (
+              <option key={t}>{t}</option>
+            ))}
           </select>
         </div>
       </div>

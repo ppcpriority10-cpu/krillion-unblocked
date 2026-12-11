@@ -62,12 +62,12 @@ export default function UnlimitedPage() {
       {/* game first — full-bleed, playdaily style */}
       <KrillionGame mode="unlimited" />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-orange-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-orange-800">
+          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel">
             Unlimited mode · Always open
           </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Krillion Unlimited
           </h1>
           <P>

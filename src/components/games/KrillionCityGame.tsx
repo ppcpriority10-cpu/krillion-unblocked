@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { usePromptGame } from "@/hooks/usePromptGame";
-import { dailyNumber } from "@/lib/daily";
+import { usePromptGame, type PromptGameInitialState } from "@/hooks/usePromptGame";
+import { usePassAndPlay, useRelaxedMode } from "@/components/game/useGameModes";
+import { useResumeGame } from "@/components/game/useResumeGame";
+import {
+  clearResumeState,
+  saveResumeState,
+  type ResumeState,
+} from "@/lib/game-extras";
+import { dailyNumber, formatLongDate, yesterdayKey } from "@/lib/daily";
 import { MidnightCountdown } from "@/components/game/MidnightCountdown";
 import { CityCanvas } from "@/components/game/pixel/CityCanvas";
 import { PixelSprite } from "@/components/game/pixel/PixelSprite";
@@ -11,23 +18,33 @@ import { RarityReveal } from "@/components/game/RarityReveal";
 import { ResultsLog } from "@/components/game/ResultsLog";
 import {
   AnswerBar,
+  CountUp,
   DepthHud,
   DepthRuler,
+  GameModeToggles,
   LoadingScreen,
   NavyButton,
+  PassAndPlayBar,
+  PassAndPlayResult,
   PipsChip,
   PixelCta,
   PixelLogo,
   PromptCard,
   QuitButton,
+  ResultsMascot,
+  ResumePrompt,
   SoundButton,
   SoundProvider,
   useGameSound,
+  WinCelebration,
 } from "@/components/game/ArcadeUI";
 import { startAmbience, stopAmbience } from "@/lib/sound";
 import { formatNumber } from "@/lib/scoring";
 import { difficultyFor } from "@/lib/categories";
 import { clipboardCopy } from "@/lib/share";
+import { SITE_HOST } from "@/lib/site";
+import { awardBadge } from "@/lib/badges";
+import { ChallengeAFriend } from "@/components/game/ChallengeAFriend";
 
 /**
  * Krillion City — the same daily answer game as Krillion, but you
@@ -111,13 +128,59 @@ function BirdSwimmer({ pixel = 2 }: { pixel?: number }) {
   );
 }
 
-function KrillionCityInner() {
+/** Boot props for the ReadyShell contract (see the snapshot
+ *  ReadyShell.tsx — same contract as Krillion/Noillirk, so a City
+ *  wrapper can land later): fired once when boot resolves, and a
+ *  start nonce bumped by the shell's BEGIN tap. All optional with
+ *  safe defaults — the game works unchanged when no shell passes
+ *  them. */
+export interface GameBootProps {
+  onBootComplete?: () => void;
+  onBootError?: () => void;
+  startRequest?: number;
+}
+
+function KrillionCityInner({
+  mode = "daily",
+  initialState,
+  onResumeRequest,
+  onBootComplete,
+  onBootError,
+  startRequest,
+}: {
+  /* (26) "yesterday" replays yesterday's daily set, practice only. */
+  mode?: "daily" | "yesterday";
+  initialState?: PromptGameInitialState;
+  onResumeRequest?: (saved: ResumeState) => void;
+} & GameBootProps) {
+  /* (26) Yesterday: replay yesterday's daily set. Practice only —
+     forced relaxed (below) so the finished game is never written
+     to the daily record or the streak. */
+  const isYesterday = mode === "yesterday";
+  /* (24)/(23) ready-screen mode prefs, persisted per game. */
+  const relaxedMode = useRelaxedMode("krillion-city");
+  const passPlay = usePassAndPlay("krillion-city");
+  /* (25) saved in-progress game, if any. */
+  const resume = useResumeGame("krillion-city");
   const game = usePromptGame({
     gameKey: "krillion-city",
     scoring: "rare",
     daily: true,
     promptsPerGame: 7,
-    secondsPerPrompt: 25,
+    secondsPerPrompt: isYesterday
+      ? Number.POSITIVE_INFINITY
+      : relaxedMode.relaxed
+        ? Number.POSITIVE_INFINITY
+        : 25,
+    /* (26) Yesterday: relaxed is FORCED, not the toggle — it is
+       what keeps the finished game out of the daily record and the
+       streak (finishDaily early-returns when relaxed). The deck
+       itself must come from dailyPrompts(yesterdayKey(), "krillion-city"):
+       usePromptGame supplies it through the playDateKey option
+       (see functions-round-yesterday.md). */
+    relaxed: isYesterday ? true : relaxedMode.relaxed,
+    playDateKey: isYesterday ? yesterdayKey() : undefined,
+    initialState,
   });
   const [typed, setTyped] = useState("");
   const [stage, setStage] = useState<Stage>("ask");
@@ -195,10 +258,10 @@ function KrillionCityInner() {
     if (n > 5) lastTick.current = 99;
   }, [game.timeLeft, game.phase, stage, play]);
 
-  /* warm breeze ambience while a climb is running (the forest
-     bed is a breeze + birds — the closest bed to a city sky) */
+  /* city ambience while a climb is running — rooftop wind with
+     distant traffic, its own bed (not the forest one) */
   useEffect(() => {
-    if (playing) startAmbience("forest", soundOn);
+    if (playing) startAmbience("city", soundOn);
     else stopAmbience();
     return () => stopAmbience();
   }, [playing, soundOn]);
@@ -210,6 +273,72 @@ function KrillionCityInner() {
     }
     if (game.phase === "finished") play("chime");
   }, [game.phase]);
+
+  /* (25) resume: save progress on every answered prompt, clear
+     it once the game is finished so a completed game never
+     offers Resume. (26) Yesterday never saves or clears resume
+     state — a yesterday deck must not overwrite today's saved
+     game, and resuming belongs to today's climb only. */
+  useEffect(() => {
+    if (isYesterday) return;
+    if (game.phase !== "question" && game.phase !== "reveal") return;
+    saveResumeState({
+      gameKey: "krillion-city",
+      mode: "daily",
+      dateKey: game.dateKey,
+      index: game.index,
+      results: game.results,
+      sessionScore: game.session.score,
+      sessionCount: game.session.count,
+      deckIds: game.deck.map((p) => p.id),
+      savedAt: Date.now(),
+    });
+  }, [game.phase, game.index, game.results, isYesterday]);
+
+  useEffect(() => {
+    if (isYesterday) return;
+    if (game.phase === "finished") clearResumeState("krillion-city");
+  }, [game.phase, isYesterday]);
+
+  /* Badge: a perfect daily climb (700/700 = 7,000 m) earns
+     "Summit 7,000 m". Idempotent — earning it twice records it once.
+     (26) Yesterday never earns badges — it is practice, not a climb. */
+  useEffect(() => {
+    if (game.phase === "finished" && !isYesterday && game.total >= 700) {
+      awardBadge("city-summit", "7,000 m");
+    }
+  }, [game.phase, game.total, isYesterday]);
+
+  /* ReadyShell boot contract: tell the shell once when boot
+     resolves (ready screen, or the already-played locked screen).
+     A ready screen with no deck is a boot failure. */
+  const bootNotified = useRef(false);
+  useEffect(() => {
+    if (game.phase !== "ready" && game.phase !== "locked") return;
+    if (bootNotified.current) return;
+    bootNotified.current = true;
+    if (game.phase === "ready" && game.deck.length === 0) {
+      onBootError?.();
+    } else {
+      onBootComplete?.();
+    }
+  }, [game.phase, game.deck.length, onBootComplete, onBootError]);
+
+  /* ReadyShell start contract: a BEGIN tap on the shell before
+     boot finishes bumps startRequest — start as soon as ready.
+     Only ever starts from the ready screen, never from locked. */
+  const lastStartRequest = useRef<number | undefined>(undefined);
+  const pendingStart = useRef(false);
+  useEffect(() => {
+    if (startRequest !== undefined && startRequest !== lastStartRequest.current) {
+      lastStartRequest.current = startRequest;
+      pendingStart.current = true;
+    }
+    if (pendingStart.current && game.phase === "ready") {
+      pendingStart.current = false;
+      game.start();
+    }
+  }, [startRequest, game.phase, game.start]);
 
   /* clear pending timers */
   useEffect(() => {
@@ -247,8 +376,11 @@ function KrillionCityInner() {
       showInvalid(`"${typed.trim()}" was not accepted`);
       return;
     }
+    // submit() returns false only if the answer was not recorded
+    // (already answered / answers not loaded) — stay on the
+    // question instead of revealing a stale verdict card.
+    if (!game.submit(typed)) return;
     play("swoosh");
-    game.submit(typed);
     setTyped("");
     setStage("rising");
     setRising(true);
@@ -262,8 +394,8 @@ function KrillionCityInner() {
 
   const pass = useCallback(() => {
     if (game.phase !== "question" || stage !== "ask") return;
+    if (!game.submit("")) return;
     play("whoosh");
-    game.submit("");
     setTyped("");
     setStage("rising");
     setRising(false);
@@ -293,7 +425,9 @@ function KrillionCityInner() {
 
   const showTheatre = playing && stage !== "reveal";
   const altNow = altitude;
-  const hudSub = `CLIMB NO. ${dailyNumber()}`;
+  const hudSub = isYesterday
+    ? `YESTERDAY · CLIMB NO. ${dailyNumber() - 1}`
+    : `CLIMB NO. ${dailyNumber()}`;
 
   return (
     <section
@@ -310,10 +444,12 @@ function KrillionCityInner() {
       {/* altitude ruler down the right edge */}
       {playing && <DepthRuler value={altNow} direction="up" clean />}
 
-      {/* "play today" watermark — mid-scene while playing */}
-      {playing && (
+      {/* "play today" watermark — mid-scene while playing.
+          (26) Yesterday: hidden — it would claim today while the
+          player is replaying yesterday. */}
+      {playing && !isYesterday && (
         <p className="game-glass pointer-events-none absolute bottom-[24%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full px-3.5 py-1.5 font-game-ui text-[10px] font-bold tracking-[0.12em] text-white/70">
-          PLAY TODAY AT KRILLIONUNBLOCKED.COM
+          PLAY TODAY AT {SITE_HOST.toUpperCase()}
         </p>
       )}
 
@@ -331,11 +467,16 @@ function KrillionCityInner() {
                 {zoneName(altNow)}
               </span>
             </div>
-            <PipsChip index={game.index} total={game.deck.length || 7} clean />
+            <div className="flex flex-col items-center gap-1.5">
+              <PipsChip index={game.index} total={game.deck.length || 7} clean />
+              {passPlay.enabled && !isYesterday && (
+                <PassAndPlayBar results={game.results} index={game.index} clean />
+              )}
+            </div>
           </>
         ) : (
           <span className="game-glass inline-flex h-10 items-center gap-2 rounded-full px-4 font-game-ui text-[11px] font-bold tracking-[0.15em] text-white/65">
-            MODE <span className="font-bold text-[#FFD98A]">THE DAILY CLIMB</span>
+            MODE <span className="font-bold text-[#FFD98A]">{isYesterday ? "YESTERDAY'S CLIMB" : "THE DAILY CLIMB"}</span>
           </span>
         )}
         <div className="flex items-center gap-2">
@@ -355,7 +496,7 @@ function KrillionCityInner() {
       )}
 
       {/* ================= CONTENT ================= */}
-      <div className="relative z-10 flex min-h-[max(500px,calc(100vh-140px))] flex-col px-4 pb-6 sm:px-6">
+      <div className="relative z-10 flex min-h-[max(420px,calc(100vh-220px))] flex-col px-4 pb-6 sm:min-h-[max(500px,calc(100vh-230px))] sm:px-6">
         {/* ---------- already played today ---------- */}
         {game.phase === "locked" && game.record && (
           <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center py-8 text-center">
@@ -417,14 +558,43 @@ function KrillionCityInner() {
 
             <PixelLogo clean title="Krillion City" accentWords={[2]} />
             <p className="mt-4 font-game-ui text-[12px] font-extrabold tracking-[0.35em] text-[#0B2233]/85 sm:text-[14px]">
-              {`THE DAILY CLIMB | NO. ${dailyNumber()}`}
+              {isYesterday
+                ? `YESTERDAY'S CLIMB · ${formatLongDate(yesterdayKey()).toUpperCase()} | NO. ${dailyNumber() - 1}`
+                : `THE DAILY CLIMB | NO. ${dailyNumber()}`}
             </p>
 
             <p className="game-glass mx-auto mt-6 max-w-md rounded-2xl px-5 py-3 font-game-ui text-[14px] font-semibold leading-relaxed text-white/90">
               Krillion above the streets: the <strong className="text-[#FFD98A]">rarest</strong>{" "}
-              answer scores highest. Same seven prompts as today&apos;s dive — but you fly
+              answer scores highest. Its own seven prompts — but you fly
               up the skyline instead of down the trench.
             </p>
+
+            {/* (25) resume banner + (24)/(23) mode toggles — chosen
+                before the game starts; the toggles are read by
+                usePromptGame when the climb begins.
+                (26) Yesterday: hidden — relaxed is forced on, and
+                resume / pass-and-play belong to today's climb only. */}
+            {!isYesterday && resume.saved && (
+              <div className="mt-6">
+                <ResumePrompt
+                  saved={resume.saved}
+                  onResume={() => onResumeRequest?.(resume.saved!)}
+                  onDiscard={resume.discard}
+                  clean
+                />
+              </div>
+            )}
+            {!isYesterday && (
+              <div className="mt-6">
+                <GameModeToggles
+                  relaxed={relaxedMode.relaxed}
+                  onToggleRelaxed={relaxedMode.toggle}
+                  passAndPlay={passPlay.enabled}
+                  onTogglePassAndPlay={passPlay.toggle}
+                  clean
+                />
+              </div>
+            )}
 
             <div className="mx-auto mt-7 w-full max-w-md">
               <PixelCta arrows="up" onClick={game.start} className="w-full" clean>
@@ -432,13 +602,22 @@ function KrillionCityInner() {
               </PixelCta>
             </div>
 
-            <p className="mt-8 font-game-ui text-[11px] font-bold tracking-[0.2em] text-white/60">
-              FREE · NO ACCOUNT · RESETS AT MIDNIGHT
+            {isYesterday && (
+              <p className="game-glass mx-auto mt-6 max-w-md rounded-2xl px-5 py-3 font-game-ui text-[14px] font-semibold leading-relaxed text-white/90">
+                Yesterday&apos;s climb, replayed — the same seven prompts, same scoring.
+                Practice only: it doesn&apos;t count toward today&apos;s climb or your streak.
+              </p>
+            )}
+
+            <p className="mt-8 font-game-ui text-[11px] font-bold tracking-[0.2em] text-white/90 [text-shadow:0_1px_8px_rgba(11,34,51,0.6)]">
+              {isYesterday
+                ? "FREE · NO ACCOUNT · PRACTICE ONLY"
+                : "FREE · NO ACCOUNT · RESETS AT MIDNIGHT"}
             </p>
 
             {/* bottom-right site line */}
             <p className="absolute bottom-1 right-1 font-game-ui text-[10px] font-semibold tracking-[0.15em] text-white/55">
-              THE DAILY CLIMB IS AT KRILLIONUNBLOCKED.COM
+              THE DAILY CLIMB IS AT {SITE_HOST.toUpperCase()}
             </p>
           </div>
         )}
@@ -521,7 +700,8 @@ function KrillionCityInner() {
                 seconds={game.timeLeft}
                 totalSeconds={game.secondsPerPrompt}
                 submitLabel="CLIMB"
-                disabled={stage !== "ask"}
+                disabled={stage !== "ask" || !game.answersReady}
+                relaxed={isYesterday ? true : relaxedMode.relaxed}
               />
             </div>
           </div>
@@ -530,19 +710,50 @@ function KrillionCityInner() {
         {/* ---------- finished: the climb log ---------- */}
         {game.phase === "finished" && (
           <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center py-6">
-            <div className="game-glass rounded-3xl px-5 py-5 sm:px-7">
+            <div className="game-glass relative rounded-3xl px-5 py-5 sm:px-7">
+              {/* (26) Yesterday label — the results screen must never
+                  be mistaken for today's climb. */}
+              {isYesterday && (
+                <p className="mx-auto w-fit rounded-full bg-[#FF2E63] px-4 py-1.5 font-game-ui text-[11px] font-extrabold tracking-[0.18em] text-white">
+                  YESTERDAY&apos;S CLIMB — PRACTICE ONLY
+                </p>
+              )}
+              {/* (14) win celebration — confetti overlays this panel.
+                  (26) Yesterday: hidden — a practice score must not
+                  flash "NEW PERSONAL BEST!" against daily history. */}
+              {!isYesterday && (
+                <WinCelebration
+                  total={game.total}
+                  max={game.max}
+                  gameKey="krillion-city"
+                  dateKey={game.dateKey}
+                  clean
+                />
+              )}
+              {/* (11) krill V2 mascot on the results screen */}
+              <div className="flex justify-center">
+                <ResultsMascot width={132} />
+              </div>
               {/* big height + points */}
               <div className="text-center">
                 <p
                   className="pd-anim-pop font-game-ui text-[48px] font-black leading-none text-[#FFD98A] sm:text-[56px]"
                   style={{ textShadow: "0 4px 20px rgba(0,0,0,0.5)" }}
                 >
-                  {formatNumber(targetAlt)}m
+                  <CountUp value={targetAlt} />m
                 </p>
                 <p className="mt-2 font-game-ui text-[12px] font-extrabold tracking-[0.2em] text-white/75">
-                  {formatNumber(game.total)} POINTS {game.streak > 1 ? `· STREAK ${game.streak}` : ""}
+                  <CountUp value={game.total} /> POINTS {game.streak > 1 ? `· STREAK ${game.streak}` : ""}
                 </p>
               </div>
+
+              {/* (23) pass-and-play scoreboard, above the climb log.
+                  (26) Yesterday is single-player practice only. */}
+              {passPlay.enabled && !isYesterday && (
+                <div className="mt-4">
+                  <PassAndPlayResult results={game.results} clean />
+                </div>
+              )}
 
               {/* climb log rows — the reference ANSWERS list */}
               <div className="mt-4">
@@ -570,11 +781,26 @@ function KrillionCityInner() {
                   MENU
                 </NavyButton>
               </div>
+
+              {/* Challenge a Friend — same share text (date + score + height + link).
+                  (26) Yesterday: the share text is labelled Yesterday
+                  by the hook patch (see functions-round-yesterday.md). */}
+              <ChallengeAFriend text={game.shareText} dark />
             </div>
 
-            <div className="game-glass mx-auto mt-4 flex items-center justify-center rounded-full px-5 py-3 font-game-ui text-[15px] font-bold">
-              <MidnightCountdown />
-            </div>
+            {/* (26) Yesterday: no midnight countdown — it belongs to
+                today's climb. The way back is today's climb itself. */}
+            {isYesterday ? (
+              <p className="mt-4 text-center text-sm">
+                <Link href="/krillion-city" className="font-bold text-[#FFD98A] underline underline-offset-2">
+                  Play today&apos;s climb →
+                </Link>
+              </p>
+            ) : (
+              <div className="game-glass mx-auto mt-4 flex items-center justify-center rounded-full px-5 py-3 font-game-ui text-[15px] font-bold">
+                <MidnightCountdown />
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -597,10 +823,34 @@ function KrillionCityInner() {
   );
 }
 
-export function KrillionCityGame() {
+export function KrillionCityGame({
+  mode = "daily",
+  onBootComplete,
+  onBootError,
+  startRequest,
+}: {
+  /* (26) "yesterday" replays yesterday's daily set, practice only. */
+  mode?: "daily" | "yesterday";
+} & GameBootProps) {
+  /* (25) resume: the snapshot lives here so resuming can re-mount
+     the inner game (fresh hook boot) with the saved state. */
+  const [resumeNonce, setResumeNonce] = useState(0);
+  const [resumeSnapshot, setResumeSnapshot] = useState<ResumeState | null>(null);
+  const handleResume = useCallback((saved: ResumeState) => {
+    setResumeSnapshot(saved);
+    setResumeNonce((n) => n + 1);
+  }, []);
   return (
     <SoundProvider>
-      <KrillionCityInner />
+      <KrillionCityInner
+        key={resumeNonce}
+        mode={mode}
+        initialState={resumeSnapshot ?? undefined}
+        onResumeRequest={handleResume}
+        onBootComplete={onBootComplete}
+        onBootError={onBootError}
+        startRequest={startRequest}
+      />
     </SoundProvider>
   );
 }

@@ -17,7 +17,7 @@ export interface SpriteDef {
   palette: Record<string, string>;
 }
 
-const K = "#F4587E"; // krill pink
+const K = "#D81B60"; // krill coral (site theme)
 const W = "#FFFFFF";
 
 export const SPRITES: Record<string, SpriteDef> = {
@@ -43,11 +43,11 @@ export const SPRITES: Record<string, SpriteDef> = {
     ],
     palette: {
       k: K,
-      L: "#FF8FAB",
-      D: "#C22E57",
+      L: "#EC8DAF",
+      D: "#AD1457",
       W,
-      e: "#14202E",
-      a: "#FFB3C6",
+      e: "#0B2233",
+      a: "#EC8DAF",
     },
   },
   /* Frame 2 of the swim cycle: antennae drooped, tail fan flicked
@@ -69,11 +69,11 @@ export const SPRITES: Record<string, SpriteDef> = {
     ],
     palette: {
       k: K,
-      L: "#FF8FAB",
-      D: "#C22E57",
+      L: "#EC8DAF",
+      D: "#AD1457",
       W,
-      e: "#14202E",
-      a: "#FFB3C6",
+      e: "#0B2233",
+      a: "#EC8DAF",
     },
   },
   fishTeal: {
@@ -86,7 +86,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "....ttttttt..",
       "......tttt...",
     ],
-    palette: { t: "#39C6D6", T: "#1E93A6", W },
+    palette: { t: "#7DE9F7", T: "#0B7D8C", W },
   },
   fishGold: {
     rows: [
@@ -98,7 +98,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "....gggggggg.",
       "......gggg...",
     ],
-    palette: { g: "#F5C242", T: "#C98F1B", W },
+    palette: { g: "#F5C242", T: "#0B2233", W },
   },
   fishCoral: {
     rows: [
@@ -110,7 +110,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "...cccccccc..",
       ".....cccc....",
     ],
-    palette: { c: "#FF8A5C", T: "#D25E33", W },
+    palette: { c: "#D81B60", T: "#0B2233", W },
   },
   fishNavy: {
     rows: [
@@ -122,7 +122,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "...nnnnnnnn..",
       ".....nnnn....",
     ],
-    palette: { n: "#5C7FD6", T: "#3A55A8", W },
+    palette: { n: "#0B2233", T: "#7DE9F7", W },
   },
   bird: {
     rows: ["w......w", "ww....ww", ".wwwwww.", "...ww..."],
@@ -154,7 +154,7 @@ export const SPRITES: Record<string, SpriteDef> = {
   },
   seaweed: {
     rows: ["..s..s..", ".ss.ss..", ".sssss..", "ss.ssss.", "ss.ss.ss", ".s.ss.s.", "...ss...", "...ss..."],
-    palette: { s: "#1E7A4E" },
+    palette: { s: "#0B7D8C" },
   },
   /* red-and-white lighthouse on its rocky island (menu skyline) */
   lighthouse: {
@@ -195,7 +195,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".f..ssss..f...",
       "...f....f.....",
     ],
-    palette: { s: "#3E9B4F", h: "#7BC96F", f: "#2E7A3E" },
+    palette: { s: "#0B7D8C", h: "#7DE9F7", f: "#0B2233" },
   },
   /* ---- forest ---- */
   butterfly: {
@@ -241,7 +241,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".b.....b..",
       "....bb....",
     ],
-    palette: { b: "#A9C4FF" },
+    palette: { b: "#7DE9F7" },
   },
   school: {
     rows: [
@@ -252,7 +252,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".tt..ttt.......",
       ".....tt........",
     ],
-    palette: { t: "#5FD4E8" },
+    palette: { t: "#7DE9F7" },
   },
   jelly: {
     rows: [
@@ -264,7 +264,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "j.j..j.j",
       ".j....j.",
     ],
-    palette: { j: "#8FB8FF", W: "#E4F0FF" },
+    palette: { j: "#7DE9F7", W: "#EAF6F8" },
   },
   crown: {
     rows: [
@@ -286,7 +286,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "sssssssss..",
       "...ss.s....",
     ],
-    palette: { s: "#5A7A99", S: "#41608A" },
+    palette: { s: "#0B2233", S: "#0B7D8C" },
   },
   plane: {
     rows: [
@@ -338,11 +338,11 @@ export const SPRITES: Record<string, SpriteDef> = {
       "...k....k...",
     ],
     palette: {
-      C: "#6FC7E8",
-      R: "#E2483C",
+      C: "#7DE9F7",
+      R: "#D81B60",
       G: "#F5C242",
-      s: "#B9976B",
-      k: "#F4587E",
+      s: "#0B2233",
+      k: "#D81B60",
       W: "#FFFFFF",
     },
   },
@@ -367,7 +367,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "o.o..o.o",
       ".o....o.",
     ],
-    palette: { o: "#F5A623", W: "#FFE2AE" },
+    palette: { o: "#F5C242", W: "#EAF6F8" },
   },
   jellyDeep: {
     rows: [
@@ -379,7 +379,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "c.c..c.c",
       ".c....c.",
     ],
-    palette: { c: "#6FC3E0", W: "#E8FBFF" },
+    palette: { c: "#7DE9F7", W: "#EAF6F8" },
   },
   whaleShadow: {
     rows: [
@@ -391,7 +391,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "..wwwwwwwwwwwwwwwwww.....",
       "....wwww....wwww.........",
     ],
-    palette: { w: "#1E4A6E", W: "#2A5F8A" },
+    palette: { w: "#0B2233", W: "#0B7D8C" },
   },
   shipwreck: {
     rows: [
@@ -426,7 +426,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".kkkk.",
       "..k...",
     ],
-    palette: { k: "#1E5A46" },
+    palette: { k: "#0B7D8C" },
   },
   lureFish: {
     rows: [
@@ -439,7 +439,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "..fff.....l..",
       "......ff.....",
     ],
-    palette: { f: "#16324E", W: "#7DE9F7", l: "#BFF4A9" },
+    palette: { f: "#0B2233", W: "#7DE9F7", l: "#F5C242" },
   },
   foodFish: {
     rows: [
@@ -449,7 +449,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".ffff.",
       "..ff..",
     ],
-    palette: { f: "#7DE9F7", W: "#04121F" },
+    palette: { f: "#7DE9F7", W: "#0B2233" },
   },
   plankton: {
     rows: [
@@ -461,7 +461,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".p.....p..",
       "....pp....",
     ],
-    palette: { p: "#8FD0FF" },
+    palette: { p: "#7DE9F7" },
   },
   noCatch: {
     rows: [
@@ -473,7 +473,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".n....n.",
       "..nnnn..",
     ],
-    palette: { n: "#5F7A96" },
+    palette: { n: "#0B2233" },
   },
   cattail: {
     rows: [
@@ -498,7 +498,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".oo.oo.oo",
       "..o...o..",
     ],
-    palette: { o: "#FF8A5C" },
+    palette: { o: "#F5C242" },
   },
   coralPink: {
     rows: [
@@ -510,7 +510,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".pp.p.pp.",
       "..........",
     ],
-    palette: { p: "#E86AA6" },
+    palette: { p: "#D81B60" },
   },
   coralGreen: {
     rows: [
@@ -522,7 +522,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".g..g..g.",
       "..........",
     ],
-    palette: { g: "#59D9A4" },
+    palette: { g: "#0B7D8C" },
   },
   /* branching staghorn coral — orange, grows on the reef walls */
   coralBranch: {
@@ -537,7 +537,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "...oooo....",
       "....oo.....",
     ],
-    palette: { o: "#FF8A5C", O: "#FFB08A" },
+    palette: { o: "#F5C242", O: "#EAF6F8" },
   },
   /* purple tube-coral cluster */
   coralTube: {
@@ -551,7 +551,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "..T.T.T..",
       "..T.T.T..",
     ],
-    palette: { t: "#B678E8", T: "#7A3FA8" },
+    palette: { t: "#0B7D8C", T: "#0B2233" },
   },
   /* pink sea fan */
   seaFan: {
@@ -565,7 +565,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       ".....f.....",
       "....fff....",
     ],
-    palette: { f: "#F26D9D" },
+    palette: { f: "#D81B60" },
   },
   /* green anemone with darker tentacle cores */
   anemone: {
@@ -578,7 +578,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "...aaa...",
       "....a....",
     ],
-    palette: { a: "#59D9A4", A: "#2FA87A" },
+    palette: { a: "#0B7D8C", A: "#0B2233" },
   },
   /* orange starfish clinging to the rock */
   starfish: {
@@ -591,7 +591,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "..s.s.s..",
       "..s...s..",
     ],
-    palette: { s: "#F5A623" },
+    palette: { s: "#F5C242" },
   },
   /* tall swaying seaweed strands for the wall base */
   seaweedTall: {
@@ -609,7 +609,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "..s.s..",
       ".sssss.",
     ],
-    palette: { s: "#2E9B5F" },
+    palette: { s: "#0B7D8C" },
   },
   /* small pink clam shell */
   shell: {
@@ -620,7 +620,7 @@ export const SPRITES: Record<string, SpriteDef> = {
       "wpppppw",
       ".wwwww.",
     ],
-    palette: { w: "#F3E7D6", p: "#F49AC1", P: "#D14A7E" },
+    palette: { w: "#EAF6F8", p: "#D81B60", P: "#F5C242" },
   },
   /* red diver flag with white diagonal stripe — flies from the boat mast */
   diverFlag: {
@@ -705,13 +705,13 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
     >
       <defs>
         <linearGradient id="krill-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#F791A8" />
-          <stop offset="55%" stopColor="#F4587E" />
-          <stop offset="100%" stopColor="#D94F70" />
+          <stop offset="0%" stopColor="#EC8DAF" />
+          <stop offset="55%" stopColor="#D81B60" />
+          <stop offset="100%" stopColor="#AD1457" />
         </linearGradient>
         <linearGradient id="krill-belly" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#FBC4D2" />
-          <stop offset="100%" stopColor="#F791A8" />
+          <stop offset="0%" stopColor="#EAF6F8" />
+          <stop offset="100%" stopColor="#EC8DAF" />
         </linearGradient>
       </defs>
       {/* whole-body breathing: a slow gentle swell */}
@@ -738,14 +738,14 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
           <path
             d="M14 23 C 7 19, 3 15, 1 10"
             fill="none"
-            stroke="#F791A8"
+            stroke="#EC8DAF"
             strokeWidth="1.1"
             strokeLinecap="round"
           />
           <path
             d="M14 27 C 6 29, 2 32, 1 36"
             fill="none"
-            stroke="#F791A8"
+            stroke="#EC8DAF"
             strokeWidth="1.1"
             strokeLinecap="round"
           />
@@ -773,7 +773,7 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
             <path
               d={`M${lx} ${ly} l -2.5 5.5 M${lx} ${ly} l 2.5 5.5`}
               fill="none"
-              stroke="#E85A7E"
+              stroke="#D81B60"
               strokeWidth="1.2"
               strokeLinecap="round"
             />
@@ -781,7 +781,7 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
             <path
               d={`M${lx - 2.5} ${ly + 5.5} l -1.5 1.5 M${lx + 2.5} ${ly + 5.5} l 1.5 1.5`}
               fill="none"
-              stroke="#F791A8"
+              stroke="#EC8DAF"
               strokeWidth="0.8"
               strokeLinecap="round"
             />
@@ -804,7 +804,7 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
           />
           <path
             d="M86 12 L 104 8"
-            stroke="#D94F70"
+            stroke="#AD1457"
             strokeWidth="0.8"
             opacity="0.6"
           />
@@ -830,7 +830,7 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
         <path
           d="M14 21 Q 40 15, 60 11 Q 75 7, 84 6"
           fill="none"
-          stroke="#D94F70"
+          stroke="#AD1457"
           strokeWidth="1"
           opacity="0.5"
         />
@@ -846,7 +846,7 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
             key={x}
             d={`M${x} ${y0} Q ${x + 1} ${(y0 + y1) / 2}, ${x} ${y1}`}
             fill="none"
-            stroke="#D94F70"
+            stroke="#AD1457"
             strokeWidth="0.8"
             opacity="0.55"
           />
@@ -854,9 +854,9 @@ export function KrillSwimmer({ pixel = 4 }: { pixel?: number }) {
         {/* head */}
         <ellipse cx="20" cy="28" rx="9.5" ry="8.5" fill="url(#krill-body)" />
         {/* rostrum — the pointed nose, angled up */}
-        <path d="M13 22 L 4 15 L 12 25 Z" fill="#F4587E" />
+        <path d="M13 22 L 4 15 L 12 25 Z" fill="#D81B60" />
         {/* eye — bigger, blinks every ~4s */}
-        <ellipse cx="16" cy="25" rx="3.2" ry="3.2" fill="#2A0A14">
+        <ellipse cx="16" cy="25" rx="3.2" ry="3.2" fill="#0B2233">
           <animate
             attributeName="ry"
             values="3.2; 3.2; 0.4; 3.2; 3.2"

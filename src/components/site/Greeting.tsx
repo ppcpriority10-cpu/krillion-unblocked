@@ -3,10 +3,28 @@
 import { useEffect, useState } from "react";
 import { mulberry32, seedFromString, todayKey } from "@/lib/daily";
 
-const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const DAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const FACTS = [
@@ -25,6 +43,8 @@ const FACTS = [
 /**
  * Editorial greeting hero: "Good morning. It is 8:03 AM. Tuesday, November 10, 2026."
  * Rendered on the client so it always matches the visitor's own clock.
+ * The fact sentences are content, not chrome, so they stay English —
+ * same treatment as the Fact of the Day body in HomeChrome.
  */
 export function Greeting() {
   const [line, setLine] = useState("");
@@ -37,9 +57,24 @@ export function Greeting() {
       const mm = String(d.getMinutes()).padStart(2, "0");
       const ampm = h >= 12 ? "PM" : "AM";
       const h12 = h % 12 === 0 ? 12 : h % 12;
-      const part = h < 12 ? "morning" : h < 17 ? "afternoon" : h < 21 ? "evening" : "night";
+      const part =
+        h < 12
+          ? "morning"
+          : h < 17
+            ? "afternoon"
+            : h < 21
+              ? "evening"
+              : "night";
+      const date = "{day}, {month} {d}, {year}"
+        .replace("{day}", DAYS[d.getDay()])
+        .replace("{month}", MONTHS[d.getMonth()])
+        .replace("{d}", String(d.getDate()))
+        .replace("{year}", String(d.getFullYear()));
       setLine(
-        `Good ${part}. It is ${h12}:${mm} ${ampm}. ${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}.`
+        "Good {part}. It is {time}. {date}."
+          .replace("{part}", part)
+          .replace("{time}", `${h12}:${mm} ${ampm}`)
+          .replace("{date}", date)
       );
     };
     build();
@@ -50,15 +85,15 @@ export function Greeting() {
   }, []);
 
   return (
-    <div>
-      <p className="min-h-[2.4rem] font-serif text-xl font-semibold leading-snug text-foreground sm:text-2xl">
+    <div className="ku-page-enter ku-page-enter-1">
+      <p className="min-h-[2.4rem] font-serif text-xl font-semibold leading-snug text-white sm:text-2xl">
         {line || "\u00A0"}
       </p>
-      <div className="mt-4 max-w-2xl rounded-xl border border-coin/60 bg-coin/10 px-4 py-3">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-foreground/70">
-          Did you know?
+      <div className="mt-4 max-w-2xl rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm">
+        <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/60">
+          {"Did you know?"}
         </p>
-        <p className="mt-1 text-sm leading-relaxed text-foreground/85">
+        <p className="mt-1 text-sm leading-relaxed text-white/85">
           {fact || "A new fact about oceans, words and oddities loads with the page."}
         </p>
       </div>

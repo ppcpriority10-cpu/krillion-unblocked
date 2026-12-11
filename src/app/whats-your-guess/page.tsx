@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { GuessGame } from "@/components/games/GuessGame";
+/* M10: the game loads as its own chunk via the client-side lazy
+   shell (next/dynamic ssr:false must live in a client component). */
+import { LazyGuessGame as GuessGame } from "@/components/site/GameShell";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { getGame } from "@/data/games";
 
 const TITLE = "What's Your Guess? — Daily Estimation Game";
 const DESCRIPTION =
   "Play What's Your Guess? free: five daily estimation questions, type a number, and score your accuracy percentage. Real answers and explanations revealed.";
+
+const GAME = getGame("whats-your-guess")!;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +25,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE.url}/whats-your-guess`,
     type: "website",
+    images: [
+      {
+        url: GAME.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "What's Your Guess? — free daily browser game",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [GAME.ogImage],
   },
 };
 
@@ -67,12 +86,12 @@ export default function GuessPage() {
       {/* game first — full-bleed, playdaily style */}
       <GuessGame />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-block rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            Daily estimation game · Free
+          <p className="inline-block rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground" style={{ background: `color-mix(in srgb, ${GAME.accent} 12%, transparent)` }}>
+            {GAME.mark} · Daily estimation game · Free
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             What&apos;s Your Guess?
           </h1>
           <P>

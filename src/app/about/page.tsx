@@ -6,7 +6,7 @@ import { SITE } from "@/lib/site";
 
 const TITLE = "About — Krillion Unblocked";
 const DESCRIPTION =
-  "The story behind Krillion Unblocked: seven original free daily browser games, a local-first philosophy, and why the obvious answer is never the right one.";
+  "The story behind Krillion Unblocked: twenty original free daily browser games, a local-first philosophy, and why the obvious answer is never the right one.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,12 +22,12 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="ku-page-enter mx-auto max-w-5xl px-4 py-10">
       <header className="max-w-3xl">
-        <p className="inline-block rounded-full border border-border px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="ku-eyebrow">
           About
         </p>
-        <h1 className="mt-4 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="mt-3 ku-h1">
           About Krillion Unblocked
         </h1>
       </header>
@@ -78,7 +78,7 @@ export default function AboutPage() {
       <SectionTitle id="what-is-here">What is on the site</SectionTitle>
       <div className="mt-4 max-w-3xl space-y-5">
         <P>
-          Seven games: the flagship{" "}
+          Twenty games: the flagship{" "}
           <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
             Krillion Unblocked
           </Link>{" "}
@@ -110,6 +110,54 @@ export default function AboutPage() {
           <Link className="font-semibold text-steel hover:underline" href="/sequence">
             Sequence
           </Link>
+          , plus twelve more:{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/color-logo">
+            Color Logo
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/tipping-point">
+            Tipping Point
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/group-up">
+            Group Up
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/true-or-false">
+            True or False
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/coin-maze">
+            Coin Maze
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/air-hockey">
+            Air Hockey
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/traffic-jam">
+            Traffic Jam
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/tile-fit">
+            Tile Fit
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/songless">
+            Songless
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/size-it-up">
+            Size It Up
+          </Link>
+          ,{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/otto">
+            Otto
+          </Link>
+          {" "}and{" "}
+          <Link className="font-semibold text-steel hover:underline" href="/riddle">
+            Riddle
+          </Link>
           . Around them: a{" "}
           <Link className="font-semibold text-steel hover:underline" href="/stories">
             Stories
@@ -134,6 +182,12 @@ export default function AboutPage() {
       <div className="mt-12 max-w-3xl">
         <AdSlot format="leaderboard" />
       </div>
+
+      <p className="mt-10 max-w-3xl text-center">
+        <Link href="/krillion-unblocked" className="ku-btn ku-btn-primary ku-btn-md">
+          Play today&apos;s dive →
+        </Link>
+      </p>
     </div>
   );
 }

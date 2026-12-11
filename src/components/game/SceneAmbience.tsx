@@ -147,11 +147,16 @@ function StudioAmbience() {
           <line key={`h${i}`} x1="0" y1={(i + 1) * 80} x2="1200" y2={(i + 1) * 80} stroke="#8B5CF6" />
         ))}
       </g>
-      {/* glowing orbs */}
+      {/* glowing orbs — kept OUT of the centred title/subtitle/
+          score-pill column (x ≈ 350–930 at desktop widths): the
+          cyan orb used to sit at 430/80, directly behind the
+          subtitle's first letter, and white text on bright cyan is
+          ~1.6:1, so the "S" of "Stare" vanished. The orbs now frame
+          the lab card from the sides instead. */}
       {[
         { cx: 190, cy: 130, r: 60, c: "#F4407A" },
-        { cx: 430, cy: 80, r: 44, c: "#22D3EE" },
-        { cx: 700, cy: 140, r: 54, c: "#FFC250" },
+        { cx: 260, cy: 200, r: 44, c: "#22D3EE" },
+        { cx: 1000, cy: 200, r: 54, c: "#FFC250" },
         { cx: 950, cy: 90, r: 48, c: "#4ADE80" },
         { cx: 1120, cy: 170, r: 56, c: "#8B5CF6" },
       ].map((d, i) => (

@@ -126,7 +126,7 @@ export default async function StoryPage({
   return (
     <>
       <JsonLd data={articleJsonLd} />
-      <div className="mx-auto max-w-5xl px-4 py-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 py-10">
         <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           <Link href="/stories" className="hover:text-steel">Stories</Link>
           <span aria-hidden="true"> / </span>
@@ -178,6 +178,11 @@ export default async function StoryPage({
               </li>
             ))}
           </ul>
+          <p className="mt-8 border-t border-border pt-6">
+            <Link href="/stories" className="ku-btn ku-btn-secondary ku-btn-sm">
+              ← All stories
+            </Link>
+          </p>
         </div>
       </div>
     </>

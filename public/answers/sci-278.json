@@ -1,0 +1,1 @@
+{"id":"sci-278","tiers":{"krillion":["LORAN","WAAS"],"deepCut":["DGPS","Star tracker navigation"],"rare":["Dead reckoning","Terrain navigation"],"schooler":["Inertial navigation system","Celestial navigation"],"clever":["GLONASS","Galileo"],"plankton":["GPS","Satellite navigation","Compass navigation"]}}

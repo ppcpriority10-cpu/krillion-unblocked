@@ -1,0 +1,1 @@
+{"id":"sci-250","tiers":{"krillion":["Adaptive sampling","Sequential sampling"],"deepCut":["Multistage sampling","Expert sampling"],"rare":["Snowball sampling","Judgemental sampling"],"schooler":["Purposive sampling","Voluntary sampling"],"clever":["Quota sampling","Cluster sampling"],"plankton":["Random sampling","Stratified sampling","Convenience sampling"]}}

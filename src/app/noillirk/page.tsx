@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { NoillirkGame } from "@/components/games/NoillirkGame";
+/* M10: the game loads as its own chunk via the client-side lazy
+   shell (next/dynamic ssr:false must live in a client component).
+   Switched 2026-12-10 (fix-everything round) to NoillirkDailyGame
+   from ReadyShell: same game, but the SSR ready shell paints first
+   (LCP) and the game swaps in once its boot resolves. */
+import { NoillirkDailyGame as NoillirkGame } from "@/components/site/ReadyShell";
+import { YesterdayGameLink } from "@/components/site/YesterdayLink";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { getGame } from "@/data/games";
 
 const TITLE = "Noillirk — The Reverse Daily Answer Game";
 const DESCRIPTION =
-  "Noillirk is Krillion upside down: the MOST common answer scores highest. Same seven daily prompts, reversed tiers, free and no login needed.";
+  "Noillirk is Krillion upside down: the MOST common answer scores highest. Its own seven daily prompts, reversed tiers, free and no login needed.";
+
+const GAME = getGame("noillirk")!;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,13 +29,27 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE.url}/noillirk`,
     type: "website",
+    images: [
+      {
+        url: GAME.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Noillirk — free daily browser game",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [GAME.ogImage],
   },
 };
 
 const FAQS = [
   {
     q: "What is Noillirk?",
-    a: "Noillirk is the reversed twin of Krillion Unblocked — 'Krillion' spelled backwards, fittingly. You face the same seven daily prompts, but the scoring is flipped: the most popular answer in the bank scores 100 points, and rarity scores almost nothing.",
+    a: "Noillirk is the reversed twin of Krillion Unblocked — 'Krillion' spelled backwards, fittingly. You face seven fresh daily prompts of your own, but the scoring is flipped: the most popular answer in the bank scores 100 points, and rarity scores almost nothing.",
   },
   {
     q: "Is it easier than Krillion Unblocked?",
@@ -34,7 +57,7 @@ const FAQS = [
   },
   {
     q: "Do Noillirk and Krillion share the same prompts?",
-    a: "Yes — both games draw the same seven prompts from the same date seed, so you can play the identical set twice with opposite goals. It is the best crowd-reading workout on the site.",
+    a: "No — each game deals its own seven prompts every day, so Noillirk, Krillion and Krillion City never repeat each other. The goal is still the opposite of Krillion's: the crowd's favourite wins here, the rarest wins there. It is the best crowd-reading workout on the site.",
   },
   {
     q: "What are the Noillirk tiers?",
@@ -48,6 +71,10 @@ const FAQS = [
     q: "Does Noillirk have an Unlimited mode?",
     a: "No — Unlimited exists only for Krillion, where rarity practice needs volume. For Noillirk, one daily climb is plenty; your best warm-up is simply imagining what a hundred strangers would say.",
   },
+  {
+    q: "Can I play yesterday's Noillirk?",
+    a: "Yes — Yesterday mode replays yesterday's seven prompts with the same scoring. It is practice only: it does not count toward today's climb, your streak or your daily record, and you can play it as often as you like. Use the 'Play yesterday's climb' link under the game.",
+  },
 ];
 
 export default function NoillirkPage() {
@@ -58,7 +85,7 @@ export default function NoillirkPage() {
           name: "Noillirk",
           slug: "noillirk",
           description:
-            "The reversed daily answer game: the most common answer wins. Same prompts as Krillion Unblocked, flipped scoring, sky-high altitude meter.",
+            "The reversed daily answer game: the most common answer wins. Its own seven daily prompts, flipped scoring, sky-high altitude meter.",
           genre: "Word / Trivia",
         })}
       />
@@ -67,16 +94,22 @@ export default function NoillirkPage() {
       {/* game first — full-bleed, playdaily style */}
       <NoillirkGame />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      {/* (26) Yesterday mode — replay yesterday's climb, practice only */}
+      <YesterdayGameLink
+        href="/noillirk/yesterday"
+        label="Missed yesterday? Play yesterday's climb →"
+      />
+
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-sky-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-sky-800">
-            Daily answer game · Reversed rules
+          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel" style={{ background: `color-mix(in srgb, ${GAME.accent} 12%, transparent)` }}>
+            {GAME.mark} · Daily answer game · Reversed rules
           </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Noillirk
           </h1>
           <P>
-            Krillion Unblocked turned upside down: same seven daily prompts, same
+            Krillion Unblocked turned upside down: seven fresh daily prompts of its own, same
             25-second timer, same answer bank — but{" "}
             <strong>the most common answer now scores the most.</strong> If the dive
             rewards the loquat, the climb rewards the banana.
@@ -101,8 +134,8 @@ export default function NoillirkPage() {
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
             <strong className="text-ink">1. Launch the balloon.</strong> The daily is ready
-            from midnight, local time. Same prompts as today&apos;s Krillion dive — flipped
-            goal.
+            from midnight, local time. Its own seven prompts — flipped
+            goal from Krillion&apos;s dive.
           </li>
           <li>
             <strong className="text-ink">2. Read the prompt and think crowd.</strong> Ask
@@ -159,7 +192,7 @@ export default function NoillirkPage() {
           items={[
             {
               title: "Play Krillion first, then Noillirk",
-              body: "Taking the dive before the climb shows you both ends of the same seven prompts. The prompts you over-thought on the way down are exactly the ones to simplify on the way up.",
+              body: "Taking the dive before the climb trains both instincts: the rare answers you hunted on the way down teach you what the crowd would never say — and that is exactly what to avoid on the way up.",
             },
             {
               title: "Say it out loud in one word",

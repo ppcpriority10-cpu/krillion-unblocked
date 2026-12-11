@@ -126,7 +126,7 @@ const ROCK_RIM: Stop[] = [
   S(0, "#8FC8E2"), S(250, "#79B4D4"), S(600, "#5F97BC"), S(1000, "#4A7699"),
   S(1500, "#345873"), S(2500, "#223A4E"), S(4000, "#152739"), S(7000, "#0A1624"),
 ];
-const DEEP_BLUE: RGB = [4, 16, 28];
+const DEEP_BLUE: RGB = [11, 34, 51];
 
 function sample(stops: Stop[], d: number): RGB {
   if (d <= stops[0][0]) return stops[0][1];
@@ -215,13 +215,13 @@ function spriteReady(img: HTMLImageElement | null | undefined): img is HTMLImage
 }
 
 const JELLY_HUES: RGB[] = [
-  hx("#7FE3FF"), hx("#B79CFF"), hx("#FF9AD5"), hx("#9CFFD9"),
+  hx("#7DE9F7"), hx("#F5C242"), hx("#D81B60"), hx("#EAF6F8"),
 ];
 const FISH_SHALLOW: RGB[] = [
-  hx("#C9A94A"), hx("#D98A5F"), hx("#6FA3C9"), hx("#D98A9B"), hx("#C97A4A"),
+  hx("#F5C242"), hx("#D81B60"), hx("#0B7D8C"), hx("#7DE9F7"), hx("#0B2233"),
 ];
-const FISH_MID: RGB[] = [hx("#5FA8A0"), hx("#7AA8C9"), hx("#8A7BA8")];
-const FISH_DEEP: RGB[] = [hx("#5A7A94"), hx("#7A6A9A")];
+const FISH_MID: RGB[] = [hx("#0B7D8C"), hx("#7DE9F7"), hx("#D81B60")];
+const FISH_DEEP: RGB[] = [hx("#7DE9F7"), hx("#F5C242")];
 
 /* ---------------- the seeded world ---------------- */
 
@@ -282,15 +282,15 @@ function genWorld(seed: number): World {
   // big dark silhouettes, like the competitor's shark at ~700m and the
   // manta in the shallows — slow, unmistakable, one each. The manta
   // is lighter and bigger than v9's (it never read on screen there).
-  fish.push({ y: 700 * PPM, fx: 0.3, speed: 4, dir: 1, size: 38, body: hx("#16293A"), phase: 0, kind: 3 });
-  fish.push({ y: 380 * PPM, fx: 0.6, speed: 5, dir: -1, size: 40, body: hx("#33506A"), phase: 1, kind: 4 });
+  fish.push({ y: 700 * PPM, fx: 0.3, speed: 4, dir: 1, size: 38, body: hx("#0B2233"), phase: 0, kind: 3 });
+  fish.push({ y: 380 * PPM, fx: 0.6, speed: 5, dir: -1, size: 40, body: hx("#0B7D8C"), phase: 1, kind: 4 });
   // v35: new deep creatures — gulper eels (1600m, 2800m) and
   // vampire squid (900m, 2000m). Slow, dark, glowing — the deep
   // was mostly jellies below 2000m.
-  fish.push({ y: 1600 * PPM, fx: 0.25, speed: 3, dir: 1, size: 16, body: hx("#1A1A2E"), phase: 0.5, kind: 9 });
-  fish.push({ y: 2800 * PPM, fx: 0.65, speed: 2.5, dir: -1, size: 18, body: hx("#141428"), phase: 2.1, kind: 9 });
-  fish.push({ y: 900 * PPM, fx: 0.7, speed: 2, dir: -1, size: 15, body: hx("#4A0E2E"), phase: 1.2, kind: 10 });
-  fish.push({ y: 2000 * PPM, fx: 0.35, speed: 2, dir: 1, size: 17, body: hx("#3D0B26"), phase: 3.4, kind: 10 });
+  fish.push({ y: 1600 * PPM, fx: 0.25, speed: 3, dir: 1, size: 16, body: hx("#0B7D8C"), phase: 0.5, kind: 9 });
+  fish.push({ y: 2800 * PPM, fx: 0.65, speed: 2.5, dir: -1, size: 18, body: hx("#0B7D8C"), phase: 2.1, kind: 9 });
+  fish.push({ y: 900 * PPM, fx: 0.7, speed: 2, dir: -1, size: 15, body: hx("#D81B60"), phase: 1.2, kind: 10 });
+  fish.push({ y: 2000 * PPM, fx: 0.35, speed: 2, dir: 1, size: 17, body: hx("#D81B60"), phase: 3.4, kind: 10 });
 
   // small SCHOOLS of tiny fish in the shallows — the competitor's
   // water has darting shoals, not only lone fish. v11: 2 schools
@@ -357,7 +357,7 @@ function genWorld(seed: number): World {
   // glowing motes: tiny twinkling cyan/white/pink dots in the deep
   // (1200–5000m) — the competitor's abyss sparkles with light
   const motes: GlowMote[] = [];
-  const MOTE_HUES: RGB[] = [...JELLY_HUES, hx("#FFFFFF"), hx("#FFD6EC")];
+  const MOTE_HUES: RGB[] = [...JELLY_HUES, hx("#FFFFFF"), hx("#EAF6F8")];
   for (let i = 0; i < 30; i++) {
     motes.push({
       y: (1200 + rng() * 3800) * PPM,
@@ -837,7 +837,7 @@ function drawFish(
     const hx = L / 2 - 1;
     const hy = und(1);
     const gape = 2.5 + 2 * (0.5 + 0.5 * Math.sin(t * 1.1 + f.phase));
-    ctx.fillStyle = "#0A0A14";
+    ctx.fillStyle = "#0B2233";
     ctx.beginPath();
     ctx.moveTo(hx - 8, hy - 1);
     ctx.quadraticCurveTo(hx + 2, hy - gape, hx + 4, hy - 0.5);
@@ -845,7 +845,7 @@ function drawFish(
     ctx.closePath();
     ctx.fill();
     // tiny eye above the mouth
-    ctx.fillStyle = "#9FE8FF";
+    ctx.fillStyle = "#7DE9F7";
     ctx.beginPath();
     ctx.arc(hx - 4, hy - 3, 1, 0, Math.PI * 2);
     ctx.fill();
@@ -853,7 +853,7 @@ function drawFish(
     const tx = -L / 2;
     const ty = und(0);
     const pulse = 0.5 + 0.5 * Math.sin(t * 2.5 + f.phase);
-    ctx.fillStyle = `rgba(255,150,200,${0.5 + 0.5 * pulse})`;
+    ctx.fillStyle = `rgba(216,27,96,${0.5 + 0.5 * pulse})`;
     ctx.beginPath();
     ctx.arc(tx, ty, 1.6 + pulse * 0.8, 0, Math.PI * 2);
     ctx.fill();
@@ -870,7 +870,7 @@ function drawFish(
     // webbed arm veil trailing behind (-x), pulsing
     const veilW = s * 1.1 * (0.85 + 0.3 * breathe);
     const veilH = s * 0.9 * (0.9 + 0.2 * breathe);
-    ctx.fillStyle = rgba(mix(bodyC, [60, 10, 30], 0.4), 0.95);
+    ctx.fillStyle = rgba(mix(bodyC, [11, 34, 51], 0.4), 0.95);
     ctx.beginPath();
     ctx.moveTo(-s * 0.2, -veilH * 0.4);
     ctx.quadraticCurveTo(-veilW, -veilH * 0.5, -veilW, 0);
@@ -896,21 +896,21 @@ function drawFish(
     // huge for its size — the biggest eyes of any animal, relatively)
     const eyeGlow = 0.7 + 0.3 * Math.sin(t * 1.8 + f.phase);
     for (const ey of [-s * 0.14, s * 0.14]) {
-      ctx.fillStyle = `rgba(120,220,255,${0.35 * eyeGlow})`;
+      ctx.fillStyle = `rgba(125,233,247,${0.35 * eyeGlow})`;
       ctx.beginPath();
       ctx.arc(s * 0.45, ey, s * 0.16, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#0A2438";
+      ctx.fillStyle = "#0B2233";
       ctx.beginPath();
       ctx.arc(s * 0.45, ey, s * 0.09, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = "#EAFBFF";
+      ctx.fillStyle = "#EAF6F8";
       ctx.beginPath();
       ctx.arc(s * 0.48, ey - s * 0.03, s * 0.035, 0, Math.PI * 2);
       ctx.fill();
     }
     // small glowing dots along the mantle
-    ctx.fillStyle = `rgba(140,230,255,${0.5 + 0.3 * breathe})`;
+    ctx.fillStyle = `rgba(125,233,247,${0.5 + 0.3 * breathe})`;
     for (let d = 0; d < 3; d++) {
       ctx.beginPath();
       ctx.arc(-s * 0.1 + d * s * 0.18, -s * 0.28 + (d % 2) * s * 0.1, 0.9, 0, Math.PI * 2);
@@ -961,13 +961,13 @@ function drawFish(
     ctx.stroke();
     const pulse = 0.85 + Math.sin(t * 2 + f.phase) * 0.15;
     const halo = ctx.createRadialGradient(lx, ly, 0, lx, ly, 9);
-    halo.addColorStop(0, `rgba(255,214,90,${0.55 * pulse})`);
-    halo.addColorStop(1, "rgba(255,214,90,0)");
+    halo.addColorStop(0, `rgba(245,194,66,${0.55 * pulse})`);
+    halo.addColorStop(1, "rgba(245,194,66,0)");
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(lx, ly, 9, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#FFD65A";
+    ctx.fillStyle = "#F5C242";
     ctx.beginPath();
     ctx.arc(lx, ly, 1.6, 0, Math.PI * 2);
     ctx.fill();
@@ -1153,7 +1153,7 @@ function drawLure(
   ctx.save();
   ctx.translate(-5, 0);
   ctx.rotate(wag * 0.4);
-  ctx.fillStyle = "#0A1B28";
+  ctx.fillStyle = "#0B2233";
   ctx.beginPath();
   ctx.moveTo(0, 0);
   ctx.lineTo(-4, -2.5);
@@ -1162,7 +1162,7 @@ function drawLure(
   ctx.fill();
   ctx.restore();
   // round body
-  ctx.fillStyle = "#0A1B28";
+  ctx.fillStyle = "#0B2233";
   ctx.beginPath();
   ctx.ellipse(0, 0, 6, 4.5, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -1179,21 +1179,21 @@ function drawLure(
   ctx.fill();
   // lure stalk, swaying + glowing dot
   const sway = Math.sin(t * 1.4 + l.phase) * 2;
-  ctx.strokeStyle = "#0A1B28";
+  ctx.strokeStyle = "#0B2233";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(1, -4);
   ctx.quadraticCurveTo(2 + sway * 0.5, -7, 3 + sway, -9);
   ctx.stroke();
   const halo = ctx.createRadialGradient(3 + sway, -9, 0, 3 + sway, -9, 11);
-  halo.addColorStop(0, `rgba(255,214,90,${0.5 * pulse})`);
-  halo.addColorStop(0.5, `rgba(255,214,90,${0.18 * pulse})`);
-  halo.addColorStop(1, "rgba(255,214,90,0)");
+  halo.addColorStop(0, `rgba(245,194,66,${0.5 * pulse})`);
+  halo.addColorStop(0.5, `rgba(245,194,66,${0.18 * pulse})`);
+  halo.addColorStop(1, "rgba(245,194,66,0)");
   ctx.fillStyle = halo;
   ctx.beginPath();
   ctx.arc(3 + sway, -9, 11, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = "#FFD65A";
+  ctx.fillStyle = "#F5C242";
   ctx.beginPath();
   ctx.arc(3 + sway, -9, 1.6, 0, Math.PI * 2);
   ctx.fill();
@@ -1299,9 +1299,9 @@ function drawTurtle(
   ctx.save();
   ctx.translate(x, y);
   if (dir === -1) ctx.scale(-1, 1);
-  const shell: RGB = [94, 124, 74];
-  const shellDark: RGB = [58, 84, 48];
-  const skin: RGB = [150, 178, 120];
+  const shell: RGB = [11, 125, 140];
+  const shellDark: RGB = [11, 34, 51];
+  const skin: RGB = [125, 233, 247];
   // rear flippers (behind the shell)
   ctx.fillStyle = rgba(skin, 1);
   ctx.save();
@@ -1362,7 +1362,7 @@ function drawTurtle(
     ctx.lineTo(s * 0.16, -s * 0.04);
     ctx.stroke();
   } else {
-    ctx.fillStyle = "#14241A";
+    ctx.fillStyle = "#0B2233";
     ctx.beginPath();
     ctx.arc(s * 0.12, -s * 0.04, 1.4, 0, Math.PI * 2);
     ctx.fill();
@@ -1390,8 +1390,10 @@ function drawSeahorse(
   const flutter = Math.sin(t * 14 + phase) * 0.3;
   ctx.save();
   ctx.translate(x, y + bob);
-  const body: RGB = [212, 150, 90];
-  const dark: RGB = [160, 105, 60];
+  // theme coral — the old gold read as a stray highlight against
+  // the theme-coloured creatures (2026-12-11)
+  const body: RGB = [216, 27, 96];
+  const dark: RGB = [11, 34, 51];
   // curled tail — a spiral of segments
   ctx.strokeStyle = rgba(body, 1);
   ctx.lineWidth = s * 0.09;
@@ -1457,7 +1459,7 @@ function drawSeahorse(
   ctx.closePath();
   ctx.fill();
   // eye
-  ctx.fillStyle = "#241407";
+  ctx.fillStyle = "#0B2233";
   ctx.beginPath();
   ctx.arc(-s * 0.05, -s * 0.01, 1.2, 0, Math.PI * 2);
   ctx.fill();
@@ -1489,8 +1491,8 @@ function drawOctopus(
   ctx.save();
   ctx.translate(x, y);
   if (dir === -1) ctx.scale(-1, 1);
-  const body: RGB = [196, 110, 88];
-  const dark: RGB = [150, 75, 60];
+  const body: RGB = [216, 27, 96];
+  const dark: RGB = [11, 34, 51];
   // arms — 8 wavy tentacles fanning down/out
   ctx.lineCap = "round";
   for (let i = 0; i < 8; i++) {
@@ -1531,7 +1533,7 @@ function drawOctopus(
   // eyes — look around
   const lookX = Math.sin(t * 0.6 + phase) * 1.2;
   for (const side of [-1, 1]) {
-    ctx.fillStyle = "#2A1210";
+    ctx.fillStyle = "#0B2233";
     ctx.beginPath();
     ctx.arc(side * s * 0.16 + lookX * 0.3, -s * 0.14, 1.5, 0, Math.PI * 2);
     ctx.fill();
@@ -1844,8 +1846,8 @@ function drawScene(
     // v26: the hero seaweed grew on the wall faces, so it goes
     // with the walls. weedCol stays: the drifting kelp fronds
     // below use it.
-    const weedCol = mix(hx("#35795A"), DEEP_BLUE, pal.dark01 * 0.6);
-    const weedCol2 = mix(hx("#3F8A63"), DEEP_BLUE, pal.dark01 * 0.6);
+    const weedCol = mix(hx("#0B7D8C"), DEEP_BLUE, pal.dark01 * 0.6);
+    const weedCol2 = mix(hx("#7DE9F7"), DEEP_BLUE, pal.dark01 * 0.6);
     // drifting kelp fronds in the open shallows, slowly turning
     for (let i = 0; i < 4; i++) {
       const dM = 100 + i * 110 + hash2(i, 951) * 50;
@@ -1863,7 +1865,7 @@ function drawScene(
       const kw = 45 + hash2(i, 955) * 50; // 45–95, was 60–80
       const tilt = (hash2(i, 957) - 0.5) * 0.9; // each frond's own angle
       const rot = tilt + Math.sin(t * 0.4 + i * 1.3) * 0.12;
-      const kCol = mix(weedCol, hash2(i, 959) < 0.5 ? hx("#2E7A6B") : hx("#5A8A3F"), 0.35);
+      const kCol = mix(weedCol, hash2(i, 959) < 0.5 ? hx("#0B2233") : hx("#7DE9F7"), 0.35);
       // a drifting frond: a long smooth leaf, rippling as it turns
       ctx.save();
       ctx.globalAlpha = kFade; // v34: edge fade
@@ -1955,7 +1957,7 @@ function drawScene(
     const sx = s.fx * W + Math.sin(t * 0.4 + s.phase * 6) * 5;
     const tw = s.cyan ? 0.7 + 0.3 * Math.sin(t * 2 + s.phase * 9) : 1;
     const a = s.alpha * (0.5 + pal.dark01 * 0.5) * tw;
-    ctx.fillStyle = s.cyan ? `rgba(140,225,255,${a})` : `rgba(255,255,255,${a})`;
+    ctx.fillStyle = s.cyan ? `rgba(125,233,247,${a})` : `rgba(255,255,255,${a})`;
     ctx.beginPath();
     ctx.arc(sx, sy, s.size / 2, 0, Math.PI * 2);
     ctx.fill();
@@ -2072,6 +2074,30 @@ export function LiveOceanCanvas({
     let W = 480;
     let H = 270;
 
+    // a11y: with reduced motion preferred, the ocean renders as one
+    // static frame instead of a 60 fps loop — the canvas is decorative
+    // (aria-hidden) and gameplay never depends on it.
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const drawStatic = () => {
+      const d = clamp(depthRef.current, 0, MAX_DEPTH);
+      const target = playingRef.current
+        ? d * PPM - H * 0.3
+        : d > 0
+          ? d * PPM
+          : -H * 0.52;
+      camY = target;
+      if (cameraRef) {
+        cameraRef.current.camY = camY;
+        cameraRef.current.h = H;
+        cameraRef.current.ppm = PPM;
+      }
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
+      drawScene(ctx, W, H, camY, 0, world, sprites);
+    };
+
     // low internal resolution, matched to the container's aspect so
     // pixels stay square on desktop and portrait alike
     const resize = () => {
@@ -2089,10 +2115,18 @@ export function LiveOceanCanvas({
       H = clamp(H, 180, MAX_DIM);
       if (canvas.width !== W) canvas.width = W;
       if (canvas.height !== H) canvas.height = H;
+      if (reducedMotion) drawStatic();
     };
     resize();
     const ro = new ResizeObserver(resize);
     ro.observe(wrap);
+
+    if (reducedMotion) {
+      drawStatic();
+      return () => {
+        ro.disconnect();
+      };
+    }
 
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);

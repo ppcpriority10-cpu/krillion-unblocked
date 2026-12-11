@@ -7,6 +7,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type CSSProperties,
   type ReactNode,
@@ -21,6 +22,26 @@ import {
 } from "@/lib/sound";
 import { KrillSwimmer, PixelSprite } from "./pixel/PixelSprite";
 import type { OceanCameraState } from "./pixel/LiveOceanCanvas";
+import { formatNumber } from "@/lib/scoring";
+import {
+  celebrationFor,
+  passAndPlayScores,
+  passAndPlayWinner,
+  playerForPrompt,
+  type Celebration,
+  type ResumeState,
+} from "@/lib/game-extras";
+import { useCountUp } from "./useCountUp";
+import type { PromptResult } from "@/hooks/usePromptGame";
+
+/**
+ * Components in this file render in two variants — the pixel
+ * variant (font-pixel / font-pixel-ui) and the clean variant
+ * (font-game-ui / Nunito). A string is rendered in the clean
+ * variant only when it equals the known English default — a
+ * caller-passed custom label is always rendered as-is.
+ * Behaviour, logic and props are unchanged.
+ */
 
 /* ============================================================
    PlayDaily-style arcade UI kit — navy chips, pixel tabs, pink
@@ -33,6 +54,14 @@ import type { OceanCameraState } from "./pixel/LiveOceanCanvas";
    the component uses the rounded Nunito UI font, soft glass
    panels, round pills and soft shadows instead of pixel fonts,
    square chips and hard offset shadows.
+
+   GAME EXTRAS (Wave 2, 2026-12-10) — the bottom section adds the
+   ArcadeUI bundle: pass-and-play (23), relaxed mode (24), resume
+   game (25), krill V2 mascot on results (11), win celebration
+   (14) and animated score count-up (17). The logic lives in
+   @/lib/game-extras + the small hooks beside this file
+   (useCountUp, useGameModes, useResumeGame); the wiring points
+   in the game components are listed in ARCADEUI-EXTRAS-WIRING.md.
    ============================================================ */
 
 /* ---------------- sound context ---------------- */
@@ -213,8 +242,30 @@ export function PipsChip({
   className?: string;
   clean?: boolean;
 }) {
+  // A caller-passed label (e.g. endless mode) is rendered as-is.
+  const displayLabel =
+    label ?? `PROMPT ${Math.min(index + 1, total)} OF ${total}`;
+  // (5) a11y: announce prompt advances only — the pips themselves
+  // are aria-hidden and the visible caption is aria-live="off".
+  // The first render (game start) is remembered, not announced,
+  // and the same display label never re-announces. In endless mode
+  // the caller-passed label ("ENDLESS · PROMPT n") is the
+  // announcement, so it stays in step with the visible chip.
+  const [announcement, setAnnouncement] = useState("");
+  const lastAnnounced = useRef<string | null>(null);
+  useEffect(() => {
+    if (lastAnnounced.current === null) {
+      lastAnnounced.current = displayLabel;
+      return;
+    }
+    if (displayLabel !== lastAnnounced.current) {
+      lastAnnounced.current = displayLabel;
+      setAnnouncement(displayLabel);
+    }
+  }, [displayLabel]);
   return (
-    <span className={cn(
+    <>
+    <span aria-live="off" className={cn(
       clean
         ? "game-glass inline-flex h-12 flex-col items-center justify-center gap-1.5 rounded-2xl px-4"
         : "pd-chip inline-flex h-11 flex-col items-center justify-center gap-1 rounded-md px-3",
@@ -235,9 +286,13 @@ export function PipsChip({
       <span className={clean
         ? "whitespace-nowrap font-game-ui text-[11px] font-bold tracking-[0.12em] text-white/80"
         : "whitespace-nowrap font-pixel-ui text-[9px] tracking-[0.2em] text-white/75"}>
-        {label ?? `PROMPT ${Math.min(index + 1, total)} OF ${total}`}
+        {displayLabel}
       </span>
     </span>
+    <span className="sr-only" role="status" aria-live="polite">
+      {announcement}
+    </span>
+    </>
   );
 }
 
@@ -258,8 +313,44 @@ export function DepthHud({
   className?: string;
   clean?: boolean;
 }) {
+  // (5) a11y: the depth/altitude value ticks continuously as you
+  // dive/climb — never announce it per tick. Speak only
+  // whole-kilometre milestones (the same moments the visual
+  // "1 KM DEEP!" toast celebrates), tracked via ref so re-renders
+  // stay silent. `value` arrives formatted ("1,234m"), so the
+  // metres are parsed back out of the string.
+  const metres = useMemo(() => {
+    const n = Number(value.replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }, [value]);
+  const [announcement, setAnnouncement] = useState("");
+  const lastMilestone = useRef(0);
+  useEffect(() => {
+    const km = Math.floor(metres / 1000);
+    if (metres < lastMilestone.current * 1000) {
+      // Fresh dive/climb (value fell back) — re-arm from here.
+      lastMilestone.current = km;
+      return;
+    }
+    if (km > lastMilestone.current) {
+      lastMilestone.current = km;
+      const up = label === "ALTITUDE" || label === "HEIGHT";
+      const unit = km === 1 ? "kilometre" : "kilometres";
+      setAnnouncement(
+        up
+          ? "{n} {unit} up"
+              .replace("{n}", String(km))
+              .replace("{unit}", unit)
+          : "{n} {unit} deep"
+              .replace("{n}", String(km))
+              .replace("{unit}", unit)
+      );
+    }
+  }, [metres, label]);
   return (
+    <>
     <span
+      aria-live="off"
       className={cn(
         clean
           ? "game-glass inline-flex min-h-12 min-w-[92px] flex-col items-start justify-center gap-0.5 rounded-2xl px-4 py-1.5"
@@ -279,6 +370,10 @@ export function DepthHud({
           : "font-pixel-ui text-[8px] tracking-[0.14em] text-white/55"}>{sub}</span>
       )}
     </span>
+    <span className="sr-only" role="status" aria-live="polite">
+      {announcement}
+    </span>
+    </>
   );
 }
 
@@ -307,7 +402,7 @@ export function LoadingScreen({
       <p className={clean
         ? "font-game-ui text-[13px] font-extrabold tracking-[0.4em] text-[#7DE9F7]"
         : "font-pixel-ui text-[11px] font-bold tracking-[0.5em] text-[#7DE9F7]"}>
-        LOADING
+        {"LOADING"}
       </p>
     </div>
   );
@@ -520,20 +615,47 @@ export function PromptCard({
 }
 
 /** Round countdown badge for the answer bar — dark disc, cyan ring. */
+/**
+ * Circular countdown badge for the answer bar.
+ *
+ * (5) a11y: `role="timer"` + `aria-live="off"` on the ticking
+ * readout itself (it updates ~10x/sec — announcing every tick
+ * would spam a screen reader), with a separate polite live region
+ * that speaks only the two moments that matter: "5 seconds left"
+ * and "Time's up".
+ */
 export function TimerBadge({ seconds, total, clean }: { seconds: number; total: number; clean?: boolean }) {
   const n = Math.ceil(seconds);
   const urgent = n <= 5;
   const frac = Math.max(0, Math.min(1, seconds / total));
   const ring = urgent ? "#F4407A" : "#39C6E8";
+  // Announce only on the 5-second and expiry transitions.
+  const [announcement, setAnnouncement] = useState("");
+  const lastAnnounced = useRef<number | null>(null);
+  useEffect(() => {
+    if (n === 5 && lastAnnounced.current !== 5) {
+      lastAnnounced.current = 5;
+      setAnnouncement("{n} seconds left".replace("{n}", "5"));
+    } else if (n === 0 && lastAnnounced.current !== 0) {
+      lastAnnounced.current = 0;
+      setAnnouncement("Time's up!");
+    } else if (n > 5) {
+      lastAnnounced.current = null;
+      if (announcement !== "") setAnnouncement("");
+    }
+  }, [n, announcement]);
   return (
+    <>
     <span
+      role="timer"
+      aria-live="off"
       className={cn(
         "relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-white",
         clean
           ? "border border-white/20 bg-[#04121F]/80 font-game-ui text-[16px] font-black tabular-nums shadow-lg backdrop-blur-md"
           : "border-2 border-[#0B2233] bg-[#04121F] font-pixel-ui text-[13px] font-bold tabular-nums shadow-[0_3px_0_0_rgba(0,0,0,0.35)]"
       )}
-      aria-label={`${n} seconds left`}
+      aria-label={"{n} seconds left".replace("{n}", String(n))}
     >
       {n}
       <svg className="absolute inset-0" viewBox="0 0 48 48" aria-hidden="true">
@@ -559,6 +681,10 @@ export function TimerBadge({ seconds, total, clean }: { seconds: number; total: 
         />
       </svg>
     </span>
+    <span className="sr-only" role="status" aria-live="polite">
+      {announcement}
+    </span>
+    </>
   );
 }
 
@@ -576,8 +702,11 @@ export function AnswerBar({
   inputLabel = "Type one answer…",
   disabled = false,
   autoFocus = true,
-  dir = "ltr",
   clean,
+  /** (24) relaxed mode — no countdown, no expiry: the timer badge
+      becomes a RELAXED pill instead. The hook never starts the
+      countdown when relaxed, so `seconds` is ignored here. */
+  relaxed = false,
 }: {
   inputRef?: React.RefObject<HTMLInputElement | null>;
   value: string;
@@ -591,8 +720,8 @@ export function AnswerBar({
   inputLabel?: string;
   disabled?: boolean;
   autoFocus?: boolean;
-  dir?: "ltr" | "rtl";
   clean?: boolean;
+  relaxed?: boolean;
 }) {
   const { play } = useGameSound();
   const has = value.trim().length > 0;
@@ -604,10 +733,24 @@ export function AnswerBar({
   return (
     <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center sm:justify-center sm:gap-3">
       <div className="flex w-full items-center gap-2.5 sm:contents">
-      <TimerBadge seconds={seconds} total={totalSeconds} clean={clean} />
+      {relaxed ? (
+        <span
+          className={cn(
+            "flex h-12 shrink-0 items-center justify-center rounded-full px-4 font-game-ui text-[11px] font-extrabold tracking-[0.14em] text-[#7DE9F7]",
+            clean
+              ? "game-glass"
+              : "pd-chip"
+          )}
+          title={"Relaxed mode — no timer, practice only"}
+          aria-label={"Relaxed mode — no timer"}
+        >
+          {"∞ RELAXED"}
+        </span>
+      ) : (
+        <TimerBadge seconds={seconds} total={totalSeconds} clean={clean} />
+      )}
       <input
         ref={inputRef}
-        dir={dir}
         value={value}
         autoFocus={autoFocus}
         disabled={disabled}
@@ -621,13 +764,13 @@ export function AnswerBar({
             onSubmit();
           }
         }}
-        maxLength={48}
+        maxLength={300}
         autoComplete="off"
         autoCorrect="off"
         autoCapitalize="off"
         spellCheck={false}
         placeholder={inputLabel}
-        aria-label="Your answer"
+        aria-label={"Your answer"}
         className={clean
           ? "h-12 min-w-0 flex-1 rounded-full border border-[#39C6E8]/50 bg-[#0D2438]/80 px-5 font-game-ui text-[15px] font-semibold text-white shadow-[0_0_18px_rgba(57,198,232,0.25)] backdrop-blur-md placeholder:font-normal placeholder:text-[#7DA2BC] focus:border-[#39C6E8] focus:outline-none focus:ring-4 focus:ring-[#39C6E8]/25 disabled:opacity-60"
           : "h-12 min-w-0 flex-1 rounded-[8px] border-2 border-[#39C6E8] bg-[#0D2438] px-4 font-game-mono text-[13px] text-white shadow-[0_0_18px_rgba(57,198,232,0.35),inset_0_0_10px_rgba(0,0,0,0.35)] placeholder:text-[#7DA2BC] focus:outline-none focus:ring-4 focus:ring-[#39C6E8]/30 disabled:opacity-60"}
@@ -768,8 +911,22 @@ export function DepthRuler({
   const [cam, setCam] = useState<OceanCameraState | null>(null);
 
   // Poll the shared camera ref; re-render only while it moves.
+  // (5) a11y: under prefers-reduced-motion the rAF poll is gated —
+  // the ruler takes one static snapshot of the camera instead of
+  // tracking it every frame (same pattern as LiveOceanCanvas).
   useEffect(() => {
     if (!cameraMode || !cameraRef) return;
+    let reduced = false;
+    try {
+      reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      reduced = false;
+    }
+    if (reduced) {
+      const c = cameraRef.current;
+      if (c) setCam({ camY: c.camY, h: c.h, ppm: c.ppm });
+      return;
+    }
     let raf = 0;
     let lastY = Number.NaN;
     let lastH = 0;
@@ -827,7 +984,7 @@ export function DepthRuler({
 
   return (
     <div
-      className={cn("pointer-events-none absolute bottom-[6%] right-0 top-[10%] w-16 sm:w-20", className)}
+      className={cn("pointer-events-none absolute bottom-[6%] right-3 top-[10%] w-16 sm:w-20", className)}
       aria-hidden="true"
     >
       {/* vertical line at the right edge */}
@@ -917,5 +1074,610 @@ export function KrillMascot({ className }: { className?: string }) {
     <span className={cn("pd-anim-bob pointer-events-none absolute", className)} aria-hidden="true">
       <PixelSprite name="krill" pixel={4} />
     </span>
+  );
+}
+
+/* ============================================================
+   GAME EXTRAS — Wave 2 ArcadeUI bundle (2026-12-10)
+   (23) pass-and-play · (24) relaxed mode · (25) resume game
+   (11) krill V2 mascot on results · (14) win celebration
+   (17) animated score count-up
+   See ARCADEUI-EXTRAS-WIRING.md for the integration points in
+   KrillionGame / NoillirkGame / KrillionCityGame + usePromptGame.
+   ============================================================ */
+
+/* ---------------- (17) animated score count-up ---------------- */
+
+/**
+ * A number that counts up from 0 to `value` in ~900ms instead of
+ * appearing instantly. Reduced motion: the final number shows
+ * immediately (handled in useCountUp). Use it for the big score /
+ * depth on the results screen, e.g.
+ *   <CountUp value={game.total} className="..." /> POINTS
+ */
+export function CountUp({
+  value,
+  duration = 900,
+  format = formatNumber,
+  className,
+}: {
+  value: number;
+  /** ms for the whole count-up; keep it fast (default 900) */
+  duration?: number;
+  /** defaults to formatNumber (1,234 style) */
+  format?: (n: number) => string;
+  className?: string;
+}) {
+  const n = useCountUp(value, { duration });
+  return <span className={className}>{format(n)}</span>;
+}
+
+/* ---------------- (11) krill V2 mascot on results ---------------- */
+
+/**
+ * The krill V2 mascot (public/krill-v2.svg) for the results / win
+ * screen only — never inside the live game canvas. Gentle bob
+ * (pd-anim-bob already honours prefers-reduced-motion site-wide).
+ * The SVG is wide (240:140), so `width` sets the display width
+ * and the height follows.
+ */
+export function ResultsMascot({
+  width = 132,
+  className,
+}: {
+  width?: number;
+  className?: string;
+}) {
+  return (
+    <span className={cn("pd-anim-bob inline-block", className)} aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/krill-v2.svg"
+        alt=""
+        width={width}
+        height={Math.round((width * 140) / 240)}
+        draggable={false}
+        style={{ width, height: "auto" }}
+      />
+    </span>
+  );
+}
+
+/* ---------------- (14) win celebration ---------------- */
+
+/**
+ * Code-only confetti — a small canvas that rains pink / cyan /
+ * gold pieces over its (relative) parent, then removes itself.
+ * No dependency, no layout shift, pointer-events-none so it can
+ * never block the results screen or the replay buttons. Stops on
+ * its own after `duration` ms. Reduced motion: renders nothing.
+ */
+export function Confetti({
+  pieces = 90,
+  duration = 2600,
+  className,
+}: {
+  pieces?: number;
+  /** ms before the canvas unmounts itself (default 2600) */
+  duration?: number;
+  className?: string;
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    let reduced = false;
+    try {
+      reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch {
+      reduced = false;
+    }
+    if (reduced) {
+      setDone(true);
+      return;
+    }
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      setDone(true);
+      return;
+    }
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const resize = () => {
+      canvas.width = Math.max(1, wrap.clientWidth * dpr);
+      canvas.height = Math.max(1, wrap.clientHeight * dpr);
+    };
+    resize();
+    window.addEventListener("resize", resize);
+
+    const COLORS = ["#FF2E63", "#7DE9F7", "#F5C242", "#FFFFFF", "#39C6E8", "#FF5C8A"];
+    const W = () => canvas.width / dpr;
+    const H = () => canvas.height / dpr;
+    type Piece = {
+      x: number; y: number; vx: number; vy: number;
+      w: number; h: number; rot: number; vr: number;
+      color: string; round: boolean; sway: number; phase: number;
+    };
+    const spawn = (): Piece => ({
+      x: Math.random() * W(),
+      y: -12 - Math.random() * H() * 0.4,
+      vx: (Math.random() - 0.5) * 1.4,
+      vy: 1.6 + Math.random() * 2.6,
+      w: 6 + Math.random() * 7,
+      h: 8 + Math.random() * 8,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.22,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      round: Math.random() < 0.3,
+      sway: 0.6 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2,
+    });
+    const parts: Piece[] = Array.from({ length: pieces }, spawn);
+
+    let raf = 0;
+    const t0 = performance.now();
+    const frame = (t: number) => {
+      const elapsed = t - t0;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      for (const p of parts) {
+        p.x += p.vx + Math.sin((elapsed + p.phase * 1000) / 500) * p.sway * 0.4;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > H() + 20) {
+          // recycle to the top while the celebration runs
+          if (elapsed < duration) Object.assign(p, spawn());
+          else continue;
+        }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.round) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+      if (elapsed < duration + 900) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        setDone(true);
+      }
+    };
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", resize);
+    };
+  }, [pieces, duration]);
+
+  if (done) return null;
+  return (
+    <div
+      ref={wrapRef}
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
+    >
+      <canvas ref={canvasRef} className="block h-full w-full" />
+    </div>
+  );
+}
+
+/**
+ * A gold "shining" badge — a slow highlight sweeps across it.
+ * The sweep keyframes live in the <style> below (scoped to this
+ * component, with a reduced-motion guard) so no globals.css
+ * change is needed. Uses the theme gold token --coin with the
+ * site's gold as fallback.
+ */
+export function ShiningBadge({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <>
+      <style>{`
+        @keyframes ku-shine-sweep {
+          0% { transform: translateX(-140%) skewX(-18deg); }
+          55%, 100% { transform: translateX(340%) skewX(-18deg); }
+        }
+        .ku-shine-sweep {
+          animation: ku-shine-sweep 2.4s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .ku-shine-sweep { animation: none; }
+        }
+      `}</style>
+      <span
+        className={cn(
+          "relative inline-flex items-center gap-2 overflow-hidden rounded-full px-5 py-2 font-game-ui text-[13px] font-black tracking-[0.14em] text-[#0B2233] shadow-[0_8px_24px_rgba(245,194,66,0.45)]",
+          className
+        )}
+        style={{
+          background:
+            "linear-gradient(180deg, var(--coin, #F5C242) 0%, #FFD98A 55%, var(--coin, #F5C242) 100%)",
+        }}
+        role="status"
+      >
+        <span aria-hidden="true">★</span>
+        <span className="relative z-10">{children}</span>
+        <span
+          aria-hidden="true"
+          className="ku-shine-sweep pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-white/55 blur-[2px]"
+        />
+      </span>
+    </>
+  );
+}
+
+/**
+ * The full win celebration for a results screen: confetti +
+ * shining badge, shown only when the score is good (>= 60% of
+ * max) or a new personal best. Reads the stored daily records
+ * client-side, so it renders nothing until mounted (no SSR /
+ * hydration mismatch). Must be placed inside a `relative`
+ * container — the confetti overlays that container only.
+ */
+export function WinCelebration({
+  total,
+  max,
+  gameKey,
+  dateKey,
+  goodLabel = "GREAT SCORE!",
+  newBestLabel = "NEW PERSONAL BEST!",
+  clean,
+  className,
+}: {
+  total: number;
+  max: number;
+  /** storage gameKey — "krillion" | "noillirk" | "krillion-city" */
+  gameKey: string;
+  /** today's date key, e.g. "2026-12-10" (game.dateKey) */
+  dateKey: string;
+  /** badge text for a good (but not record) score */
+  goodLabel?: string;
+  /** badge text for a new personal best (wins over goodLabel) */
+  newBestLabel?: string;
+  clean?: boolean;
+  className?: string;
+}) {
+  const [c, setC] = useState<Celebration | null>(null);
+
+  useEffect(() => {
+    setC(celebrationFor(total, max, gameKey, dateKey));
+  }, [total, max, gameKey, dateKey]);
+
+  if (!c || !c.celebrate) return null;
+  // The "YOUR BEST DIVE YET" / "WELL PLAYED" sub-line below is
+  // pixel-only by design (it renders only when !clean).
+  return (
+    <div className={cn("flex flex-col items-center gap-3", className)}>
+      <ShiningBadge>{c.newBest ? newBestLabel : goodLabel}</ShiningBadge>
+      <Confetti />
+      {!clean && (
+        <p className="font-pixel-ui text-[9px] tracking-[0.3em] text-white/60">
+          {c.newBest ? "YOUR BEST DIVE YET" : "WELL PLAYED"}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* ---------------- (24) relaxed mode + (23) pass-and-play toggles ---------------- */
+
+/** Small on/off switch used by the two ready-screen mode toggles. */
+function ModeSwitch({
+  checked,
+  onToggle,
+  label,
+  hint,
+  accent,
+  clean,
+}: {
+  checked: boolean;
+  onToggle: () => void;
+  label: string;
+  hint: string;
+  /** accent colour when on (cyan for relaxed, gold for pass-and-play) */
+  accent: string;
+  clean?: boolean;
+}) {
+  const { play } = useGameSound();
+  return (
+    <div className="flex flex-col items-center gap-1.5">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        onClick={() => {
+          play("click");
+          onToggle();
+        }}
+        className={cn(
+          "inline-flex h-11 items-center gap-3 rounded-full px-4 font-game-ui text-[12px] font-extrabold tracking-[0.1em] transition-all active:scale-95",
+          clean
+            ? "game-glass text-white/85 hover:text-white"
+            : "pd-chip text-white/85 hover:text-white"
+        )}
+      >
+        <span
+          aria-hidden="true"
+          className="relative inline-block h-6 w-11 shrink-0 rounded-full transition-colors"
+          style={{ background: checked ? accent : "rgba(255,255,255,0.22)" }}
+        >
+          <span
+            className="absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all"
+            style={{ left: checked ? "22px" : "2px" }}
+          />
+        </span>
+        {label}
+      </button>
+      <p className={cn(
+        "mx-auto w-fit max-w-full rounded-lg bg-[#081C2C]/55 px-3 py-1.5 text-center font-game-ui text-[11px] font-semibold leading-snug text-white backdrop-blur-sm",
+        !clean && "font-game-mono text-[10px]"
+      )}>
+        {hint}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * (24) Relaxed mode toggle for the ready screen. No timer, no
+ * countdown, no expiry — and a relaxed game never overwrites the
+ * timed daily record or streak (practice only). Pair with the
+ * useRelaxedMode hook + the AnswerBar `relaxed` prop.
+ */
+export function RelaxedModeToggle({
+  relaxed,
+  onToggle,
+  clean,
+}: {
+  relaxed: boolean;
+  onToggle: () => void;
+  clean?: boolean;
+}) {
+  return (
+    <ModeSwitch
+      checked={relaxed}
+      onToggle={onToggle}
+      label={"RELAXED MODE"}
+      hint={relaxed ? "No timer — take your time. Practice only, won't save your daily score." : "Play without the timer. Practice only, won't save your daily score."}
+      accent="#39C6E8"
+      clean={clean}
+    />
+  );
+}
+
+/**
+ * (23) Pass-and-play toggle for the ready screen. Two players
+ * take turns on one phone — prompts alternate Player 1 / Player 2
+ * and both scores are shown. Pair with the usePassAndPlay hook +
+ * PassAndPlayBar while playing and PassAndPlayResult on the
+ * finished screen.
+ */
+export function PassAndPlayToggle({
+  enabled,
+  onToggle,
+  clean,
+}: {
+  enabled: boolean;
+  onToggle: () => void;
+  clean?: boolean;
+}) {
+  return (
+    <ModeSwitch
+      checked={enabled}
+      onToggle={onToggle}
+      label={"PASS-AND-PLAY · 2 PLAYERS"}
+      hint={enabled ? "On — prompts alternate between Player 1 and Player 2." : "Two players, one phone — take turns, both scores shown."}
+      accent="#F5C242"
+      clean={clean}
+    />
+  );
+}
+
+/**
+ * Both ready-screen mode toggles in one row, for the games that
+ * offer relaxed + pass-and-play together (Krillion / Noillirk /
+ * City daily + unlimited).
+ */
+export function GameModeToggles({
+  relaxed,
+  onToggleRelaxed,
+  passAndPlay,
+  onTogglePassAndPlay,
+  clean,
+}: {
+  relaxed: boolean;
+  onToggleRelaxed: () => void;
+  passAndPlay: boolean;
+  onTogglePassAndPlay: () => void;
+  clean?: boolean;
+}) {
+  return (
+    <div className="flex flex-wrap items-start justify-center gap-x-6 gap-y-3">
+      <RelaxedModeToggle relaxed={relaxed} onToggle={onToggleRelaxed} clean={clean} />
+      <PassAndPlayToggle enabled={passAndPlay} onToggle={onTogglePassAndPlay} clean={clean} />
+    </div>
+  );
+}
+
+/* ---------------- (23) pass-and-play scores ---------------- */
+
+/**
+ * Live score strip for pass-and-play: both players' points with
+ * the current turn highlighted (cyan P1 / gold P2). `index` is
+ * the current prompt index — prompt i belongs to player i % 2.
+ * Drop into the HUD while playing, next to the PipsChip.
+ */
+export function PassAndPlayBar({
+  results,
+  index,
+  clean,
+}: {
+  results: PromptResult[];
+  /** current prompt index (game.index) */
+  index: number;
+  clean?: boolean;
+}) {
+  const scores = passAndPlayScores(results);
+  const turn = playerForPrompt(index);
+  // Player names here are plain English; the names in
+  // @/lib/game-extras stay English too.
+  const playerName = (player: 0 | 1) => player === 0 ? "Player 1" : "Player 2";
+  const pill = (player: 0 | 1) => {
+    const active = turn === player;
+    const accent = player === 0 ? "#7DE9F7" : "#F5C242";
+    return (
+      <span
+        key={player}
+        className={cn(
+          "inline-flex h-11 items-center gap-2 rounded-full px-4 font-game-ui text-[12px] font-extrabold tracking-[0.08em] transition-all",
+          clean ? "game-glass" : "pd-chip",
+          !active && "opacity-55"
+        )}
+        style={active ? { borderColor: accent, boxShadow: `0 0 16px ${accent}55` } : undefined}
+      >
+        <span style={{ color: accent }}>{playerName(player).toUpperCase()}</span>
+        <span className="tabular-nums text-white">{scores[player]}</span>
+        {active && (
+          <span className="rounded-full px-2 py-0.5 text-[9px] font-black tracking-[0.12em] text-[#0B2233]" style={{ background: accent }}>
+            {"TURN"}
+          </span>
+        )}
+      </span>
+    );
+  };
+  return (
+    <div className="flex items-center justify-center gap-2" role="status" aria-label={"{name}'s turn".replace("{name}", playerName(turn))}>
+      {pill(0)}
+      {pill(1)}
+    </div>
+  );
+}
+
+/**
+ * Final pass-and-play scoreboard for the finished screen: both
+ * totals, the winner highlighted, or a tie line. Render above
+ * the ResultsLog when pass-and-play was on.
+ */
+export function PassAndPlayResult({
+  results,
+  clean,
+}: {
+  results: PromptResult[];
+  clean?: boolean;
+}) {
+  const scores = passAndPlayScores(results);
+  const winner = passAndPlayWinner(scores);
+  // Player names here are plain English; the names in
+  // @/lib/game-extras stay English too.
+  const playerName = (player: 0 | 1) => player === 0 ? "Player 1" : "Player 2";
+  const card = (player: 0 | 1) => {
+    const won = winner === player;
+    const accent = player === 0 ? "#7DE9F7" : "#F5C242";
+    return (
+      <div
+        key={player}
+        className={cn(
+          "flex flex-1 flex-col items-center gap-1 rounded-2xl px-3 py-3",
+          clean ? "game-glass" : "border border-white/15 bg-[#0F2438]/90",
+          won && "pd-anim-pop"
+        )}
+        style={won ? { borderColor: accent, boxShadow: `0 0 20px ${accent}44` } : undefined}
+      >
+        <span className="font-game-ui text-[11px] font-extrabold tracking-[0.18em]" style={{ color: accent }}>
+          {playerName(player).toUpperCase()}
+          {won ? " ★" : ""}
+        </span>
+        <span className="font-game-ui text-[28px] font-black leading-none tabular-nums text-white">
+          {scores[player]}
+        </span>
+        <span className="font-game-ui text-[10px] font-bold tracking-[0.12em] text-white/55">{"POINTS"}</span>
+      </div>
+    );
+  };
+  return (
+    <div className="w-full">
+      <div className="flex gap-2.5">
+        {card(0)}
+        {card(1)}
+      </div>
+      <p className="mt-3 text-center font-game-ui text-[13px] font-extrabold tracking-[0.12em] text-white/85" role="status">
+        {winner === null
+          ? "IT'S A TIE — WELL PLAYED, BOTH!"
+          : "{name} WINS!".replace("{name}", playerName(winner).toUpperCase())}
+      </p>
+    </div>
+  );
+}
+
+/* ---------------- (25) resume game ---------------- */
+
+/**
+ * Banner for the ready screen when a half-finished game is saved:
+ * "You left a game at prompt 4 of 7 — Resume / Start fresh".
+ * Resume restores the exact prompt, answers and score (see
+ * WIRING.md); Start fresh discards the save and starts over.
+ * Renders nothing when `saved` is null.
+ */
+export function ResumePrompt({
+  saved,
+  onResume,
+  onDiscard,
+  clean,
+}: {
+  saved: ResumeState | null;
+  onResume: () => void;
+  onDiscard: () => void;
+  clean?: boolean;
+}) {
+  if (!saved) return null;
+  const totalPrompts = saved.deckIds.length > 0 ? saved.deckIds.length : 7;
+  const pointsSoFar = saved.results.reduce((s, r) => s + r.tier.points, 0);
+  const savedTime = new Date(saved.savedAt).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  return (
+    <div
+      className={cn(
+        "mx-auto w-full max-w-md rounded-2xl px-5 py-4 text-center",
+        clean ? "game-glass" : "border border-white/15 bg-[#0F2438]/90"
+      )}
+      role="status"
+    >
+      <p className="font-game-ui text-[12px] font-extrabold tracking-[0.18em] text-[#7DE9F7]">
+        {"UNFINISHED GAME FOUND"}
+      </p>
+      <p className="mt-2 font-game-ui text-[14px] font-semibold leading-relaxed text-white/90">
+        {"You left at prompt {i} of {n} · {pts} pts so far · saved {time}"
+          .replace("{i}", String(Math.min(saved.index + 1, totalPrompts)))
+          .replace("{n}", String(totalPrompts))
+          .replace("{pts}", String(pointsSoFar))
+          .replace("{time}", savedTime)}
+      </p>
+      <div className="mt-3 flex items-center justify-center gap-2">
+        <PixelCta clean={clean} onClick={onResume} className="!min-h-[44px] !px-6 !text-[12px]">
+          {"RESUME"}
+        </PixelCta>
+        <NavyButton clean={clean} onClick={onDiscard}>
+          {"START FRESH"}
+        </NavyButton>
+      </div>
+    </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type { Tier } from "@/lib/scoring";
+import { rarityLine } from "@/lib/rarity-lines";
 import { PixelSprite } from "./pixel/PixelSprite";
 import { useGameSound } from "./ArcadeUI";
 
@@ -101,6 +102,7 @@ export function RarityReveal({
 
   const dive = mode === "dive";
   const noCatch = tier.points === 0;
+  const whyLine = rarityLine(tier, mode);
   const moveM = tier.points * 10;
   const level = tier.barLevel ?? Math.max(1, Math.round(tier.rarity * 6));
   const moveLabel = noCatch
@@ -172,6 +174,18 @@ export function RarityReveal({
         >
           {tier.name.toUpperCase()}
         </p>
+
+        {/* why this answer is rare / common — one honest line under the tier label */}
+        {whyLine && (
+          <p
+            className={clean
+              ? "pd-anim-rise mt-1 font-game-ui text-[14px] font-medium text-white/70"
+              : "pd-anim-rise mt-1 font-game-mono text-[13px] text-white/65"}
+            style={{ animationDelay: "100ms" }}
+          >
+            {whyLine}
+          </p>
+        )}
 
         {/* segmented COMMON ↔ RARE meter */}
         <div className="pd-anim-rise mt-2" style={{ animationDelay: "140ms" }}>

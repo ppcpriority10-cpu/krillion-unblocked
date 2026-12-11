@@ -1,0 +1,618 @@
+{
+  "generated": "2026-12-10",
+  "note": "100 rarest answers from the merged bank (7,704 prompts). One answer per prompt; the full bank is never published.",
+  "groups": [
+    {
+      "tier": "krillion",
+      "tierName": "One in a Krillion",
+      "entries": [
+        {
+          "prompt": "Name a book by A B Yehoshua",
+          "answer": "The Only Daughter",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Abdulrazak Gurnah",
+          "answer": "The Collected Stories of Abdulrazak Gurnah",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Ahmet Hamdi Tanpinar",
+          "answer": "Tanpınar'dan Hasan-Ali Yücel'e Mektuplar",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Alaa Al Aswany",
+          "answer": "Dictatorship and Religious Extremism",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Alan Paton",
+          "answer": "Beyond the Present",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Anne Bronte",
+          "answer": "Collected Poems",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Ayi Kwei Armah",
+          "answer": "Hieroglyphics for Babies",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Bessie Head",
+          "answer": "Imaginative Trespasser: Letters between Bessie Head, Patrick and Wendy Cullinan, 1963-1977",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Carson McCullers",
+          "answer": "Stories, Plays, & Other Writings",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Charlotte Bronte",
+          "answer": "The Belgian Essays",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Chimamanda Ngozi Adichie",
+          "answer": "The Shivering",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Chinua Achebe",
+          "answer": "Aka Weta",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Cormac McCarthy",
+          "answer": "The Gardener's Son",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by David Grossman",
+          "answer": "Ruti Will Sleep and Sleep",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Elif Shafak",
+          "answer": "Beşpeşe",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Emily Bronte",
+          "answer": "Five Essays Written in French",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Etgar Keret",
+          "answer": "Streets of Fury",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by F. Scott Fitzgerald",
+          "answer": "The Lost Decade: Short Stories from Esquire, 1936–1941",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Flannery O'Connor",
+          "answer": "Flannery O'Connor: The Cartoons",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by George Eliot",
+          "answer": "Essays of George Eliot",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Ghassan Kanafani",
+          "answer": "The Little Lantern",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Han Kang",
+          "answer": "Love and Things Surrounding Love",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Hanan al-Shaykh",
+          "answer": "A Fly on the Wall",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Herman Melville",
+          "answer": "The Apple-Tree Table and Other Sketches",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Herta Muller",
+          "answer": "The Village on the Edge of the World",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Ian McEwan",
+          "answer": "Science",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by J.K. Rowling",
+          "answer": "From the Wizarding Archive",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by James Baldwin",
+          "answer": "Jimmy's Blues and Other Poems",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by James Joyce",
+          "answer": "Letters of James Joyce Vol. 3",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Jane Austen",
+          "answer": "Sir Charles Grandison",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by J. D. Salinger",
+          "answer": "Three Early Stories",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by J M Coetzee",
+          "answer": "Cripplewood",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by John le Carre",
+          "answer": "A Private Spy: The Letters of John le Carré 1945–2020",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Katherine Anne Porter",
+          "answer": "Uncollected Early Prose of Katherine Anne Porter",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Kazuo Ishiguro",
+          "answer": "Come Rain or Come Shine",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Milan Kundera",
+          "answer": "D'en bas tu humeras les roses",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Nuruddin Farah",
+          "answer": "Gavor",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Olga Tokarczuk",
+          "answer": "Professor Andrews in Warsaw",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Orhan Pamuk",
+          "answer": "Secret Face",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Oscar Wilde",
+          "answer": "Oscar Wilde On Dress",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Paulo Coelho",
+          "answer": "Theatre For Education",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Ralph Ellison",
+          "answer": "The Selected Letters of Ralph Ellison",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Richard Wright",
+          "answer": "Richard Wright Reader",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Richard Yates",
+          "answer": "The Collected Stories of Richard Yates",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Sahar Khalifeh",
+          "answer": "We Are Not Your Slave Girls Anymore",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Salman Rushdie",
+          "answer": "Is Nothing Sacred?",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Sonallah Ibrahim",
+          "answer": "High Dam Human",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Thomas Pynchon",
+          "answer": "Shadow Ticket",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Tomas Transtromer",
+          "answer": "Tomas Transtromers Youth Poems",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Truman Capote",
+          "answer": "Three by Truman Capote",
+          "category": "general",
+          "tierSize": 1
+        }
+      ]
+    },
+    {
+      "tier": "deepCut",
+      "tierName": "Deep Cut",
+      "entries": [
+        {
+          "prompt": "Name a book by Emile Habibi",
+          "answer": "The Oil-Lamp of the Ogress",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a book by Svetlana Alexievich",
+          "answer": "Enchanted by Death",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Affonso Eduardo Reidy",
+          "answer": "Casa Carmen Portinho",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Amanda Levete",
+          "answer": "Malator, Pembrokeshire",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by John Hejduk",
+          "answer": "House of the Suicide and House of the Mother of the Suicide",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Junya Ishigami",
+          "answer": "Kokage-gumo Pavilion",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Lina Bo Bardi",
+          "answer": "Capela Santa Maria dos Anjos",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Ole Scheeren",
+          "answer": "DUO Residences",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Patrik Schumacher",
+          "answer": "Chongqing Jiangbei Terminal 3B",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous building by Thomas Heatherwick",
+          "answer": "The British School in Tokyo",
+          "category": "general",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Salem",
+          "answer": "Prewitt-Allen Archaeological Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous art museum in Utah",
+          "answer": "Sears Art Museum",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous zoo in New Jersey",
+          "answer": "Lakota Wolf Preserve",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous bridge in Vermont",
+          "answer": "Fisher Railroad Covered Bridge",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous mountain peak in Texas",
+          "answer": "Blue Mountain",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Glendale",
+          "answer": "Glendale Fire Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Minneapolis",
+          "answer": "Como-Harriet Streetcar Line",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous water park in New Hampshire",
+          "answer": "Surf Coaster USA",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Clovis",
+          "answer": "Clovis Community College Interactive Science Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous castle in Virginia",
+          "answer": "Bay-Eva Castle",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous zoo in Hawaii",
+          "answer": "Three Ring Ranch Exotic Animal Sanctuary",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous mountain peak in Kentucky",
+          "answer": "Butterfly Knob",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous castle in Puerto Rico",
+          "answer": "Cuartel Militar Español de Ponce (El Castillo)",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous bridge in South Dakota",
+          "answer": "Stamford Bridge",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous waterfall in Indiana",
+          "answer": "Silver Cascades",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous botanical garden in Wyoming",
+          "answer": "Etna Arboretum",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a movie by Bong Joon-ho",
+          "answer": "Barking Dogs Never Bite",
+          "category": "movies",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous art museum in Arizona",
+          "answer": "Arizona Copper Art Museum",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous science museum in Georgia",
+          "answer": "Savannah Science Museum",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Tunis",
+          "answer": "Finance Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous castle in Arkansas",
+          "answer": "Cherry-Luter Estate",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a Canadian province",
+          "answer": "Newfoundland and Labrador",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous water park in Iowa",
+          "answer": "Huck's Harbor",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Albany",
+          "answer": "Throop Drug Store Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous water park in Tennessee",
+          "answer": "Boro Beach",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Cedar Rapids",
+          "answer": "Seminole Valley Farm Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous botanical garden in Virgin Islands",
+          "answer": "Plantation Crown and Hawk Botanical Garden",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Oxford",
+          "answer": "Rumble Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Ogden",
+          "answer": "Hostler Model Railroad Museum",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous botanical garden in Idaho",
+          "answer": "Arboretum Park",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous museum in Missoula",
+          "answer": "Northern Rockies Heritage Center",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous mountain peak in Oklahoma",
+          "answer": "Wilton Mountain",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous zoo in Mississippi",
+          "answer": "Blue Springs Safari",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous zoo in Oregon",
+          "answer": "Newport Discovery Zoo",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a Tudor monarch",
+          "answer": "Mary I",
+          "category": "history",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous castle in Louisiana",
+          "answer": "Le Petit Chateau de Luxe",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous mountain peak in Illinois",
+          "answer": "Horton Hill",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous planetarium in New Jersey",
+          "answer": "Ric and Jean Edelman Planetarium",
+          "category": "geography",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a species of egret",
+          "answer": "Yellow-billed Egret",
+          "category": "animals",
+          "tierSize": 1
+        },
+        {
+          "prompt": "Name a famous waterfall in Nebraska",
+          "answer": "Cross Falls",
+          "category": "geography",
+          "tierSize": 1
+        }
+      ]
+    }
+  ]
+}

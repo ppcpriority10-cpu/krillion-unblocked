@@ -1,0 +1,715 @@
+{
+  "_comment": "Pakistan Pack — first bank-growth batch, December 2026 (extras.md §26). Curated: 20 prompts from the merged bank (7,704 prompts, old 2,555 + v2 pack 5,412). New: 20 prompts written for this pack, 13 answers each. Total: 40 prompts. New prompts live ONLY here — nothing enters the main bank, daily sets or search index.",
+  "id": "pakistan-pack",
+  "name": "Pakistan Pack",
+  "description": "Forty prompts about Pakistan — its cities and rivers, cricket and hockey greats, food, films, music, poets and festivals. Twenty come from the main answer bank; twenty were written for this pack.",
+  "counts": {
+    "curated": 20,
+    "new": 20,
+    "total": 40
+  },
+  "curated": [
+    {
+      "id": "famous-actor-pakistan"
+    },
+    {
+      "id": "famous-pakistani-composer"
+    },
+    {
+      "id": "famous-singer-pakistan"
+    },
+    {
+      "id": "food-064"
+    },
+    {
+      "id": "sport-316"
+    },
+    {
+      "id": "dly-268c7645e1"
+    },
+    {
+      "id": "dly-e64e641f31"
+    },
+    {
+      "id": "dm-sport-020"
+    },
+    {
+      "id": "sport-004"
+    },
+    {
+      "id": "sport-085"
+    },
+    {
+      "id": "sport-112"
+    },
+    {
+      "id": "sport-132"
+    },
+    {
+      "id": "sport-002"
+    },
+    {
+      "id": "sport-087"
+    },
+    {
+      "id": "sport-091"
+    },
+    {
+      "id": "sport-119"
+    },
+    {
+      "id": "sport-039"
+    },
+    {
+      "id": "dly-8fc939f03e"
+    },
+    {
+      "id": "food-246"
+    },
+    {
+      "id": "food-247"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "pk-001",
+      "text": "Name a city in Pakistan",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Karachi",
+          "Lahore",
+          "Islamabad"
+        ],
+        "clever": [
+          "Rawalpindi",
+          "Faisalabad"
+        ],
+        "schooler": [
+          "Multan",
+          "Peshawar"
+        ],
+        "rare": [
+          "Quetta",
+          "Sialkot"
+        ],
+        "deepCut": [
+          "Hyderabad",
+          "Gujranwala"
+        ],
+        "krillion": [
+          "Bahawalpur",
+          "Sargodha"
+        ]
+      }
+    },
+    {
+      "id": "pk-002",
+      "text": "Name a river in Pakistan",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Indus",
+          "Jhelum",
+          "Chenab"
+        ],
+        "clever": [
+          "Ravi",
+          "Sutlej"
+        ],
+        "schooler": [
+          "Beas",
+          "Kabul"
+        ],
+        "rare": [
+          "Swat",
+          "Hunza"
+        ],
+        "deepCut": [
+          "Gilgit",
+          "Chitral"
+        ],
+        "krillion": [
+          "Zhob",
+          "Dasht"
+        ]
+      }
+    },
+    {
+      "id": "pk-003",
+      "text": "Name a mountain in Pakistan",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "K2",
+          "Nanga Parbat",
+          "Rakaposhi"
+        ],
+        "clever": [
+          "Broad Peak",
+          "Tirich Mir"
+        ],
+        "schooler": [
+          "Gasherbrum I",
+          "Gasherbrum II"
+        ],
+        "rare": [
+          "Batura Sar",
+          "Masherbrum"
+        ],
+        "deepCut": [
+          "Trango Towers",
+          "Chogolisa"
+        ],
+        "krillion": [
+          "Saltoro Kangri",
+          "Distaghil Sar"
+        ]
+      }
+    },
+    {
+      "id": "pk-004",
+      "text": "Name a Pakistani cricketer",
+      "category": "sports",
+      "tiers": {
+        "plankton": [
+          "Babar Azam",
+          "Shahid Afridi",
+          "Imran Khan"
+        ],
+        "clever": [
+          "Wasim Akram",
+          "Waqar Younis"
+        ],
+        "schooler": [
+          "Inzamam-ul-Haq",
+          "Javed Miandad"
+        ],
+        "rare": [
+          "Younis Khan",
+          "Shoaib Akhtar"
+        ],
+        "deepCut": [
+          "Saeed Anwar",
+          "Misbah-ul-Haq"
+        ],
+        "krillion": [
+          "Mohammad Yousuf",
+          "Shaheen Afridi"
+        ]
+      }
+    },
+    {
+      "id": "pk-005",
+      "text": "Name a famous Pakistani poet",
+      "category": "history",
+      "tiers": {
+        "plankton": [
+          "Allama Iqbal",
+          "Faiz Ahmed Faiz",
+          "Ahmad Faraz"
+        ],
+        "clever": [
+          "Parveen Shakir",
+          "Jaun Elia"
+        ],
+        "schooler": [
+          "Habib Jalib",
+          "Munir Niazi"
+        ],
+        "rare": [
+          "Ahmed Nadeem Qasmi",
+          "Kishwar Naheed"
+        ],
+        "deepCut": [
+          "Nasir Kazmi",
+          "Mohsin Naqvi"
+        ],
+        "krillion": [
+          "Amjad Islam Amjad",
+          "Noon Meem Rashid"
+        ]
+      }
+    },
+    {
+      "id": "pk-006",
+      "text": "Name a Pakistani film",
+      "category": "movies",
+      "tiers": {
+        "plankton": [
+          "The Legend of Maula Jatt",
+          "Waar",
+          "Bol"
+        ],
+        "clever": [
+          "Jawani Phir Nahi Ani",
+          "Punjab Nahi Jaungi"
+        ],
+        "schooler": [
+          "Khuda Kay Liye",
+          "Teefa in Trouble"
+        ],
+        "rare": [
+          "Na Maloom Afraad",
+          "Actor in Law"
+        ],
+        "deepCut": [
+          "Cake",
+          "Laal Kabootar"
+        ],
+        "krillion": [
+          "Chhalawa",
+          "Wrong No."
+        ]
+      }
+    },
+    {
+      "id": "pk-007",
+      "text": "Name a Pakistani TV drama",
+      "category": "movies",
+      "tiers": {
+        "plankton": [
+          "Humsafar",
+          "Zindagi Gulzar Hai",
+          "Parizaad"
+        ],
+        "clever": [
+          "Dastaan",
+          "Meri Zaat Zarra-e-Benishan"
+        ],
+        "schooler": [
+          "Pyarey Afzal",
+          "Diyar-e-Dil"
+        ],
+        "rare": [
+          "Udaari",
+          "Yakeen Ka Safar"
+        ],
+        "deepCut": [
+          "Alif",
+          "Ehd-e-Wafa"
+        ],
+        "krillion": [
+          "Suno Chanda",
+          "Chupke Chupke"
+        ]
+      }
+    },
+    {
+      "id": "pk-008",
+      "text": "Name a place to visit in Lahore",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Badshahi Mosque",
+          "Lahore Fort",
+          "Minar-e-Pakistan"
+        ],
+        "clever": [
+          "Shalimar Gardens",
+          "Lahore Museum"
+        ],
+        "schooler": [
+          "Wazir Khan Mosque",
+          "Anarkali Bazaar"
+        ],
+        "rare": [
+          "Wagah Border",
+          "Lahore Zoo"
+        ],
+        "deepCut": [
+          "Jinnah Bagh",
+          "Data Darbar"
+        ],
+        "krillion": [
+          "Jahangir's Tomb",
+          "Food Street"
+        ]
+      }
+    },
+    {
+      "id": "pk-009",
+      "text": "Name a place to visit in Karachi",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Clifton Beach",
+          "Quaid-e-Azam's Mausoleum",
+          "Mohatta Palace"
+        ],
+        "clever": [
+          "Frere Hall",
+          "Empress Market"
+        ],
+        "schooler": [
+          "Port Grand",
+          "Pakistan Maritime Museum"
+        ],
+        "rare": [
+          "National Museum of Pakistan",
+          "Do Darya"
+        ],
+        "deepCut": [
+          "Manora Beach",
+          "Hawksbay Beach"
+        ],
+        "krillion": [
+          "Charna Island",
+          "Tooba Mosque"
+        ]
+      }
+    },
+    {
+      "id": "pk-010",
+      "text": "Name a place to visit in Islamabad",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Faisal Mosque",
+          "Daman-e-Koh",
+          "Pakistan Monument"
+        ],
+        "clever": [
+          "Margalla Hills",
+          "Rawal Lake"
+        ],
+        "schooler": [
+          "Lok Virsa Museum",
+          "Shakarparian Park"
+        ],
+        "rare": [
+          "Saidpur Village",
+          "Fatima Jinnah Park"
+        ],
+        "deepCut": [
+          "Pir Sohawa",
+          "Shah Allah Ditta Caves"
+        ],
+        "krillion": [
+          "National Art Gallery",
+          "Centaurus Mall"
+        ]
+      }
+    },
+    {
+      "id": "pk-011",
+      "text": "Name a place to visit in Pakistan",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Badshahi Mosque",
+          "Faisal Mosque",
+          "Minar-e-Pakistan"
+        ],
+        "clever": [
+          "Lahore Fort",
+          "Hunza Valley"
+        ],
+        "schooler": [
+          "Skardu",
+          "Mohenjo-daro"
+        ],
+        "rare": [
+          "Taxila",
+          "Rohtas Fort"
+        ],
+        "deepCut": [
+          "Makli Necropolis",
+          "Shalimar Gardens"
+        ],
+        "krillion": [
+          "Clifton Beach",
+          "Margalla Hills"
+        ]
+      }
+    },
+    {
+      "id": "pk-012",
+      "text": "Name a Pakistani street food",
+      "category": "food",
+      "tiers": {
+        "plankton": [
+          "Bun kebab",
+          "Gol gappa",
+          "Samosa"
+        ],
+        "clever": [
+          "Pakora",
+          "Dahi bhalla"
+        ],
+        "schooler": [
+          "Seekh kebab",
+          "Shawarma"
+        ],
+        "rare": [
+          "Chargha",
+          "Jalebi"
+        ],
+        "deepCut": [
+          "Falooda",
+          "Lassi"
+        ],
+        "krillion": [
+          "Aloo tikki",
+          "Fruit chaat"
+        ]
+      }
+    },
+    {
+      "id": "pk-013",
+      "text": "Name a Pakistani dessert",
+      "category": "food",
+      "tiers": {
+        "plankton": [
+          "Gulab jamun",
+          "Jalebi",
+          "Kheer"
+        ],
+        "clever": [
+          "Falooda",
+          "Kulfi"
+        ],
+        "schooler": [
+          "Ras malai",
+          "Gajar ka halwa"
+        ],
+        "rare": [
+          "Zarda",
+          "Sheer khurma"
+        ],
+        "deepCut": [
+          "Sohan halwa",
+          "Barfi"
+        ],
+        "krillion": [
+          "Ladoo",
+          "Rasgulla"
+        ]
+      }
+    },
+    {
+      "id": "pk-014",
+      "text": "Name a famous Pakistani hockey player",
+      "category": "sports",
+      "tiers": {
+        "plankton": [
+          "Hassan Sardar",
+          "Shahbaz Ahmed",
+          "Sohail Abbas"
+        ],
+        "clever": [
+          "Samiullah Khan",
+          "Islahuddin"
+        ],
+        "schooler": [
+          "Manzoor Hussain",
+          "Hanif Khan"
+        ],
+        "rare": [
+          "Kalimullah Khan",
+          "Shahid Ali Khan"
+        ],
+        "deepCut": [
+          "Tahir Zaman",
+          "Waseem Ahmed"
+        ],
+        "krillion": [
+          "Rehan Butt",
+          "Muhammad Saqlain"
+        ]
+      }
+    },
+    {
+      "id": "pk-015",
+      "text": "Name a famous Pakistani squash player",
+      "category": "sports",
+      "tiers": {
+        "plankton": [
+          "Jahangir Khan",
+          "Jansher Khan",
+          "Qamar Zaman"
+        ],
+        "clever": [
+          "Hashim Khan",
+          "Azam Khan"
+        ],
+        "schooler": [
+          "Roshan Khan",
+          "Mohibullah Khan"
+        ],
+        "rare": [
+          "Aamir Atlas Khan",
+          "Farhan Mehboob"
+        ],
+        "deepCut": [
+          "Danish Atlas Khan",
+          "Nasir Iqbal"
+        ],
+        "krillion": [
+          "Tayyab Aslam",
+          "Amna Fayyaz"
+        ]
+      }
+    },
+    {
+      "id": "pk-016",
+      "text": "Name a language spoken in Pakistan",
+      "category": "geography",
+      "tiers": {
+        "plankton": [
+          "Urdu",
+          "Punjabi",
+          "Sindhi"
+        ],
+        "clever": [
+          "Pashto",
+          "Balochi"
+        ],
+        "schooler": [
+          "Saraiki",
+          "Hindko"
+        ],
+        "rare": [
+          "Brahui",
+          "Shina"
+        ],
+        "deepCut": [
+          "Balti",
+          "Burushaski"
+        ],
+        "krillion": [
+          "Wakhi",
+          "Khowar"
+        ]
+      }
+    },
+    {
+      "id": "pk-017",
+      "text": "Name a festival celebrated in Pakistan",
+      "category": "general",
+      "tiers": {
+        "plankton": [
+          "Eid-ul-Fitr",
+          "Eid-ul-Adha",
+          "Independence Day"
+        ],
+        "clever": [
+          "Pakistan Day",
+          "Eid Milad-un-Nabi"
+        ],
+        "schooler": [
+          "Basant",
+          "Urs of Data Ganj Bakhsh"
+        ],
+        "rare": [
+          "Shandur Polo Festival",
+          "Lok Mela"
+        ],
+        "deepCut": [
+          "Jashn-e-Baharan",
+          "Mela Chiraghan"
+        ],
+        "krillion": [
+          "Quaid-e-Azam Day",
+          "Iqbal Day"
+        ]
+      }
+    },
+    {
+      "id": "pk-018",
+      "text": "Name a famous Pakistani scientist",
+      "category": "science",
+      "tiers": {
+        "plankton": [
+          "Abdus Salam",
+          "A. Q. Khan",
+          "Atta-ur-Rahman"
+        ],
+        "clever": [
+          "Samar Mubarakmand",
+          "Ishfaq Ahmad"
+        ],
+        "schooler": [
+          "Salimuzzaman Siddiqui",
+          "Raziuddin Siddiqui"
+        ],
+        "rare": [
+          "Pervez Hoodbhoy",
+          "Nergis Mavalvala"
+        ],
+        "deepCut": [
+          "Asad Abidi",
+          "Tasneem Zehra Husain"
+        ],
+        "krillion": [
+          "Ayub Ommaya",
+          "M. A. K. Lodhi"
+        ]
+      }
+    },
+    {
+      "id": "pk-019",
+      "text": "Name a famous Pakistani author",
+      "category": "general",
+      "tiers": {
+        "plankton": [
+          "Mohsin Hamid",
+          "Kamila Shamsie",
+          "Bapsi Sidhwa"
+        ],
+        "clever": [
+          "Mohammed Hanif",
+          "Nadeem Aslam"
+        ],
+        "schooler": [
+          "Daniyal Mueenuddin",
+          "Intizar Hussain"
+        ],
+        "rare": [
+          "Bano Qudsia",
+          "Ashfaq Ahmed"
+        ],
+        "deepCut": [
+          "Abdullah Hussain",
+          "Mustansar Hussain Tarar"
+        ],
+        "krillion": [
+          "Sara Suleri",
+          "Ayesha Jalal"
+        ]
+      }
+    },
+    {
+      "id": "pk-020",
+      "text": "Name a cricket stadium in Pakistan",
+      "category": "sports",
+      "tiers": {
+        "plankton": [
+          "Gaddafi Stadium",
+          "National Stadium Karachi",
+          "Rawalpindi Cricket Stadium"
+        ],
+        "clever": [
+          "Multan Cricket Stadium",
+          "Iqbal Stadium"
+        ],
+        "schooler": [
+          "Jinnah Stadium Sialkot",
+          "Arbab Niaz Stadium"
+        ],
+        "rare": [
+          "Bugti Stadium",
+          "Zafar Ali Stadium"
+        ],
+        "deepCut": [
+          "Jinnah Stadium Gujranwala",
+          "Sheikhupura Stadium"
+        ],
+        "krillion": [
+          "Sargodha Stadium",
+          "Abbottabad Cricket Stadium"
+        ]
+      }
+    }
+  ]
+}

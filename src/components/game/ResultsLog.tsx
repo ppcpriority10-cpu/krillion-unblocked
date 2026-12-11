@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { PROMPTS, type TierKey } from "@/data/prompts";
+import { useEffect, useState } from "react";
+import {
+  getCachedTiers,
+  loadPromptTiers,
+  type TierKey,
+} from "@/data/prompts";
 import {
   COMMON_ORDER,
   RARE_ORDER,
@@ -27,15 +31,18 @@ interface Example {
 }
 
 function examplesFor(promptId: string, mode: ScoringMode): Example[] {
-  const entry = PROMPTS.find((p) => p.id === promptId);
-  if (!entry) return [];
+  // Answers load lazily and are cached in memory; the finished screen
+  // only ever shows prompts that were just played, so their tiers are
+  // already cached (prefetched at boot). Empty = not loaded yet.
+  const tiers = getCachedTiers(promptId);
+  if (!tiers) return [];
   // Rarest 5 for Krillion (krillion 2 + deepCut 2 + rare 1),
   // most common 5 for Noillirk (plankton 3 + clever 2).
   const order = mode === "rare" ? RARE_ORDER : COMMON_ORDER;
   const rank = (k: TierKey) => order.indexOf(k);
   const all: { text: string; key: TierKey }[] = (
-    Object.keys(entry.tiers) as TierKey[]
-  ).flatMap((k) => entry.tiers[k].map((text) => ({ text, key: k })));
+    Object.keys(tiers) as TierKey[]
+  ).flatMap((k) => tiers[k].map((text) => ({ text, key: k })));
   return all
     .sort((a, b) => rank(a.key) - rank(b.key))
     .slice(0, 5)
@@ -56,6 +63,21 @@ export function ResultsLog({
 }) {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
+  // Re-render once a lazily loaded prompt's tiers arrive (safety net —
+  // played prompts are normally cached already, see examplesFor).
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (open === null) return;
+    const r = results[open];
+    if (!r || getCachedTiers(r.promptId)) return;
+    let cancelled = false;
+    loadPromptTiers(r.promptId).then(() => {
+      if (!cancelled) setTick((t) => t + 1);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, results]);
 
   return (
     <div>

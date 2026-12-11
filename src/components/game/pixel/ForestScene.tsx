@@ -2,6 +2,7 @@
 
 import { CSSProperties } from "react";
 import { PixelSprite } from "./PixelSprite";
+import { SITE_HOST } from "@/lib/site";
 
 /* ============================================================
    Immersive pixel-art forest scene — the Noillirk canvas.
@@ -359,7 +360,7 @@ export function ForestScene({
       {/* "play today" watermark — floats mid-scene while climbing */}
       {playing && (
         <p className="absolute bottom-[30%] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[4px] bg-[#0B1A0F]/55 px-2.5 py-1 font-pixel-ui text-[8px] tracking-[0.18em] text-white/65">
-          PLAY TODAY AT KRILLIONUNBLOCKED.COM/NOILLIRK
+          PLAY TODAY AT {SITE_HOST.toUpperCase()}/NOILLIRK
         </p>
       )}
     </div>

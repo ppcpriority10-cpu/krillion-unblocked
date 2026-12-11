@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SequenceGame } from "@/components/games/SequenceGame";
+/* M10: the game loads as its own chunk via the client-side lazy
+   shell (next/dynamic ssr:false must live in a client component). */
+import { LazySequenceGame as SequenceGame } from "@/components/site/GameShell";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { getGame } from "@/data/games";
 
 const TITLE = "Sequence — Memory Pattern Game";
 const DESCRIPTION =
   "Play Sequence free: watch flashing colour pads, repeat the pattern, and grow it one step at a time. Unlimited play with personal bests saved locally.";
+
+const GAME = getGame("sequence")!;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +25,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE.url}/sequence`,
     type: "website",
+    images: [
+      {
+        url: GAME.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Sequence — free daily browser game",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [GAME.ogImage],
   },
 };
 
@@ -67,12 +86,12 @@ export default function SequencePage() {
       {/* game first — full-bleed, playdaily style */}
       <SequenceGame />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-block rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            Memory game · Unlimited play
+          <p className="inline-block rounded-full border border-border bg-card px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-muted-foreground" style={{ background: `color-mix(in srgb, ${GAME.accent} 12%, transparent)` }}>
+            {GAME.mark} · Memory game · Unlimited play
           </p>
-          <h1 className="mt-3 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Sequence
           </h1>
           <P>

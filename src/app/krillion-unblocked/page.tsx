@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { KrillionGame } from "@/components/games/KrillionGame";
+/* M10: the game loads as its own chunk via the client-side lazy
+   shell (next/dynamic ssr:false must live in a client component).
+   Switched 2026-12-10 (fix-everything round) to KrillionDailyGame
+   from ReadyShell: same game, but the SSR ready shell paints first
+   (LCP) and the game swaps in once its boot resolves. */
+import { KrillionDailyGame as KrillionGame } from "@/components/site/ReadyShell";
+import { YesterdayGameLink } from "@/components/site/YesterdayLink";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { getGame } from "@/data/games";
 
 const TITLE = "Krillion Unblocked — Play the Daily Answer Game";
 const DESCRIPTION =
   "Play Krillion Unblocked free: 7 daily prompts, 25 seconds each, and the rarest answer wins. Tiers, depth meter, streaks and an Unlimited practice mode.";
+
+const GAME = getGame("krillion-unblocked")!;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +29,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE.url}/krillion-unblocked`,
     type: "website",
+    images: [
+      {
+        url: GAME.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Krillion Unblocked — free daily browser game",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [GAME.ogImage],
   },
 };
 
@@ -50,7 +73,7 @@ const FAQS = [
   },
   {
     q: "Can I play yesterday's Krillion?",
-    a: "No. Each day's puzzle exists only on that day, which keeps the shared challenge fair. Your history is summarised by your streak, and Unlimited mode is always there when you want more prompts.",
+    a: "Yes — Yesterday mode replays yesterday's seven prompts with the same scoring. It is practice only: it does not count toward today's dive, your streak or your daily record, and you can play it as often as you like. Use the 'Play yesterday's dive' link under the game.",
   },
 ];
 
@@ -69,14 +92,20 @@ export default function KrillionPage() {
       <JsonLd data={faqJsonLd(FAQS)} />
 
       {/* game first — full-bleed, playdaily style */}
-      <KrillionGame mode="daily" />
+      <KrillionGame />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      {/* (26) Yesterday mode — replay yesterday's dive, practice only */}
+      <YesterdayGameLink
+        href="/krillion-unblocked/yesterday"
+        label="Missed yesterday? Play yesterday's dive →"
+      />
+
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel">
-            Daily answer game · Free
+          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel" style={{ background: `color-mix(in srgb, ${GAME.accent} 12%, transparent)` }}>
+            {GAME.mark} · Daily answer game · Free
           </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Krillion Unblocked
           </h1>
           <P>

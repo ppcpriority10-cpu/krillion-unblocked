@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 240 140">
+<defs>
+  <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#ffa3bd"/>
+    <stop offset="45%" stop-color="#ff5d8f"/>
+    <stop offset="100%" stop-color="#e8437a"/>
+  </linearGradient>
+  <linearGradient id="tailGrad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ff8db5"/>
+    <stop offset="100%" stop-color="#f4587e"/>
+  </linearGradient>
+  <radialGradient id="eyeGrad" cx="0.4" cy="0.35" r="0.8">
+    <stop offset="0%" stop-color="#ffffff"/>
+    <stop offset="80%" stop-color="#fff0f5"/>
+    <stop offset="100%" stop-color="#ffd7e6"/>
+  </radialGradient>
+</defs>
+<!-- tail fan -->
+<g><path d="M 180 42 Q 201.82559994154244 30.48291759203993 212 8 Q 190.17440005845756 19.51708240796007 180 42" fill="url(#tailGrad)" stroke="#c22b60" stroke-width="1" stroke-opacity="0.4"/><path d="M 180 42 L 212 8" stroke="#d63a6e" stroke-width="0.8" stroke-opacity="0.45" fill="none"/><path d="M 180 42 Q 203.28291741863038 40.29537204140085 220 24 Q 196.71708258136962 25.704627958599147 180 42" fill="url(#tailGrad)" stroke="#c22b60" stroke-width="1" stroke-opacity="0.4"/><path d="M 180 42 L 220 24" stroke="#d63a6e" stroke-width="0.8" stroke-opacity="0.45" fill="none"/><path d="M 180 42 Q 201 50 222 42 Q 201 34 180 42" fill="url(#tailGrad)" stroke="#c22b60" stroke-width="1" stroke-opacity="0.4"/><path d="M 180 42 L 222 42" stroke="#d63a6e" stroke-width="0.8" stroke-opacity="0.45" fill="none"/><path d="M 180 42 Q 193.59362370936097 57.23854961760795 214 58 Q 200.40637629063903 42.76145038239205 180 42" fill="url(#tailGrad)" stroke="#c22b60" stroke-width="1" stroke-opacity="0.4"/><path d="M 180 42 L 214 58" stroke="#d63a6e" stroke-width="0.8" stroke-opacity="0.45" fill="none"/><path d="M 180 42 Q 183.6590080871632 59.87768608679754 200 68 Q 196.3409919128368 50.12231391320246 180 42" fill="url(#tailGrad)" stroke="#c22b60" stroke-width="1" stroke-opacity="0.4"/><path d="M 180 42 L 200 68" stroke="#d63a6e" stroke-width="0.8" stroke-opacity="0.45" fill="none"/></g>
+<!-- swimmerets (under the body) -->
+<g><path d="M 96 96 q 2 6 -2 10" fill="none" stroke="#d63a6e" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.9"/><path d="M 97 102 l -3 3 M 97 102 l 3 3" fill="none" stroke="#d63a6e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/><path d="M 116 90 q 2 6 -2 10" fill="none" stroke="#d63a6e" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.9"/><path d="M 117 96 l -3 3 M 117 96 l 3 3" fill="none" stroke="#d63a6e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/><path d="M 136 80 q 2 6 -2 10" fill="none" stroke="#d63a6e" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.9"/><path d="M 137 86 l -3 3 M 137 86 l 3 3" fill="none" stroke="#d63a6e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/><path d="M 154 67 q 2 6 -2 10" fill="none" stroke="#d63a6e" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.9"/><path d="M 155 73 l -3 3 M 155 73 l 3 3" fill="none" stroke="#d63a6e" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.8"/></g>
+<!-- abdomen -->
+<g><ellipse cx="166" cy="40" rx="17" ry="16" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.25"/><path d="M 174.2 26.5 A 16.5 15.5 0 0 1 174.2 53.5" fill="none" stroke="#d63a6e" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/><ellipse cx="149" cy="50" rx="20" ry="19" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.25"/><path d="M 158.7 34.0 A 19.4 18.4 0 0 1 158.7 66.0" fill="none" stroke="#d63a6e" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/><ellipse cx="130" cy="60" rx="22" ry="22" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.25"/><path d="M 140.6 41.5 A 21.3 21.3 0 0 1 140.6 78.5" fill="none" stroke="#d63a6e" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/><ellipse cx="110" cy="68" rx="24" ry="24" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.25"/><path d="M 121.6 47.8 A 23.3 23.3 0 0 1 121.6 88.2" fill="none" stroke="#d63a6e" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/><ellipse cx="90" cy="73" rx="25" ry="26" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.25"/><path d="M 102.1 51.1 A 24.3 25.2 0 0 1 102.1 94.9" fill="none" stroke="#d63a6e" stroke-width="2" stroke-opacity="0.45" stroke-linecap="round"/></g>
+<!-- head -->
+<ellipse cx="64" cy="74" rx="32" ry="28" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.5" stroke-opacity="0.5"/>
+<!-- rostrum (beak) -->
+<path d="M 46 54 C 36 50, 28 46, 22 40 C 30 52, 38 60, 44 64 Z" fill="url(#bodyGrad)" stroke="#b81f56" stroke-width="1.2" stroke-opacity="0.5" stroke-linejoin="round"/>
+<!-- antennae -->
+<g fill="none" stroke="#e8437a" stroke-linecap="round">
+  <path d="M 40 60 C 26 52, 12 44, 4 30" stroke-width="2.2"/>
+  <path d="M 42 74 C 26 80, 12 86, 5 96" stroke-width="2.2"/>
+  <path d="M 44 66 C 32 62, 22 58, 16 52" stroke-width="1.6"/>
+</g>
+<!-- eye -->
+<circle cx="54" cy="64" r="10" fill="url(#eyeGrad)" stroke="#3a0d26" stroke-width="1.2" stroke-opacity="0.5"/>
+<circle cx="52" cy="64" r="4.5" fill="#160710"/>
+<circle cx="49.5" cy="61" r="1.8" fill="#ffffff"/>
+<!-- belly light (one soft patch, inside the head) -->
+<ellipse cx="78" cy="94" rx="24" ry="6" fill="#ffc2d6" opacity="0.3"/>
+<!-- rim light hugging the top contour of the body -->
+<path d="M 46 54 Q 64 47, 90 48 Q 110 45, 130 39 Q 149 32, 166 26" fill="none" stroke="#ffd7e6" stroke-width="2.5" stroke-opacity="0.5" stroke-linecap="round"/>
+</svg>

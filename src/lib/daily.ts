@@ -55,6 +55,29 @@ export function pickDaily<T>(
   return shuffled(arr, rng).slice(0, count);
 }
 
+/** Day of year (1-based) for a "YYYY-MM-DD" key. */
+export function dayOfYear(dateKey: string): number {
+  const [y, m, d] = dateKey.split("-").map((n) => parseInt(n, 10));
+  if (!y || !m || !d) return 1;
+  const start = Date.UTC(y, 0, 0);
+  const day = Date.UTC(y, m - 1, d);
+  return Math.floor((day - start) / 86400000);
+}
+
+/**
+ * Lifetime day index (0-based, 0–364): shifts the day by +1 per year
+ * from 2026 so the same date gives DIFFERENT daily content every year
+ * (365-year cycle). `dailyPrompts` in src/data/prompts.ts uses this —
+ * there is no separate `shiftedDay` in prompts.ts. Group Up and
+ * True or False use it too, for their own daily content.
+ * Leap-year day 366 reuses day 1 (mod 365).
+ */
+export function shiftedDayIndex(dateKey: string): number {
+  const year = parseInt(dateKey.split("-")[0], 10) || 2026;
+  const day = (dayOfYear(dateKey) - 1) % 365;
+  return (day + (year - 2026)) % 365;
+}
+
 const MONTHS = [
   "January", "February", "March", "April", "May", "June",
   "July", "August", "September", "October", "November", "December",

@@ -3,6 +3,7 @@
  * Synthesized SFX (no audio files needed) + looping ambience beds:
  *   - underwater hum + bubble stream (Krillion)
  *   - forest birdsong + breeze (Noillirk)
+ *   - rooftop wind + distant traffic (Krillion City)
  * Every failure is silent — audio is pure garnish.
  */
 
@@ -219,9 +220,11 @@ let ambient: AmbientHandle | null = null;
 /**
  * Start a looping ambience bed. "ocean" = filtered underwater hum with a
  * slow LFO and a randomized bubble stream; "forest" = warm breeze with
- * occasional synthesized birdsong. Starting a new bed stops the old one.
+ * occasional synthesized birdsong; "city" = low wind over rooftops with
+ * distant traffic whooshes and a rare far-off horn. Starting a new bed
+ * stops the old one.
  */
-export function startAmbience(kind: "ocean" | "forest", enabled: boolean): void {
+export function startAmbience(kind: "ocean" | "forest" | "city", enabled: boolean): void {
   stopAmbience();
   if (!enabled) return;
   const audio = getCtx();
@@ -238,7 +241,7 @@ export function startAmbience(kind: "ocean" | "forest", enabled: boolean): void 
     const bedGain = audio.createGain();
     bedGain.gain.value = 0.0001;
     bedGain.gain.linearRampToValueAtTime(
-      kind === "ocean" ? 0.035 : 0.02,
+      kind === "ocean" ? 0.035 : kind === "city" ? 0.022 : 0.02,
       audio.currentTime + 1.2
     );
     if (kind === "ocean") {
@@ -250,6 +253,19 @@ export function startAmbience(kind: "ocean" | "forest", enabled: boolean): void 
       const lfoGain = audio.createGain();
       lfo.frequency.value = 0.09;
       lfoGain.gain.value = 120;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start();
+      nodes.push(lfo, lfoGain);
+    } else if (kind === "city") {
+      // wind over rooftops — a soft band of air with a slow swell
+      filter.type = "bandpass";
+      filter.frequency.value = 420;
+      filter.Q.value = 0.5;
+      const lfo = audio.createOscillator();
+      const lfoGain = audio.createGain();
+      lfo.frequency.value = 0.07;
+      lfoGain.gain.value = 90;
       lfo.connect(lfoGain);
       lfoGain.connect(filter.frequency);
       lfo.start();
@@ -272,6 +288,18 @@ export function startAmbience(kind: "ocean" | "forest", enabled: boolean): void 
         timers.push(window.setTimeout(tick, 900 + Math.random() * 2600));
       };
       timers.push(window.setTimeout(tick, 1400));
+    } else if (kind === "city") {
+      // distant traffic: a slow whoosh swelling past, every few seconds
+      const traffic = () => {
+        noise(audio, { dur: 1.4, gain: 0.045, filter: "bandpass", from: 260, to: 900, q: 1.1 });
+        // a far-off horn, only sometimes, kept very quiet
+        if (Math.random() < 0.25) {
+          tone(audio, { freq: 370, dur: 0.35, type: "sine", gain: 0.018, delay: 0.5 });
+          tone(audio, { freq: 311, dur: 0.4, type: "sine", gain: 0.016, delay: 0.85 });
+        }
+        timers.push(window.setTimeout(traffic, 4200 + Math.random() * 5200));
+      };
+      timers.push(window.setTimeout(traffic, 2200));
     } else {
       // occasional birdsong — two quick descending chirps
       const chirp = () => {

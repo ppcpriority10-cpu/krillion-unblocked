@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "What is Krillion Unblocked?",
-    a: "A collection of seven original free browser games built around daily puzzles: Krillion (rare answers win), Noillirk (common answers win), Krillion City (rare answers win, climb the skyline), Word Hunt, What's Your Guess?, Colour Memory and Sequence. Everything runs in your browser — no install, no account, no cost.",
+    a: "A collection of twenty original free browser games built around daily puzzles: Krillion (rare answers win), Noillirk (common answers win), Krillion City (rare answers win, climb the skyline), Word Hunt, What's Your Guess?, Colour Memory, Sequence, Color Logo, Tipping Point, Group Up, True or False, Coin Maze, Air Hockey, Traffic Jam, Tile Fit, Songless, Size It Up, Otto, Riddle and What's Next?. Everything runs in your browser — no install, no account, no cost.",
   },
   {
     q: "Is it really free? What's the catch?",
@@ -41,7 +41,7 @@ const FAQS = [
   },
   {
     q: "Can I play yesterday's daily puzzle?",
-    a: "No — each day's puzzle exists only on that day. Streaks reward showing up on consecutive days, and Unlimited mode is always available for extra practice.",
+    a: "Yes — Krillion, Noillirk and Krillion City each have a Yesterday mode that replays yesterday's seven prompts with the same scoring. It is practice only: it never counts toward today's game, your streak or your daily record, so you can replay a missed day or retry yesterday's set as often as you like. Look for the 'Play yesterday's dive / climb' link under the game on each game page.",
   },
   {
     q: "How is my score calculated in Krillion?",
@@ -77,12 +77,12 @@ export default function FaqPage() {
   return (
     <>
       <JsonLd data={faqJsonLd(FAQS)} />
-      <div className="mx-auto max-w-5xl px-4 py-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 py-10">
         <header className="max-w-3xl">
-          <p className="inline-block rounded-full border border-border px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+          <p className="ku-eyebrow">
             Help centre
           </p>
-          <h1 className="mt-4 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Frequently asked questions
           </h1>
           <P>
@@ -103,7 +103,7 @@ export default function FaqPage() {
           ))}
         </div>
 
-        <div className="mt-10 max-w-3xl rounded-xl border border-border bg-card p-6">
+        <div className="mt-10 max-w-3xl rounded-xl border border-border bg-card p-6 shadow-sm">
           <h2 className="font-serif text-xl font-bold tracking-tight text-foreground">
             Ready to play?
           </h2>

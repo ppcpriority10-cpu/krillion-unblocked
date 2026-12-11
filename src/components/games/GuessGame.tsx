@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { GUESS_QUESTIONS, type GuessQuestion } from "@/data/questions";
 import { pickDaily, formatLongDate, todayKey } from "@/lib/daily";
 import { guessPoints, guessRatio, guessLogPos, formatNumber } from "@/lib/scoring";
@@ -13,9 +13,11 @@ import {
 import { guessShare } from "@/lib/share";
 import { MidnightCountdown } from "@/components/game/MidnightCountdown";
 import { ShareBox } from "@/components/game/ShareBox";
+import { ChallengeAFriend } from "@/components/game/ChallengeAFriend";
 import { SceneAmbience } from "@/components/game/SceneAmbience";
 import { SoundProvider, useGameSound } from "@/components/game/ArcadeUI";
 import { guessCategory } from "@/lib/categories";
+import { awardBadge } from "@/lib/badges";
 
 /* ============================================================
    What's Your Guess? — fermi card under a cosmic sky.
@@ -78,6 +80,21 @@ function BowlArt() {
 /* ---------- scratch-pad calculator ---------- */
 function Calculator({ onClose }: { onClose: () => void }) {
   const [expr, setExpr] = useState("");
+  const closeRef = useRef<HTMLButtonElement>(null);
+  /* a11y: focus moves into the panel on open; Escape closes (the parent
+     returns focus to the toggle). onClose is a stable callback, so this
+     runs once per open. */
+  useEffect(() => {
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   const keys = ["7", "8", "9", "÷", "4", "5", "6", "×", "1", "2", "3", "−", "0", ".", "=", "+"];
   const press = (k: string) => {
     if (k === "=") {
@@ -93,7 +110,12 @@ function Calculator({ onClose }: { onClose: () => void }) {
     setExpr((e) => (e + k).slice(0, 14));
   };
   return (
-    <div className="absolute bottom-16 left-0 z-30 w-56 rounded-2xl border border-[#E5DFF2] bg-white p-3 shadow-xl">
+    <div
+      id="guess-calculator"
+      role="dialog"
+      aria-label="Scratch-pad calculator"
+      className="absolute bottom-16 left-0 z-30 w-56 rounded-2xl border border-[#E5DFF2] bg-white p-3 shadow-xl"
+    >
       <div className="mb-2 flex items-center justify-between">
         <span className="text-xs font-bold text-[#6B6398]">Scratch pad</span>
         <div className="flex gap-1">
@@ -106,6 +128,7 @@ function Calculator({ onClose }: { onClose: () => void }) {
           </button>
           <button
             type="button"
+            ref={closeRef}
             onClick={onClose}
             aria-label="Close calculator"
             className="rounded-md bg-[#F3F1FA] px-2 py-1 text-[10px] font-bold text-[#6B6398] hover:bg-[#E9E5F5]"
@@ -170,7 +193,10 @@ function ScaleBar({ guess, truth }: { guess: number; truth: number }) {
         ))}
         {/* centre tick = the true answer */}
         <span className="absolute left-1/2 top-[-6px] h-[22px] w-[3px] rounded-full bg-[#4A2545]" />
-        {/* You marker */}
+        {/* You marker — the label hangs BELOW the bar so it can never
+            collide with the "In"/"Out" chip in the verdict row above
+            (baseline bug: on exact answers the "You" label overlapped
+            the "In" chip). */}
         <span
           className="absolute top-1/2 -translate-y-1/2 transition-[left] duration-700 ease-out"
           style={{ left: `${Math.max(1, Math.min(99, pct))}%` }}
@@ -179,13 +205,13 @@ function ScaleBar({ guess, truth }: { guess: number; truth: number }) {
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#163E70] shadow-[0_2px_6px_rgba(22,62,112,0.5)]">
               <span className="h-2 w-2 rounded-full bg-white" />
             </span>
-            <span className="absolute -top-6 left-1/2 -translate-x-1/2 rounded-md bg-[#163E70] px-2 py-0.5 text-[10px] font-bold text-white">
+            <span className="absolute left-1/2 top-full mt-1.5 -translate-x-1/2 rounded-md bg-[#163E70] px-2 py-0.5 text-[10px] font-bold whitespace-nowrap text-white">
               You
             </span>
           </span>
         </span>
       </div>
-      <div className="mt-4 flex justify-between px-1 font-mono text-[10px] font-semibold text-[#B08D7E]">
+      <div className="mt-8 flex justify-between px-1 font-mono text-[10px] font-semibold text-[#B08D7E]">
         <span>100× low</span>
         <span>spot on</span>
         <span>100× high</span>
@@ -207,7 +233,20 @@ function GuessInner() {
   const [error, setError] = useState("");
   const [calcOpen, setCalcOpen] = useState(false);
   const [streak, setStreak] = useState(0);
+  /* Hot streak: consecutive answers at 70%+ accuracy, inside this
+     game only. Display only — points still come from guessPoints. */
+  const [hotStreak, setHotStreak] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const calcToggleRef = useRef<HTMLButtonElement>(null);
+  /* stable close callback so the calculator's Escape/focus effect runs
+     once per open instead of on every parent re-render */
+  const closeCalc = useCallback(() => setCalcOpen(false), []);
+  /* a11y: closing the calculator (Escape or ✕) returns focus to the toggle */
+  const calcWasOpen = useRef(false);
+  useEffect(() => {
+    if (calcWasOpen.current && !calcOpen) calcToggleRef.current?.focus();
+    calcWasOpen.current = calcOpen;
+  }, [calcOpen]);
   const { play } = useGameSound();
 
   /* boot */
@@ -233,6 +272,12 @@ function GuessInner() {
     () => (points.length ? Math.round(points.reduce((s, p) => s + p.acc, 0) / points.length) : 0),
     [points]
   );
+  /* Index of the closest guess (first one wins a tie) — starred in
+     the finished breakdown. */
+  const bestIdx = useMemo(
+    () => points.reduce((bi, p, i) => (p.acc > (points[bi]?.acc ?? -1) ? i : bi), 0),
+    [points]
+  );
 
   /* persist + share on finish */
   useEffect(() => {
@@ -244,15 +289,33 @@ function GuessInner() {
     rec.avg = avg;
     setStreak(st.count);
     setRecord(rec);
+    /* Badge: 90%+ average accuracy earns "Sharp Eye". */
+    if (avg >= 90) awardBadge("guess-90", `${avg}% avg`);
     setShareText(guessShare(formatLongDate(dateKey), total, avg));
      
   }, [phase]);
 
   const submit = () => {
     if (phase !== "asking") return;
+    /* Input guard: parseNumber strips "-" silently, so a negative
+       must be caught on the raw text first. Every stored answer is
+       positive (bank range 1.1–1,000,000,000,000), so negatives and
+       absurd values are rejected with a clear message, never
+       silently accepted as 0 or flipped positive. */
+    const raw = typed.trim();
+    if (raw.startsWith("-") || raw.startsWith("−")) {
+      setError("This one can't be negative — every answer here is zero or more.");
+      play("bad");
+      return;
+    }
     const n = parseNumber(typed);
     if (n === null) {
       setError("Type a number — any number. A wild guess beats no guess.");
+      play("bad");
+      return;
+    }
+    if (n > 1e15) {
+      setError("That's far bigger than any answer here — try a smaller number.");
       play("bad");
       return;
     }
@@ -265,8 +328,11 @@ function GuessInner() {
     };
     setCurrent(entry);
     setPoints((p) => [...p, entry]);
+    setHotStreak((h) => (entry.acc >= 70 ? h + 1 : 0));
     setPhase("reveal");
-    if (pts >= 70) play("good");
+    /* Exact answers get the coin — 100% is the rarest moment here. */
+    if (entry.acc >= 100) play("coin");
+    else if (pts >= 70) play("good");
     else play("pop");
   };
 
@@ -293,7 +359,7 @@ function GuessInner() {
       style={{ minHeight: "max(560px, calc(100vh - 76px))" }}
       aria-label="What's Your Guess? game"
     >
-      <SceneAmbience kind="cosmos" />
+      <SceneAmbience kind="cosmos" className="scene-ambience" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-4 py-6 sm:py-8">
         {/* ============ the fermi card ============ */}
         <div className="overflow-hidden rounded-[24px] border border-[#EFE7DA] bg-[#FFF9F0] shadow-[0_18px_50px_-24px_rgba(90,50,60,0.35)]">
@@ -316,13 +382,19 @@ function GuessInner() {
                 What&apos;s Your Guess?
               </span>
               <span className="rounded-full bg-white/60 px-3 py-1 text-xs font-bold text-[#5A2B33]">
+                {/* The old label said "N in a row" during play — but N was
+                    just the count of answered questions, not a streak
+                    (baseline bug: report said "1 in a row" while play said
+                    "5 in a row"). During play this is honest question
+                    progress; the real streak (consecutive DAYS played, from
+                    bumpStreak) shows only outside play. */}
                 {phase === "asking" || phase === "reveal"
-                  ? `${points.length} in a row`
+                  ? `Question ${index + 1} of ${questions.length || 5}`
                   : streak > 0
-                    ? `${streak} in a row`
+                    ? `🔥 ${streak}-day streak`
                     : record?.avg != null
                       ? `${record.avg}% avg`
-                      : "0 in a row"}
+                      : "Fresh today"}
               </span>
             </div>
             <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2">
@@ -396,13 +468,22 @@ function GuessInner() {
             {/* asking */}
             {phase === "asking" && q && cat && (
               <div className="min-h-[300px]">
-                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#8A7A6A]">
+                <p className="flex items-center gap-1.5 text-xs font-semibold text-[#6E5F52]">
                   <span aria-hidden="true">{cat.icon === "utensils" ? "🍴" : cat.icon === "planet" ? "🪐" : cat.icon === "paw" ? "🐾" : cat.icon === "map" ? "🗺️" : cat.icon === "person" ? "🧍" : cat.icon === "clock" ? "⏱️" : cat.icon === "droplet" ? "💧" : "✨"}</span>
                   {cat.label}
                 </p>
                 <h2 className="pd-anim-slide mt-3 font-serif text-[24px] font-bold leading-snug text-[#4A2545] sm:text-[26px]">
                   {q.question}
                 </h2>
+                {/* progress dots: answered blue, current pink, rest pale */}
+                <div className="mt-3 flex items-center gap-1.5" aria-label={`Question ${index + 1} of ${questions.length}`}>
+                  {questions.map((_, i) => (
+                    <span
+                      key={i}
+                      className={`h-2 w-2 rounded-full ${i < points.length ? "bg-[#4E9BE8]" : i === index ? "bg-[#F4407A]" : "bg-[#E5DFF2]"}`}
+                    />
+                  ))}
+                </div>
 
                 <div className="mt-10">
                   <div
@@ -428,16 +509,23 @@ function GuessInner() {
                   </div>
                 </div>
 
-                {error && <p className="mt-3 text-center text-xs font-bold text-[#C2554B]">{error}</p>}
+                {error && (
+                  <p role="alert" className="mt-3 text-center text-xs font-bold text-[#C2554B]">
+                    {error}
+                  </p>
+                )}
 
                 <div className="relative mt-5 flex items-center gap-3">
                   <button
                     type="button"
+                    ref={calcToggleRef}
                     onClick={() => {
                       play("flip");
                       setCalcOpen((v) => !v);
                     }}
-                    aria-label="Open scratch-pad calculator"
+                    aria-label={calcOpen ? "Close scratch-pad calculator" : "Open scratch-pad calculator"}
+                    aria-expanded={calcOpen}
+                    aria-controls="guess-calculator"
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#E5DFF2] bg-[#F7F5FC] text-lg shadow-sm transition-colors hover:bg-[#EFEBF8]"
                   >
                     🧮
@@ -450,7 +538,7 @@ function GuessInner() {
                   >
                     Check estimate
                   </button>
-                  {calcOpen && <Calculator onClose={() => setCalcOpen(false)} />}
+                  {calcOpen && <Calculator onClose={closeCalc} />}
                 </div>
               </div>
             )}
@@ -458,7 +546,7 @@ function GuessInner() {
             {/* reveal — the reference answer visual */}
             {phase === "reveal" && q && current && cat && (
               <div className="min-h-[300px] text-center">
-                <p className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#8A7A6A]">
+                <p className="flex items-center justify-center gap-1.5 text-xs font-semibold text-[#6E5F52]">
                   <span aria-hidden="true">🍴</span> {cat.label}
                 </p>
 
@@ -516,6 +604,12 @@ function GuessInner() {
                 <p className="mt-3 font-mono text-sm font-bold text-[#B0574C]">
                   <span className="pd-anim-pop inline-block">{current.acc}% accurate · +{current.pts} pts</span>
                 </p>
+                {current.acc >= 100 && (
+                  <p className="pd-anim-pop mt-1 text-sm font-bold text-[#1F5540]">🎯 Dead on — exact answer!</p>
+                )}
+                {hotStreak >= 2 && current.acc >= 70 && (
+                  <p className="pd-anim-pop mt-1 text-sm font-bold text-[#B0574C]">🔥 {hotStreak} sharp guesses in a row!</p>
+                )}
 
                 {/* how it adds up */}
                 <details className="group mx-auto mt-4 max-w-md overflow-hidden rounded-2xl bg-white/70 text-left">
@@ -551,6 +645,9 @@ function GuessInner() {
                   <span className="text-2xl text-[#4A2545]/50"> / 500</span>
                 </p>
                 <p className="mt-2 text-sm text-[#6E5566]">Average accuracy {avg}%</p>
+                <p className="mt-1 text-sm font-bold text-[#4A2545]">
+                  {points.filter((p) => p.acc >= 10).length} of {points.length} within 10× of the real answer
+                </p>
 
                 <div className="mt-6 space-y-2 text-left">
                   {points.map((p, i) => (
@@ -559,10 +656,17 @@ function GuessInner() {
                       className="pd-anim-rise flex items-center justify-between gap-3 rounded-2xl border border-[#F0E4D8] bg-white px-4 py-2.5"
                       style={{ animationDelay: `${i * 60}ms` }}
                     >
-                      <span className="min-w-0 truncate text-sm font-semibold text-[#4A2545]">
-                        {questions[i].question}
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-semibold text-[#4A2545]">
+                          {questions[i].question}
+                        </span>
+                        <span className="mt-0.5 block font-mono text-xs text-[#8A7468]">
+                          You: {formatNumber(p.guess)} {questions[i].unit} · Real:{" "}
+                          {formatNumber(questions[i].answer)} {questions[i].unit}
+                        </span>
                       </span>
                       <span className="shrink-0 rounded-full bg-[#FBEDE4] px-2.5 py-1 font-mono text-xs font-bold text-[#B0574C]">
+                        {i === bestIdx ? "★ " : ""}
                         {p.acc}% · +{p.pts}
                       </span>
                     </div>
@@ -572,6 +676,7 @@ function GuessInner() {
                 <div className="mt-5">
                   <ShareBox text={shareText} />
                 </div>
+                <ChallengeAFriend text={shareText} />
 
                 <div className="mt-5 rounded-2xl bg-white/80 p-4 text-center text-sm text-[#6E5566]">
                   <MidnightCountdown />

@@ -1,0 +1,1 @@
+{"id":"sci-247","tiers":{"krillion":["Kurtosis","F-statistic"],"deepCut":["Skewness","Chi-square statistic"],"rare":["Z-score","T-statistic"],"schooler":["P-value","Correlation coefficient"],"clever":["Standard deviation","Confidence interval"],"plankton":["Mean","Median","Mode"]}}

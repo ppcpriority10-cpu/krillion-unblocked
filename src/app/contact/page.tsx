@@ -21,12 +21,12 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-4 py-10">
+    <div className="ku-page-enter mx-auto max-w-5xl px-4 py-10">
       <header className="max-w-3xl">
-        <p className="inline-block rounded-full border border-border px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">
+        <p className="ku-eyebrow">
           Contact
         </p>
-        <h1 className="mt-4 font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        <h1 className="mt-3 ku-h1">
           Get in touch
         </h1>
         <P>
@@ -43,7 +43,7 @@ export default function ContactPage() {
         <ContactForm email={SITE.email} />
       </div>
 
-      <div className="mt-10 max-w-2xl rounded-xl border border-border bg-muted/40 p-6">
+      <div className="mt-10 max-w-2xl rounded-xl border border-border bg-muted/40 p-6 shadow-sm">
         <h2 className="font-serif text-lg font-bold text-foreground">Before you write</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-muted-foreground">
           <li>

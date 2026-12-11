@@ -1,13 +1,27 @@
 "use client";
 
 /**
- * Shared engine for the two answer games.
- * Krillion (mode "rare") and Noillirk (mode "common") both run this
- * state machine; the components only differ in theme and copy.
+ * Shared engine for the three answer games.
+ * Krillion (mode "rare"), Noillirk (mode "common") and Krillion City
+ * (mode "rare") all run this state machine; the components only differ
+ * in theme and copy.
+ *
+ * Answers are NOT bundled: the bank index holds prompt texts only and
+ * each prompt's tiers load on demand (see loadPromptTiers in
+ * @/data/prompts). The day's 7 are prefetched at boot, so by the time
+ * a question starts its tiers are already cached.
  */
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { PROMPTS, dailyPrompts, type PromptEntry } from "@/data/prompts";
+import {
+  PROMPTS,
+  dailyPrompts,
+  loadPromptTiers,
+  prefetchPromptTiers,
+  type GameKey,
+  type PromptEntry,
+  type PromptTiers,
+} from "@/data/prompts";
 import {
   buildAnswerIndex,
   lookupAnswer,
@@ -53,19 +67,51 @@ export interface PromptDailyRecord extends DailyRecord {
   streak?: number;
 }
 
+/** (25) resume snapshot accepted as `initialState` by usePromptGame. */
+export interface PromptGameInitialState {
+  index: number;
+  results: PromptResult[];
+  session?: { score: number; count: number };
+  deckIds?: string[];
+}
+
 interface Options {
-  gameKey: string;
+  gameKey: GameKey;
   scoring: ScoringMode;
   daily: boolean;
   promptsPerGame: number;
   secondsPerPrompt: number;
+  /** (24) relaxed: skip the per-question timer AND skip
+      finishDaily (no daily record, no streak bump). */
+  relaxed?: boolean;
+  /** (25) resume: start mid-game from a saved snapshot. */
+  initialState?: PromptGameInitialState;
+  /** (26) yesterday: play a past date's daily set — a "YYYY-MM-DD"
+      key, normally yesterdayKey(). The lock check is skipped (a
+      replay is always playable) and the deck + share date come
+      from this key instead of today. Must be combined with
+      relaxed: true (the game components force it) so finishDaily
+      never writes a record for the replay. */
+  playDateKey?: string;
 }
+
+/** Fallback when a prompt's answers fail to load: every answer is No Catch. */
+const EMPTY_TIERS: PromptTiers = {
+  krillion: [],
+  deepCut: [],
+  rare: [],
+  schooler: [],
+  clever: [],
+  plankton: [],
+};
 
 export function usePromptGame(opts: Options) {
   const [phase, setPhase] = useState<PromptPhase>("boot");
   const [dateKey, setDateKey] = useState("");
   const [deck, setDeck] = useState<PromptEntry[]>([]);
   const [index, setIndex] = useState(0);
+  const [tiers, setTiers] = useState<PromptTiers | null>(null);
+  const [answersReady, setAnswersReady] = useState(false);
   const [results, setResults] = useState<PromptResult[]>([]);
   const [timeLeft, setTimeLeft] = useState(opts.secondsPerPrompt);
   const [lastTier, setLastTier] = useState<Tier | null>(null);
@@ -79,30 +125,105 @@ export function usePromptGame(opts: Options) {
 
   /* ---------- boot: resolve date, lock state and deck ---------- */
   useEffect(() => {
-    const dk = todayKey();
+    // (26) yesterday: the deck (and share date) come from the
+    // requested date, not today.
+    const dk = opts.playDateKey ?? todayKey();
     setDateKey(dk);
     setUnlimitedBest(loadBest(`${opts.gameKey}-unlimited`));
+    const init = opts.initialState;
     if (opts.daily) {
-      const rec = loadDailyRecord<PromptDailyRecord>(opts.gameKey, dk);
-      if (rec) {
-        setRecord(rec);
-        setPhase("locked");
+      // (26) yesterday: never lock — a replay is always playable,
+      // even if today was already played.
+      if (!opts.playDateKey) {
+        const rec = loadDailyRecord<PromptDailyRecord>(opts.gameKey, dk);
+        if (rec) {
+          setRecord(rec);
+          setPhase("locked");
+          return;
+        }
+      }
+      const d = dailyPrompts(dk, opts.gameKey);
+      // (25) resume: reorder today's deck by the saved ids when
+      // they still match (same day, same 7 prompts).
+      let deckToUse = d;
+      if (init?.deckIds?.length) {
+        const byId = new Map(d.map((p) => [p.id, p]));
+        const reordered = init.deckIds
+          .map((id) => byId.get(id))
+          .filter((p): p is PromptEntry => p !== undefined);
+        if (reordered.length === d.length) deckToUse = reordered;
+      }
+      setDeck(deckToUse);
+      // Prefetch the day's 7 answer files so no question ever waits.
+      prefetchPromptTiers(deckToUse.map((p) => p.id));
+      if (init && init.index < deckToUse.length) {
+        setIndex(init.index);
+        setResults(init.results ?? []);
+        if (init.session) setSession(init.session);
+        setPhase("question");
         return;
       }
-      setDeck(dailyPrompts(dk));
     } else {
-      setDeck(shuffled(PROMPTS, mulberry32(Date.now() >>> 0)));
+      // (25) resume: rebuild the exact stored shuffle for unlimited;
+      // fall back to a fresh shuffle when the ids don't resolve.
+      let deckToUse: PromptEntry[] | null = null;
+      if (init?.deckIds?.length) {
+        const byId = new Map(PROMPTS.map((p) => [p.id, p]));
+        const reordered = init.deckIds
+          .map((id) => byId.get(id))
+          .filter((p): p is PromptEntry => p !== undefined);
+        if (reordered.length === init.deckIds.length) deckToUse = reordered;
+      }
+      const d = deckToUse ?? shuffled(PROMPTS, mulberry32(Date.now() >>> 0));
+      setDeck(d);
+      prefetchPromptTiers(d.slice(0, 5).map((p) => p.id));
+      if (init && deckToUse && init.index < d.length) {
+        setIndex(init.index);
+        setResults(init.results ?? []);
+        if (init.session) setSession(init.session);
+        setPhase("question");
+        return;
+      }
     }
     setPhase("ready");
   }, []);
 
+  /* ---------- load the current prompt's answers (lazy bank) ---------- */
+  useEffect(() => {
+    const prompt = deck[index];
+    if (!prompt) return;
+    let cancelled = false;
+    setTiers(null);
+    setAnswersReady(false);
+    // Prefetch the next two prompts too, so Unlimited never waits either.
+    prefetchPromptTiers(deck.slice(index + 1, index + 3).map((p) => p.id));
+    loadPromptTiers(prompt.id).then((t) => {
+      if (cancelled) return;
+      setTiers(t ?? EMPTY_TIERS);
+      setAnswersReady(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [deck, index]);
+
   /* ---------- stable submit for the timer ---------- */
-  const submitRef = useRef<(raw: string) => void>(() => undefined);
+  const submitRef = useRef<(raw: string) => boolean>(() => false);
 
   /* ---------- per-question timer ---------- */
   useEffect(() => {
     if (phase !== "question") return;
+    // Reset the once-per-prompt guard for EVERY question, relaxed
+    // included: it used to reset only inside the timer branch
+    // below, so in relaxed mode (forced for Yesterday replays) the
+    // guard stayed true after the first answer and every later
+    // submit() was a silent no-op — the reveal kept showing
+    // prompt 1's answer/score/depth while NEXT skipped ahead.
     answeredRef.current = false;
+    // (24) relaxed: no countdown at all — belt-and-braces with the
+    // Infinity secondsPerPrompt the component passes; it also keeps
+    // timeLeft from ever rendering a bogus number.
+    if (opts.relaxed) return;
     setTimeLeft(opts.secondsPerPrompt);
     const started = Date.now();
     const id = window.setInterval(() => {
@@ -114,15 +235,15 @@ export function usePromptGame(opts: Options) {
       }
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, index]);
+  }, [phase, index, opts.relaxed, opts.secondsPerPrompt]);
 
   const submit = useCallback(
-    (raw: string) => {
-      if (phase !== "question" || answeredRef.current) return;
+    (raw: string): boolean => {
+      if (phase !== "question" || answeredRef.current) return false;
       answeredRef.current = true;
       const prompt = deck[index];
-      if (!prompt) return;
-      const idx = buildAnswerIndex(prompt.tiers);
+      if (!prompt || !tiers) return false;
+      const idx = buildAnswerIndex(tiers);
       const hit = lookupAnswer(raw, idx);
       const tier =
         hit.matched && hit.tier
@@ -138,26 +259,29 @@ export function usePromptGame(opts: Options) {
         setSession((s) => ({ score: s.score + tier.points, count: s.count + 1 }));
       }
       setPhase("reveal");
+      return true;
     },
-    [phase, deck, index, opts.scoring, opts.daily]
+    [phase, deck, index, tiers, opts.scoring, opts.daily]
   );
 
   /**
    * Preview an answer without committing it — used to reject invalid
    * answers inline (red "not in our list" style error) exactly like the
    * reference, where a wrong word never consumes the prompt.
+   * Returns null while the prompt's answers are still loading (the
+   * input is disabled until then, so this is only a safety net).
    */
   const checkAnswer = useCallback(
     (raw: string): Tier | null => {
       const prompt = deck[index];
-      if (!prompt) return null;
-      const idx: AnswerIndex = buildAnswerIndex(prompt.tiers);
+      if (!prompt || !tiers) return null;
+      const idx: AnswerIndex = buildAnswerIndex(tiers);
       const hit = lookupAnswer(raw, idx);
       return hit.matched && hit.tier
         ? tierForTierKey(hit.tier, opts.scoring)
         : null;
     },
-    [deck, index, opts.scoring]
+    [deck, index, tiers, opts.scoring]
   );
 
   useEffect(() => {
@@ -166,6 +290,9 @@ export function usePromptGame(opts: Options) {
 
   const finishDaily = useCallback(
     (rs: PromptResult[]) => {
+      // (24) relaxed: practice only — the results screen still
+      // shows, but nothing is recorded (no daily record, no streak).
+      if (opts.relaxed) return;
       const total = rs.reduce((s, r) => s + r.tier.points, 0);
       const rec: PromptDailyRecord = {
         date: todayKey(),
@@ -179,7 +306,7 @@ export function usePromptGame(opts: Options) {
       setStreak(st.count);
       setRecord(rec);
     },
-    [opts.gameKey]
+    [opts.gameKey, opts.relaxed]
   );
 
   const next = useCallback(() => {
@@ -228,13 +355,18 @@ export function usePromptGame(opts: Options) {
     const { daily: isDaily, scoring: mode } = opts;
     if (phase !== "finished" || !isDaily) return "";
     const emojis = results.map((r) => r.tier.emoji);
+    // (26) yesterday: label the share text so a replay can never
+    // be mistaken for today's game.
+    const dateLabel = opts.playDateKey
+      ? `Yesterday, ${formatLongDate(dateKey)}`
+      : formatLongDate(dateKey);
     if (opts.gameKey === "krillion-city") {
-      return krillionCityShare(formatLongDate(dateKey), total, emojis, streak);
+      return krillionCityShare(dateLabel, total, emojis, streak);
     }
     if (mode === "rare") {
-      return krillionShare(formatLongDate(dateKey), total, emojis, streak);
+      return krillionShare(dateLabel, total, emojis, streak);
     }
-    return noillirkShare(formatLongDate(dateKey), total, emojis);
+    return noillirkShare(dateLabel, total, emojis);
   }, [phase, results, streak, dateKey, total, opts]);
 
   return {
@@ -243,6 +375,7 @@ export function usePromptGame(opts: Options) {
     deck,
     index,
     prompt: deck[index] as PromptEntry | undefined,
+    answersReady,
     results,
     total,
     max: opts.daily ? opts.promptsPerGame * 100 : 0,

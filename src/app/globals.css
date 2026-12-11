@@ -7,7 +7,10 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: var(--font-serif), Georgia, "Times New Roman", serif;
+  /* Phase 3 font reduction: no webfont serif any more (Crimson Text
+     removed from layout.tsx) — serif type renders in the system
+     Georgia stack at zero download cost. */
+  --font-serif: Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   /* sea scale — used by game pages (text-sea-700) and the Krillion chip */
   --color-sea-500: #2e9bd6;
@@ -42,6 +45,14 @@
   --color-coin: var(--coin);
   --color-ink: var(--ink);
 
+  /* Ocean-hub tokens — coral CTA (krill-pink family, darkened for
+     white button text) + aqua highlight + pale lagoon ground */
+  --color-cta: var(--cta);
+  --color-cta-hover: var(--cta-hover);
+  --color-cta-shadow: var(--cta-shadow);
+  --color-aqua: var(--aqua);
+  --color-lagoon: var(--lagoon);
+
   /* Game-shell tokens — floating panel on a warm canvas */
   --color-slate: var(--slate);
   --color-slate-strong: var(--slate-strong);
@@ -57,8 +68,11 @@
 .font-pixel-ui {
   font-family: var(--font-pixel-ui), var(--font-mono), monospace;
 }
+/* Phase 3 font reduction: no webfont mono any more (Space Mono
+   removed from layout.tsx) — mono type renders in the system
+   monospace stack at zero download cost. */
 .font-game-mono {
-  font-family: var(--font-game-mono), var(--font-mono), monospace;
+  font-family: var(--font-mono), monospace;
 }
 /* v23: clean rounded sans for the new Krillion UI (not pixel). */
 .font-game-ui {
@@ -86,70 +100,233 @@
 :root {
   --radius: 0.625rem;
 
+  /* Ocean-hub palette (2026-12-10 redesign): pale lagoon ground,
+     deep navy ink, vibrant teal primary, coral-pink CTA (krill-pink
+     family, darkened so white button text passes WCAG AA), aqua
+     highlights, gold only as a sparing highlight. */
+
   /* Editorial palette */
-  --steel: #1b4368;
-  --steel-soft: #e3eef5;
-  --board: #f7f7f5;
-  --coin: #ffc250;
-  --ink: #0a0a0a;
+  --steel: #0b5c7a; /* teal-navy accent text — 6.74:1 on lagoon, 7.43:1 on white */
+  --steel-soft: #d9edf2;
+  --board: #eaf6f8; /* pale lagoon page ground (was warm cream #f7f7f5) */
+  --coin: #f5c242; /* gold — highlight only, never body text on light */
+  --ink: #0b2233; /* deep navy ink (was near-black #0a0a0a) */
+
+  /* CTA accent + highlights */
+  --cta: #d81b60; /* krill-pink darkened — white text 4.95:1 (raw #FF2E63 is 3.61:1, fails) */
+  --cta-hover: #be1453; /* white text 6.15:1 */
+  --cta-shadow: #a31248; /* press-down edge under CTA buttons */
+  --aqua: #7de9f7; /* highlight — navy text on it is 11.52:1 */
+  --lagoon: #eaf6f8;
 
   /* Game-shell palette */
-  --slate: #7d92a4;
+  --slate: #566b7d; /* a11y: was #7d92a4 (2.99:1 on cream) — 5.02:1 on lagoon, 5.53:1 on white */
   --slate-strong: #6c8194;
-  --board-strong: #dededa;
-  --track: #d3d3cf;
-  --arena: #d8d8d4;
+  --board-strong: #d3e6ea;
+  --track: #c2d8de;
+  --arena: #cfe3e8;
 
-  /* shadcn-compatible tokens — light (warm cream hub ground, royal-blue accent) */
-  --background: #faf6ee;
-  --foreground: #0a0a0a;
+  /* shadcn-compatible tokens — light (pale lagoon hub ground, teal primary) */
+  --background: #eaf6f8;
+  --foreground: #0b2233;
   --card: #ffffff;
-  --card-foreground: #0a0a0a;
+  --card-foreground: #0b2233;
   --popover: #ffffff;
-  --popover-foreground: #0a0a0a;
-  --primary: #1d4ed8;
+  --popover-foreground: #0b2233;
+  --primary: #0b7d8c; /* vibrant teal — white text 4.85:1 */
   --primary-foreground: #ffffff;
-  --secondary: #f3eee1;
-  --secondary-foreground: #171717;
-  --muted: #f3eee1;
-  --muted-foreground: #6e6759;
-  --accent: #f3eee1;
-  --accent-foreground: #171717;
+  --secondary: #dff0f3;
+  --secondary-foreground: #0b2233;
+  --muted: #dff0f3;
+  --muted-foreground: #3d5a6b; /* 6.63:1 on lagoon, 7.31:1 on white */
+  --accent: #dff0f3;
+  --accent-foreground: #0b2233;
   --destructive: #bc0404;
-  --border: #e7dfcb;
-  --input: #d8d0bc;
-  --ring: #1d4ed8;
+  --border: #c9dee4;
+  --input: #b7cfd8;
+  --ring: #0b7d8c; /* teal focus ring — 4.40:1 vs lagoon (needs 3:1) */
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #fafafa;
-  --card: #171717;
-  --card-foreground: #fafafa;
-  --popover: #171717;
-  --popover-foreground: #fafafa;
-  --primary: #96bfff;
-  --primary-foreground: #0a0a0a;
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
-  --muted: #262626;
-  --muted-foreground: #a1a1a1;
-  --accent: #262626;
-  --accent-foreground: #fafafa;
-  --destructive: #dd8280;
-  --border: rgba(255, 255, 255, 0.1);
+  /* Deep-ocean dark theme — same ocean-hub palette, inverted:
+     navy depths for grounds, aqua for the primary (dark text on it),
+     coral CTA keeps white text. */
+  --background: #081c2c;
+  --foreground: #f2fafb;
+  --card: #0e2a3d;
+  --card-foreground: #f2fafb;
+  --popover: #0e2a3d;
+  --popover-foreground: #f2fafb;
+  --primary: #7de9f7; /* aqua — navy text on it is 11.52:1 */
+  --primary-foreground: #0b2233;
+  --secondary: #122e42;
+  --secondary-foreground: #f2fafb;
+  --muted: #122e42;
+  --muted-foreground: #a8c4d0; /* 9.46:1 on dark bg, 8.09:1 on dark card */
+  --accent: #122e42;
+  --accent-foreground: #f2fafb;
+  --destructive: #ff9e9e;
+  --border: rgba(125, 233, 247, 0.14);
   --input: rgba(255, 255, 255, 0.15);
-  --ring: #96bfff;
-  --steel: #96bfff;
-  --steel-soft: rgba(150, 191, 255, 0.12);
-  --board: #191b1d;
-  --coin: #ffc250;
-  --ink: #fafafa;
-  --slate: #5a708a;
+  --ring: #7de9f7;
+  --steel: #7de9f7; /* 12.26:1 on dark bg */
+  --steel-soft: rgba(125, 233, 247, 0.12);
+  --board: #0b2233;
+  --coin: #f5c242;
+  --ink: #f2fafb;
+  --cta: #e0245e; /* krill-pink on dark — white text 4.58:1 (brighter pinks fail: #FF4D7E is 3.17:1) */
+  --cta-hover: #d81b60;
+  --cta-shadow: #a31248;
+  --aqua: #7de9f7;
+  --lagoon: #081c2c;
+  --slate: #8ba3b8; /* a11y: was #5a708a (3.88:1 on dark bg) — 6.62:1, passes WCAG AA */
   --slate-strong: #4c617a;
-  --board-strong: #26282a;
-  --track: #2a2c2e;
-  --arena: #141619;
+  --board-strong: #122e42;
+  --track: #1b3a4e;
+  --arena: #081c2c;
+}
+
+/* ---------- Dark-mode corrections (2026-12-11, theme-toggle round) ----------
+   The token inversion above covers every page family that uses the
+   theme tokens — except four spots where a component hard-codes a
+   light-mode colour or reuses a token as a background. Each fix is
+   scoped to `.dark` so the light theme is byte-for-byte untouched.
+   Ratios were computed, not eyeballed (WCAG AA 4.5:1 for text). */
+
+/* 1. Footer — it is built as `bg-ink text-background`: a navy band
+   with light text. In `.dark`, --ink flips light (#f2fafb) and
+   --background flips dark (#081c2c), so the band would turn pale
+   AND its aqua headings would drop to 1.33:1. Re-ink the two tokens
+   inside the footer only, so the closing band stays deep navy in
+   both themes (aqua on navy 11.52:1, light text on navy 15.37:1).
+   The logo disc is the one span.bg-card in the footer; it keeps a
+   white disc so the squid reads exactly as in light mode. The PWA
+   install button (a <button> using bg-card) is NOT touched by the
+   span rule, so it keeps its dark pill in dark mode. */
+.dark footer {
+  --ink: #0b2233;
+  --background: #f2fafb;
+}
+.dark footer span.bg-card {
+  --card: #ffffff;
+}
+
+/* 2. Rarity Checker alert + ShareBox note use `text-red-600`
+   (#dc2626): 4.83:1 on a white card in light mode, but 3.07:1 on a
+   dark card — below AA. In dark mode re-point it at the dark
+   destructive token (#ff9e9e, 7.51:1 on dark card). */
+.dark .text-red-600 {
+  color: #ff9e9e;
+}
+
+/* 3. Earned badges (My Stats) use `bg-amber-50` (#fffbeb): in dark
+   mode the token text on it is near-white on near-white (1.02:1).
+   Swap the fill for a translucent gold tint over the dark card
+   (blends to ~#2a3c3e; light text 11:1, muted text ~7:1). The
+   amber-300 border is kept — it reads fine on dark. */
+.dark .bg-amber-50 {
+  background-color: rgb(245 194 66 / 0.12);
+}
+
+/* 4. Played-day cells (My Stats streak calendar) and the Family
+   Mode switch use `bg-emerald-600` with white text: 3.77:1, under
+   AA in BOTH themes. Light mode is left as-is (do not restyle it);
+   dark mode deepens the fill to emerald-700 (#047857, 5.48:1). */
+.dark .bg-emerald-600 {
+  background-color: #047857;
+}
+
+/* ---------- Dark-mode corrections, round 2 (2026-12-11, play-test
+   fixes) ----------
+   The token inversion covers token-based pages — but the home hero
+   band and the four "classics" games (Word Hunt, Colour Memory,
+   What's Your Guess?, Sequence) hard-code light surfaces, so in dark
+   mode their heroes and panels stayed white on a dark page. Each fix
+   is scoped to `.dark` so the light theme is byte-for-byte untouched.
+   Ratios were computed, not eyeballed (WCAG AA 4.5:1 for text). */
+
+/* 5. Home hero band — built as `from-ink via-steel to-ink`: in
+   `.dark`, --ink flips near-white (#f2fafb) and --steel flips aqua
+   (#7de9f7), so the deep-navy ocean band turned pale aqua and the
+   gold hero line dropped to ~1.1:1. Re-ink the two tokens inside
+   the band only (same trick as the footer fix), so the band stays
+   deep navy in both themes. */
+.dark .ku-hero-band {
+  --ink: #0b2233;
+  --steel: #0b5c7a;
+}
+
+/* 6. Ambience-game sections — Word Hunt, Colour Memory, What's Your
+   Guess? and Sequence render on a hard-coded `bg-white` section
+   with a 430px scene band that dissolves into the page colour, so
+   below the band the whole game sat on white in dark mode. Point
+   the section at the dark background token instead. */
+.dark section[aria-label="Word Hunt game"],
+.dark section[aria-label="Colour Memory game"],
+.dark section[aria-label="What's Your Guess? game"],
+.dark section[aria-label="Sequence memory game"] {
+  background-color: var(--background);
+}
+
+/* 7. Scene ambience — the meadow (Word Hunt) is a bright
+   light-green scene and the other three are light-struck at the
+   top; dim all four a touch in dark mode so the hero reads dark.
+   The title, subtitle and score pills sit above the scene in a
+   separate layer and are untouched by the filter. */
+.dark .scene-ambience {
+  filter: brightness(0.72);
+}
+
+/* 8. Word Hunt / Colour Memory panels — the countdown card, the
+   found-words panel and the results panels are solid `bg-white`
+   with hard-coded dark text, so they stayed white in dark mode.
+   Flip them to the dark card token and re-point their dark texts.
+   Scoped to the two sections, so the white Guess marker dot, the
+   translucent white chips and the cream Word Hunt tiles are
+   untouched. */
+.dark section[aria-label="Word Hunt game"] .bg-white,
+.dark section[aria-label="Colour Memory game"] .bg-white {
+  background-color: var(--card);
+}
+.dark section[aria-label="Word Hunt game"] .text-\[\#1A1A1A\],
+.dark section[aria-label="Colour Memory game"] .text-\[\#1A1A1A\] {
+  color: var(--foreground);
+}
+.dark section[aria-label="Word Hunt game"] .text-\[\#6E6E6E\],
+.dark section[aria-label="Colour Memory game"] .text-\[\#6E6E6E\] {
+  color: var(--muted-foreground);
+}
+.dark section[aria-label="Word Hunt game"] .text-\[\#6B6B6B\] {
+  color: var(--muted-foreground);
+}
+.dark section[aria-label="Word Hunt game"] .text-\[\#595959\] {
+  color: var(--muted-foreground);
+}
+.dark section[aria-label="Word Hunt game"] .text-\[\#2F6B33\],
+.dark section[aria-label="Colour Memory game"] .text-\[\#2F6B33\] {
+  /* dark green text on a dark card is ~1.5:1; light mint is ~8:1 */
+  color: #7ef0c1;
+}
+.dark section[aria-label="Word Hunt game"] .bg-\[\#EFEFEF\] {
+  background-color: var(--track);
+}
+.dark section[aria-label="Word Hunt game"] .bg-\[\#F7F7F7\] {
+  background-color: var(--muted);
+}
+.dark section[aria-label="Word Hunt game"] .bg-\[\#EAF4E4\],
+.dark section[aria-label="Colour Memory game"] .bg-\[\#EAF4E4\] {
+  background-color: rgb(126 240 193 / 0.14);
+}
+.dark section[aria-label="Word Hunt game"] .bg-\[\#2F6B33\] {
+  /* progress fill: a dark green bar on a dark track would vanish */
+  background-color: #4ade80;
+}
+.dark section[aria-label="Word Hunt game"] .border-\[\#D9D9D9\],
+.dark section[aria-label="Word Hunt game"] .border-\[\#E9E9E9\] {
+  border-color: var(--border);
+}
+.dark section[aria-label="Word Hunt game"] .hover\:bg-\[\#F2F2F2\]:hover {
+  background-color: var(--muted);
 }
 
 /* ---------- Word Hunt premium tiles — cream bevel on a grass board ---------- */
@@ -209,18 +386,49 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: var(--font-serif);
+    /* Phase 3 font reduction: Nunito is the one body font now
+       (was Crimson Text serif). Serif display type (font-serif
+       class) still renders in Georgia. */
+    font-family: var(--font-game-ui), ui-rounded, system-ui, sans-serif;
   }
   ::selection {
-    background: #d7e6f2;
-    color: #1b4368;
+    background: #7de9f7;
+    color: #0b2233; /* navy on aqua — 11.52:1 */
+  }
+}
+
+/* ---------- Visible keyboard focus (a11y P0) ----------
+   One global rule fixes every custom game control at once: the games
+   barely use the shadcn primitives (which carry their own
+   focus-visible ring), so custom buttons, tiles and pads had no
+   visible focus indicator at all. shadcn's `outline-none` still wins
+   on its own components — utilities layer beats this base-layer rule —
+   so those keep their ring instead of getting a second outline. */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Bright aqua ring on the dark game boards, where the teal ring
+     is nearly invisible against navy/green: Word Hunt's grass board
+     (.wh-board), Sequence's arena (.sq-arena), Colour Memory's lab
+     card (.cm-arena), and the ocean canvases behind Krillion /
+     Noillirk / Krillion City (whole section — every focusable there
+     sits on the dark canvas). */
+  .wh-board :focus-visible,
+  .sq-arena :focus-visible,
+  .cm-arena :focus-visible,
+  section[aria-label="Krillion Unblocked game"] :focus-visible,
+  section[aria-label="Noillirk game"] :focus-visible,
+  section[aria-label="Krillion City game"] :focus-visible {
+    outline-color: #7de9f7;
   }
 }
 
 /* ---------- Scrollbar for game word lists ---------- */
 .scroll-slim {
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d4 transparent;
+  scrollbar-color: #9dbec9 transparent;
 }
 .scroll-slim::-webkit-scrollbar {
   width: 8px;
@@ -229,7 +437,7 @@
   background: transparent;
 }
 .scroll-slim::-webkit-scrollbar-thumb {
-  background: #d4d4d4;
+  background: #9dbec9;
   border-radius: 999px;
 }
 
@@ -245,7 +453,7 @@
   text-transform: uppercase;
   letter-spacing: 0.14em;
   transition: transform 120ms ease, box-shadow 120ms ease, filter 150ms ease;
-  box-shadow: 0 5px 0 0 var(--gd-btn-shadow, rgba(0, 0, 0, 0.3));
+  box-shadow: 0 5px 0 0 var(--gd-btn-shadow, rgba(11, 34, 51, 0.35));
   will-change: transform;
 }
 .gd-btn:hover:not(:disabled) {
@@ -253,12 +461,12 @@
 }
 .gd-btn:active:not(:disabled) {
   transform: translateY(4px);
-  box-shadow: 0 1px 0 0 var(--gd-btn-shadow, rgba(0, 0, 0, 0.3));
+  box-shadow: 0 1px 0 0 var(--gd-btn-shadow, rgba(11, 34, 51, 0.35));
 }
 .gd-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
-  box-shadow: 0 3px 0 0 var(--gd-btn-shadow, rgba(0, 0, 0, 0.3));
+  box-shadow: 0 3px 0 0 var(--gd-btn-shadow, rgba(11, 34, 51, 0.35));
 }
 
 /* Dark HUD pill — score / coin counters floating over the game canvas */
@@ -306,6 +514,7 @@
 /* Soft white panel that floats on a themed canvas */
 .gd-panel {
   background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(11, 34, 51, 0.08);
   border-radius: 20px;
   box-shadow: 0 14px 34px -16px rgba(4, 18, 32, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
@@ -391,10 +600,10 @@
 @keyframes ku-glow {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(27, 67, 104, 0.25);
+    box-shadow: 0 0 0 0 rgba(11, 125, 140, 0.25);
   }
   50% {
-    box-shadow: 0 0 22px 2px rgba(27, 67, 104, 0.18);
+    box-shadow: 0 0 22px 2px rgba(11, 125, 140, 0.18);
   }
 }
 @keyframes ku-pad-flash {
@@ -495,6 +704,219 @@
   animation: gd-rise 0.5s ease-out both;
 }
 
+/* ============================================================
+   Krillion UI kit — shared presentation utilities (beauty round)
+   One source for buttons, eyebrows, headings and skeletons so the
+   54 pages read as one design system. Presentation only: these
+   classes change how things look, never what they do.
+   ============================================================ */
+@layer components {
+  /* --- buttons: one primary / secondary / ghost, three sizes ---
+     Primary is the coral krill-pink CTA — a real game-hub button:
+     saturated fill, hard bottom edge, presses down on click. */
+  .ku-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    font-weight: 800;
+    transition: transform 140ms ease, box-shadow 140ms ease, opacity 150ms ease,
+      background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+  .ku-btn-primary {
+    background: var(--cta);
+    color: #ffffff;
+    box-shadow:
+      0 4px 0 0 var(--cta-shadow),
+      0 10px 20px -8px rgba(216, 27, 96, 0.55);
+  }
+  .ku-btn-primary:hover {
+    background: var(--cta-hover);
+    box-shadow:
+      0 4px 0 0 var(--cta-shadow),
+      0 14px 26px -8px rgba(216, 27, 96, 0.6);
+    transform: translateY(-1px);
+  }
+  .ku-btn-primary:active {
+    transform: translateY(3px);
+    box-shadow:
+      0 1px 0 0 var(--cta-shadow),
+      0 4px 10px -6px rgba(216, 27, 96, 0.5);
+  }
+  .ku-btn-secondary {
+    background: var(--card);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 0 0 var(--border);
+  }
+  .ku-btn-secondary:hover {
+    border-color: var(--primary);
+    color: var(--steel);
+    box-shadow: 0 2px 0 0 var(--primary), 0 6px 16px -10px rgba(10, 31, 48, 0.3);
+    transform: translateY(-1px);
+  }
+  .ku-btn-secondary:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 0 var(--primary);
+  }
+  .ku-btn-ghost {
+    background: transparent;
+    color: var(--steel);
+  }
+  .ku-btn-ghost:hover {
+    background: var(--muted);
+    color: var(--foreground);
+  }
+  .ku-btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.8125rem;
+  }
+  .ku-btn-md {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+  }
+  .ku-btn-lg {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.875rem;
+  }
+  @media (min-width: 640px) {
+    .ku-btn-lg {
+      padding: 0.875rem 2rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* --- page header: one eyebrow / h1 / h2 / h3 / lede for every page ---
+     Type scale (mobile → sm+): h1 40px → 56px, h2 28px → 36px,
+     h3 20px → 24px, lede 15px → 16px. Body stays Nunito. */
+  .ku-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--steel);
+  }
+  .ku-h1 {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+  }
+  @media (min-width: 640px) {
+    .ku-h1 {
+      font-size: 3.5rem;
+    }
+  }
+  .ku-h2 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+  }
+  @media (min-width: 640px) {
+    .ku-h2 {
+      font-size: 2.25rem;
+    }
+  }
+  .ku-h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+  }
+  @media (min-width: 640px) {
+    .ku-h3 {
+      font-size: 1.5rem;
+    }
+  }
+  .ku-lede {
+    margin-top: 0.75rem;
+    max-width: 44rem;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--muted-foreground);
+  }
+  @media (min-width: 640px) {
+    .ku-lede {
+      font-size: 1.0625rem;
+      line-height: 1.7;
+    }
+  }
+
+  /* --- card surface shared by tool pages and empty states --- */
+  .ku-card {
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background: var(--card);
+    box-shadow:
+      0 1px 2px rgba(11, 34, 51, 0.05),
+      0 10px 28px -18px rgba(11, 34, 51, 0.35);
+  }
+
+  /* --- skeleton shimmer for client content that flashes blank pre-mount --- */
+  .ku-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--muted);
+  }
+  .ku-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(125, 233, 247, 0.5), transparent);
+    animation: ku-shimmer 1.4s infinite;
+  }
+  @keyframes ku-shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* --- page entrance: gentle fade-up, staggered via -1/-2/-3 --- */
+  .ku-page-enter {
+    animation: ku-fade-up 0.5s ease-out both;
+  }
+  .ku-page-enter-1 {
+    animation-delay: 0.05s;
+  }
+  .ku-page-enter-2 {
+    animation-delay: 0.12s;
+  }
+  .ku-page-enter-3 {
+    animation-delay: 0.2s;
+  }
+
+  /* --- soft focal glow behind the hero headline ---
+     Aqua core with a whisper of gold at the edge (gold stays a
+     sparing highlight, never a main surface). */
+  .ku-hero-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(58% 46% at 50% 0%, rgba(125, 233, 247, 0.34), transparent 72%),
+      radial-gradient(28% 22% at 88% 12%, rgba(245, 194, 66, 0.14), transparent 70%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ku-page-enter,
+  .ku-page-enter-1,
+  .ku-page-enter-2,
+  .ku-page-enter-3,
+  .ku-skeleton::after {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ku-anim-bubble,
   .ku-anim-pop,
@@ -509,7 +931,7 @@
   .gd-anim-rise,
   .pd-anim-cloud,
   .pd-anim-fly,
-  .pd-anim-flap,
+  .pd-anim-flap > :first-child, /* the flap animation lives on the child, not the wrapper */
   .pd-flap-alt,
   .pd-anim-sway,
   .pd-anim-sway-soft,
@@ -524,7 +946,20 @@
   .pd-anim-sink,
   .pd-anim-climb,
   .pd-anim-bob,
-  .pd-anim-steamer {
+  .pd-anim-steamer,
+  .pd-anim-kenburns,
+  .pd-anim-shimmer,
+  .pd-anim-pop,
+  .pd-anim-iconpop,
+  .pd-anim-marker,
+  .pd-anim-check,
+  .pd-anim-seg,
+  .pd-anim-error,
+  .pd-anim-tag-sink,
+  .pd-anim-tag-rise,
+  .pd-anim-jelly,
+  .pd-anim-rise,
+  .animate-pulse {
     animation: none !important;
   }
   html {

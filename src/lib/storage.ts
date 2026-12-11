@@ -3,6 +3,8 @@
  * visitor's own browser — there is no server, no account and no tracking.
  */
 
+import { todayKey } from "./daily";
+
 const NS = "krillion";
 
 export function readJSON<T>(key: string, fallback: T): T {
@@ -89,4 +91,82 @@ export function saveBestIfHigher(game: string, value: number): number {
     return value;
   }
   return best;
+}
+
+/* ------------------------------------------------------------------ */
+/* Home extras: Game of the Day + My Stats helpers (2026-12-10)        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Slug -> storage gameKey map. Page slugs and the keys the games actually
+ * write under localStorage differ for 3 of the 7 games — verified against
+ * the game components (KrillionGame/NoillirkGame/KrillionCityGame pass
+ * gameKey "krillion" / "noillirk" / "krillion-city" to usePromptGame;
+ * WordHuntGame writes "wordhunt", GuessGame "guess",
+ * ColourMemoryGame "colour", SequenceGame "sequence").
+ */
+export const GAME_KEY_FOR_SLUG: Record<string, string> = {
+  "krillion-unblocked": "krillion",
+  noillirk: "noillirk",
+  "krillion-city": "krillion-city",
+  "word-hunt": "wordhunt",
+  "whats-your-guess": "guess",
+  "colour-memory": "colour",
+  sequence: "sequence",
+};
+
+/** The localStorage gameKey a page slug maps to (falls back to the slug). */
+export function gameKeyForSlug(slug: string): string {
+  return GAME_KEY_FOR_SLUG[slug] ?? slug;
+}
+
+/** Did the visitor finish this game's daily today? */
+export function hasPlayedToday(gameSlug: string): boolean {
+  return loadDailyRecord(gameKeyForSlug(gameSlug), todayKey()) !== null;
+}
+
+/**
+ * A daily result with the optional per-game extras the games record:
+ * Word Hunt — words found / longest word / words hiding;
+ * What's Your Guess? — average accuracy; Colour Memory — best round.
+ */
+export interface DailyResultEntry extends DailyRecord {
+  words?: number;
+  longest?: string;
+  possible?: number;
+  avg?: number;
+  best?: number;
+}
+
+/**
+ * Past daily results for a game, newest first, by scanning localStorage
+ * for the `krillion:<gameKey>:d:` prefix — the date is embedded in the
+ * key, so no separate index is needed. Sequence has no daily records
+ * (unlimited only), so this returns [] for it.
+ */
+export function listDailyResults(
+  gameSlug: string,
+  limit = 30
+): DailyResultEntry[] {
+  if (typeof window === "undefined") return [];
+  const prefix = `${NS}:${gameKeyForSlug(gameSlug)}:d:`;
+  const out: DailyResultEntry[] = [];
+  try {
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith(prefix)) continue;
+      const raw = window.localStorage.getItem(key);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw) as DailyResultEntry;
+        if (parsed && typeof parsed.date === "string") out.push(parsed);
+      } catch {
+        // a corrupt entry is skipped, never fatal
+      }
+    }
+  } catch {
+    return [];
+  }
+  out.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return out.slice(0, limit);
 }

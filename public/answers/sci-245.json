@@ -1,0 +1,1 @@
+{"id":"sci-245","tiers":{"krillion":["Mediator variable","Latent variable"],"deepCut":["Moderator variable","Dummy variable"],"rare":["Confounding variable","Extraneous variable"],"schooler":["Random variable","Binary variable"],"clever":["Continuous variable","Discrete variable"],"plankton":["Independent variable","Dependent variable","Controlled variable"]}}

@@ -1,13 +1,40 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { GAMES, GAME_CATEGORIES } from "@/data/games";
 import { STORIES } from "@/data/stories";
+import { factOfTheDay } from "@/data/facts";
+import { formatLongDate, pickDaily, todayKey } from "@/lib/daily";
 import { GameCard } from "@/components/site/GameCard";
+import { GamesBrowser } from "@/components/site/GamesBrowser";
 import { StoryCard } from "@/components/site/StoryCard";
 import { AdSlot } from "@/components/site/AdSlot";
 import { JsonLd } from "@/components/site/JsonLd";
 import { Greeting } from "@/components/site/Greeting";
+import { LivingHero } from "@/components/site/LivingHero";
+import { PlayedTodayBadge } from "@/components/site/PlayedTodayBadge";
+import { RarestAnswerToday } from "@/components/site/RarestAnswerToday";
+import { YesterdayLink } from "@/components/site/YesterdayLink";
+import { SearchBox } from "@/components/site/SearchBox";
+import { HomeReminderCheck } from "@/components/site/DailyReminder";
+import {
+  FactOfTheDayChrome,
+  GameOfTheDayCta,
+  GameOfTheDayHeader,
+  HomeHeroCopy,
+  QuickLinksStrip,
+  StoriesHeader,
+  WhatIsHeading,
+} from "@/components/site/HomeChrome";
 import { SITE } from "@/lib/site";
+
+/**
+ * Games browser (favorites + filters) lives in its own module
+ * (split out of HomeChrome 2026-12-11, lightweight round B) and is
+ * imported statically: next/dynamic did NOT split it out of the home
+ * page's initial chunk in the App Router (verified in the final build
+ * — the component's strings stayed in app/page-*.js and no
+ * loadable-manifest entry was created), so the dynamic boundary only
+ * added loader overhead. Reverted to a static import 2026-12-11.
+ */
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -26,106 +53,87 @@ const websiteJsonLd = {
   },
 };
 
-/** Playdaily-style "Have a game suggestion?" tile that closes a grid. */
-function SuggestionCard() {
-  return (
-    <Link
-      href="/contact"
-      className="group flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-border bg-muted/50 p-6 text-center transition-colors hover:bg-muted"
-    >
-      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white text-2xl shadow-sm ring-1 ring-black/5 transition-transform group-hover:scale-110">
-        +
-      </span>
-      <p className="mt-4 font-sans text-[16px] font-bold text-foreground">
-        Have a game suggestion?
-      </p>
-      <p className="mt-1 text-[13.5px] text-muted-foreground">Tell us what to make next</p>
-    </Link>
-  );
-}
-
 export default function HomePage() {
   const latestStories = STORIES.slice(0, 3);
+  // Game of the Day: deterministic pick — same date, same game, for everyone.
+  const gameOfTheDay = pickDaily(GAMES, 1, todayKey())[0];
 
   return (
     <>
+      <HomeReminderCheck />
       <JsonLd data={websiteJsonLd} />
 
-      {/* ---------------- editorial hero ---------------- */}
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-5xl px-4 py-10 sm:py-14">
+      {/* ---------------- game-hub hero: deep navy ocean band ---------------- */}
+      <section className="ku-hero-band relative overflow-hidden border-b border-white/10 bg-gradient-to-b from-ink via-steel to-ink">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/25"
+        />
+        <div className="ku-hero-glow" aria-hidden="true" />
+        <LivingHero />
+        <div className="relative mx-auto max-w-5xl px-4 py-12 sm:py-20">
           <Greeting />
 
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
-                Daily Games
-              </h1>
-              <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                Seven free games you can play in your browser — a daily dive where{" "}
-                <em>the obvious answer sinks</em>, a reversed climb where it wins, a word
-                grid, an estimation quiz, a colour test and a memory classic. One new
-                puzzle each, every day, reset at midnight in your own time zone.
-              </p>
+          <div className="ku-page-enter ku-page-enter-2">
+            <HomeHeroCopy />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------- game of the day: featured spotlight ---------------- */}
+      <section className="border-b border-border bg-muted/30">
+        <div className="mx-auto max-w-5xl px-4 py-10 sm:py-12">
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-lg sm:p-8">
+            <GameOfTheDayHeader date={formatLongDate(todayKey())} name={gameOfTheDay.name} />
+            <div className="mt-7 grid gap-6 sm:grid-cols-[minmax(0,400px)_1fr] sm:items-start">
+              <GameCard game={gameOfTheDay} featured />
+              <div>
+                <p className="text-[15px] leading-relaxed text-muted-foreground">
+                  {gameOfTheDay.description}
+                </p>
+                <div className="mt-4">
+                  <PlayedTodayBadge slug={gameOfTheDay.slug} />
+                </div>
+                <GameOfTheDayCta slug={gameOfTheDay.slug} name={gameOfTheDay.name} />
+              </div>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <Link
-                href="/krillion-unblocked"
-                className="rounded-full bg-primary px-7 py-3 text-center text-sm font-bold text-primary-foreground transition-all hover:opacity-90 hover:shadow-md"
-              >
-                Play today&apos;s dive
-              </Link>
-              <Link
-                href="/how-to-play"
-                className="rounded-full border border-border bg-card px-7 py-3 text-center text-sm font-bold text-foreground transition-colors hover:border-steel/40 hover:text-steel"
-              >
-                How to play
-              </Link>
+            {/* Rarest Answer of the Day (Krillion's daily set). */}
+            <div className="mt-8 max-w-2xl">
+              <RarestAnswerToday />
             </div>
           </div>
         </div>
       </section>
 
+      {/* ---------------- missed yesterday? ---------------- */}
+      <div className="pt-10">
+        <YesterdayLink />
+      </div>
+
       {/* ---------------- games by category ---------------- */}
       <section id="games" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-14">
-        {GAME_CATEGORIES.map((cat, ci) => (
-          <div key={cat.name} className="mt-12 first:mt-0">
-            <div className="pb-3">
-              <h2 className="font-sans text-2xl font-bold tracking-tight text-foreground sm:text-[26px]">
-                {cat.name}
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">{cat.blurb}</p>
-            </div>
-            <div className="mt-5 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-              {GAMES.filter((g) => g.category === cat.name).map((g) => (
-                <GameCard key={g.slug} game={g} />
-              ))}
-              {(ci === 0 || ci === GAME_CATEGORIES.length - 1) && <SuggestionCard />}
-            </div>
-          </div>
-        ))}
+        {/* find a game instantly */}
+        <div className="mb-12 rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-4">
+          <SearchBox variant="mobile" />
+        </div>
+        {/* games list with favorites + filters (client component) */}
+        <GamesBrowser games={GAMES} categories={GAME_CATEGORIES} />
+      </section>
+
+      {/* ---------------- fact of the day ---------------- */}
+      <section className="mx-auto max-w-5xl px-4 py-10">
+        <FactOfTheDayChrome date={formatLongDate(todayKey())}>
+          <p className="mt-3 font-serif text-lg leading-relaxed text-foreground sm:text-xl">
+            {factOfTheDay()}
+          </p>
+        </FactOfTheDayChrome>
       </section>
 
       {/* ---------------- stories ---------------- */}
       <section className="border-y border-border bg-muted/30 py-14">
         <div className="mx-auto max-w-5xl px-4">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Stories
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Strategy, rules and behind-the-games writing from the Krillion crew.
-              </p>
-            </div>
-            <Link
-              href="/stories"
-              className="rounded-full border border-border bg-card px-5 py-2 text-sm font-bold text-foreground transition-colors hover:border-steel/40 hover:text-steel"
-            >
-              All stories →
-            </Link>
-          </div>
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <StoriesHeader />
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {latestStories.map((s) => (
               <StoryCard key={s.slug} story={s} />
             ))}
@@ -137,9 +145,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-5xl px-4 py-14">
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              What is Krillion Unblocked?
-            </h2>
+            <WhatIsHeading />
             <p className="mt-4 border-l-2 border-steel pl-4 font-serif text-lg italic leading-relaxed text-foreground/85">
               One in a krillion — our word for an answer so rare that almost nobody else
               finds it before the timer runs out.
@@ -147,7 +153,7 @@ export default function HomePage() {
           </div>
           <div className="space-y-4 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
             <p>
-              Krillion Unblocked is a collection of seven original free browser games built
+              Krillion Unblocked is a collection of twenty original free browser games built
               around one daily ritual: a shared puzzle that everyone plays on the same day
               and that resets at midnight in your own time zone. There is nothing to
               install, nothing to sign up for, and nothing to pay — the games load in
@@ -171,40 +177,7 @@ export default function HomePage() {
         </div>
 
         {/* quick links strip */}
-        <div className="mt-10 grid gap-4 sm:grid-cols-3">
-          {[
-            {
-              q: "Is it really free?",
-              a: "Completely. Every game, every mode, every story — free, forever, with no account needed.",
-              href: "/about",
-              label: "About the site",
-            },
-            {
-              q: "When does the daily reset?",
-              a: "At midnight in your own time zone. Your streak, your clock, your rules.",
-              href: "/faq",
-              label: "Read the FAQ",
-            },
-            {
-              q: "Does it work on a phone?",
-              a: "Yes — every game is built mobile-first with big touch targets.",
-              href: "/how-to-play",
-              label: "How to play",
-            },
-          ].map((c) => (
-            <Link
-              key={c.q}
-              href={c.href}
-              className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-steel/40"
-            >
-              <p className="font-serif font-bold text-foreground">{c.q}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.a}</p>
-              <span className="mt-3 inline-block text-sm font-bold text-steel group-hover:underline">
-                {c.label} →
-              </span>
-            </Link>
-          ))}
-        </div>
+        <QuickLinksStrip />
 
         <div className="mt-12">
           <AdSlot format="leaderboard" />

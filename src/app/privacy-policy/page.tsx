@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
@@ -14,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground">Privacy Policy</h1>
+    <div className="ku-page-enter mx-auto max-w-3xl px-4 py-10">
+      <h1 className="mt-4 ku-h1">Privacy Policy</h1>
       <p className="mt-2 font-mono text-xs text-muted-foreground">Last updated: November 1, 2026</p>
 
       <P>
@@ -88,6 +89,12 @@ export default function PrivacyPolicyPage() {
         </a>
         .
       </P>
+
+      <p className="mt-12 border-t border-border pt-6 text-sm">
+        <Link href="/#games" className="font-bold text-steel hover:underline">
+          ← Back to all games
+        </Link>
+      </p>
     </div>
   );
 }

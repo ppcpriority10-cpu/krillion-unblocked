@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { WordHuntGame } from "@/components/games/WordHuntGame";
+/* M10: the game loads as its own chunk via the client-side lazy
+   shell (next/dynamic ssr:false must live in a client component). */
+import { LazyWordHuntGame as WordHuntGame } from "@/components/site/GameShell";
 import { AdSlot } from "@/components/site/AdSlot";
 import { CopyTable, Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
 import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
+import { getGame } from "@/data/games";
 
 const TITLE = "Word Hunt — Daily 4×4 Word Puzzle Game";
 const DESCRIPTION =
   "Play Word Hunt free: link letters on a daily 4×4 grid into words in 90 seconds. Tap or type, score by length, and chase the hidden word count.";
+
+const GAME = getGame("word-hunt")!;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +25,20 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: `${SITE.url}/word-hunt`,
     type: "website",
+    images: [
+      {
+        url: GAME.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "Word Hunt — free daily browser game",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [GAME.ogImage],
   },
 };
 
@@ -67,12 +86,12 @@ export default function WordHuntPage() {
       {/* game first — full-bleed, playdaily style */}
       <WordHuntGame />
 
-      <div className="mx-auto max-w-5xl px-4 pb-10">
+      <div className="ku-page-enter mx-auto max-w-5xl px-4 pb-10">
 <header className="mx-auto max-w-3xl pt-8 text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-amber-800">
-            Daily word puzzle · Free
+          <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-steel" style={{ background: `color-mix(in srgb, ${GAME.accent} 12%, transparent)` }}>
+            {GAME.mark} · Daily word puzzle · Free
           </p>
-          <h1 className="mt-3 text-4xl font-black tracking-tight text-ink sm:text-5xl">
+          <h1 className="mt-3 ku-h1">
             Word Hunt
           </h1>
           <P>
@@ -128,11 +147,11 @@ export default function WordHuntPage() {
         <CopyTable
           headers={["Word length", "Points", "Roughly equivalent to"]}
           rows={[
-            ["3 letters", "1", "Four 3-letter words"],
-            ["4 letters", "2", "—"],
-            ["5 letters", "4", "Two 4-letter words"],
-            ["6 letters", "7", "Almost four 4-letter words"],
-            ["7 letters", "11", "—"],
+            ["3 letters", "1", "One 3-letter word"],
+            ["4 letters", "2", "Two 3-letter words"],
+            ["5 letters", "4", "Four 3-letter words"],
+            ["6 letters", "7", "Seven 3-letter words"],
+            ["7 letters", "11", "Eleven 3-letter words"],
             ["8+ letters", "15", "Fifteen 3-letter words"],
           ]}
         />

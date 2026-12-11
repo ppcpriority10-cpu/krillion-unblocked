@@ -4,8 +4,7 @@ import { RESULTS_PER_GROUP, searchSite } from "@/lib/search";
 import { SearchForm, SearchHeader, SearchResults } from "@/components/site/SearchPageChrome";
 
 const TITLE = "Search — Krillion Unblocked";
-const DESCRIPTION =
-  "Search Krillion Unblocked: find a game, a story, a Guess question or a daily prompt — prompt text only, answers are never shown.";
+const DESCRIPTION = "Search Krillion Unblocked: find a game, a story, a Guess question or a daily prompt — prompt text only, answers are never shown.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -19,6 +18,12 @@ export const metadata: Metadata = {
   },
   // Search results pages must not be indexed.
   robots: { index: false, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default async function SearchPage({

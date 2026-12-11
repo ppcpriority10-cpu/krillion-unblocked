@@ -15,8 +15,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Noillirk — The Reverse Daily Answer Game";
-const DESCRIPTION =
-  "Noillirk is Krillion upside down: the MOST common answer scores highest. Its own seven daily prompts, reversed tiers, free and no login needed.";
+const DESCRIPTION = "Noillirk is Krillion upside down: the MOST common answer scores highest. Its own seven daily prompts, reversed tiers, free and no login needed.";
 
 const GAME = getGame("noillirk")!;
 

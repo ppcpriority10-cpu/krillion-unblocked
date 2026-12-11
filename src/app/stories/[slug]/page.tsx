@@ -30,6 +30,13 @@ export async function generateMetadata({
       url: `${SITE.url}/stories/${story.slug}`,
       type: "article",
       publishedTime: story.date,
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: story.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: story.title,
+      description: story.description,
+      images: ["/og-image.jpg"],
     },
   };
 }

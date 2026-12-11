@@ -4,13 +4,25 @@ import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
 const TITLE = "Privacy Policy — Krillion Unblocked";
-const DESCRIPTION =
-  "Privacy Policy for Krillion Unblocked: no accounts, no tracking, no third-party calls. Everything you play is stored locally in your own browser.";
+const DESCRIPTION = "Privacy Policy for Krillion Unblocked: no accounts, no tracking, no third-party calls. Everything you play is stored locally in your own browser.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE.url}/privacy-policy`,
+    type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Privacy Policy — Krillion Unblocked" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function PrivacyPolicyPage() {

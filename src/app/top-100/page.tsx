@@ -4,8 +4,7 @@ import { SITE } from "@/lib/site";
 import data from "@/data/top-100-rarest.json";
 
 const TITLE = "Top 100 Rarest Answers — Krillion Unblocked";
-const DESCRIPTION =
-  "The 100 rarest answers in the Krillion bank — 50 One in a Krillion answers and 50 Deep Cuts, one per prompt. A showcase, not the full bank.";
+const DESCRIPTION = "The 100 rarest answers in the Krillion bank — 50 One in a Krillion answers and 50 Deep Cuts, one per prompt. A showcase, not the full bank.";
 
 export const metadata: Metadata = {
   title: TITLE,

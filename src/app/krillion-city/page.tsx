@@ -12,8 +12,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Krillion City — Play the Daily Climb Game";
-const DESCRIPTION =
-  "Play Krillion City free: 7 daily prompts, 25 seconds each, and the rarest answer wins. Fly up the skyline from street level to the edge of space — one attempt a day.";
+const DESCRIPTION = "Play Krillion City free: 7 daily prompts, 25 seconds each, rarest answer wins. Climb the skyline from street level to the edge of space.";
 
 const GAME = getGame("krillion-city")!;
 

@@ -4,8 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SEARCH_PROMPTS } from "@/data/search-index";
 
 const TITLE = "Seasonal Events — Krillion Unblocked";
-const DESCRIPTION =
-  "Holiday-themed prompt sets from the Krillion Unblocked bank: Christmas, Halloween, Valentine's Day, Easter and more — real calendar dates only.";
+const DESCRIPTION = "Holiday-themed prompt sets from the Krillion Unblocked bank: Christmas, Halloween, Valentine's Day, Easter and more — real calendar dates only.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

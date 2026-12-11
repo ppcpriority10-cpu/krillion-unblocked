@@ -4,8 +4,7 @@ import { WhatsNewClosing, WhatsNewHeader } from "@/components/site/WhatsNewChrom
 import { SITE } from "@/lib/site";
 
 const TITLE = "What's New — Krillion Unblocked";
-const DESCRIPTION =
-  "What has changed on Krillion Unblocked, newest first: the launch of our twenty free daily browser games and every improvement since.";
+const DESCRIPTION = "What has changed on Krillion Unblocked, newest first: the launch of our twenty free daily browser games and every improvement since.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,6 +16,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/whats-new`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 const ENTRIES = [

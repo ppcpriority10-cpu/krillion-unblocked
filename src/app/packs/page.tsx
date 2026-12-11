@@ -3,9 +3,8 @@ import { pageMetadata } from "@/lib/metadata";
 import pack from "@/data/pakistan-pack.json";
 import { PackCount, PackViewLink, PacksHeader, PacksMoreComing } from "@/components/site/PacksChrome";
 
-const TITLE = "Prompt Packs — Krillion Unblocked";
-const DESCRIPTION =
-  "Themed prompt collections for the daily answer games — starting with the Pakistan Pack: forty prompts about Pakistan. More packs to come.";
+const TITLE = "Krillion Prompt Packs — Themed Daily Games";
+const DESCRIPTION = "Themed prompt collections for the daily answer games — starting with the Pakistan Pack: forty prompts about Pakistan. More packs to come.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

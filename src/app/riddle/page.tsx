@@ -9,9 +9,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
-const TITLE = "Riddle — 150 Original Riddles | One Right Answer, 100 Points";
-const DESCRIPTION =
-  "Play Riddle free: 150 original riddles in a shuffled deck, four answers each and only one of them right. 100 points per correct answer, no timer, no daily lock — play until you end the run.";
+const TITLE = "Riddle — 150 Original Riddles | One Right Answer";
+const DESCRIPTION = "Play Riddle free: 150 original riddles in a shuffled deck, four answers each, only one right. 100 points per correct answer, no timer.";
 
 const GAME = getGame("riddle")!;
 

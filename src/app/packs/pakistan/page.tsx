@@ -9,9 +9,8 @@ import {
   PackQuestionsHeading,
 } from "@/components/site/PacksChrome";
 
-const TITLE = "Pakistan Pack — Krillion Unblocked";
-const DESCRIPTION =
-  "Forty prompts about Pakistan — its cities and rivers, cricket and hockey greats, food, films, music, poets and festivals. Twenty from the main answer bank, twenty written for this pack.";
+const TITLE = "Pakistan Pack — 40 Prompts About Pakistan";
+const DESCRIPTION = "Forty prompts about Pakistan — cities and rivers, cricket and hockey greats, food, films, music, poets and festivals. Play the pack free.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

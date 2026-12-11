@@ -6,9 +6,8 @@ import { AdSlot } from "@/components/site/AdSlot";
 import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
-const TITLE = "Stories — Krillion Unblocked Blog";
-const DESCRIPTION =
-  "Guides and strategy from Krillion Unblocked: how to play, when the dailies reset, and how to find rarer answers and score higher.";
+const TITLE = "Stories — Krillion Unblocked Guides & Strategy";
+const DESCRIPTION = "Guides and strategy from Krillion Unblocked: how to play, when the dailies reset, and how to find rarer answers and score higher.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +19,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/stories`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function StoriesIndexPage() {

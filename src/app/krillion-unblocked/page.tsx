@@ -15,8 +15,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Krillion Unblocked — Play the Daily Answer Game";
-const DESCRIPTION =
-  "Play Krillion Unblocked free: 7 daily prompts, 25 seconds each, and the rarest answer wins. Tiers, depth meter, streaks and an Unlimited practice mode.";
+const DESCRIPTION = "Play Krillion Unblocked free: 7 daily prompts, 25 seconds each, and the rarest answer wins. No login, no download — one dive a day.";
 
 const GAME = getGame("krillion-unblocked")!;
 

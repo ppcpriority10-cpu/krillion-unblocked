@@ -10,8 +10,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Air Hockey — Sliding Puzzle Game | Endless Stages";
-const DESCRIPTION =
-  "Play Air Hockey free: a sliding puzzle on a 12×12 board. Slide the puck, collect 3 keys in order and unlock the exit — one clock that never stops.";
+const DESCRIPTION = "Play Air Hockey free: a sliding puzzle on a 12×12 board. Slide the puck, collect 3 keys in order and unlock the exit — one clock that never stops.";
 
 const GAME = getGame("air-hockey")!;
 

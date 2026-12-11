@@ -4,8 +4,7 @@ import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
 const TITLE = "Contact — Krillion Unblocked";
-const DESCRIPTION =
-  "Contact the Krillion Unblocked team: feedback, prompt ideas, estimation questions, bug reports and advertising enquiries.";
+const DESCRIPTION = "Contact the Krillion Unblocked team: feedback, prompt ideas, estimation questions, bug reports and advertising enquiries.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -17,6 +16,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/contact`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function ContactPage() {

@@ -14,8 +14,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Colour Memory — Daily Colour Matching Game";
-const DESCRIPTION =
-  "Play Colour Memory free: memorise a colour for 3 seconds, then recreate it with RGB sliders. Five daily rounds, scored by match accuracy.";
+const DESCRIPTION = "Play Colour Memory free: memorise a colour for 3 seconds, then recreate it with RGB sliders. Five daily rounds, scored by match accuracy.";
 
 const GAME = getGame("colour-memory")!;
 

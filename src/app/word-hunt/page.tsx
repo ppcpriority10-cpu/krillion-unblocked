@@ -11,8 +11,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Word Hunt — Daily 4×4 Word Puzzle Game";
-const DESCRIPTION =
-  "Play Word Hunt free: link letters on a daily 4×4 grid into words in 90 seconds. Tap or type, score by length, and chase the hidden word count.";
+const DESCRIPTION = "Play Word Hunt free: link letters on a daily 4×4 grid into words in 90 seconds. Tap or type, score by length, and chase the hidden word count.";
 
 const GAME = getGame("word-hunt")!;
 

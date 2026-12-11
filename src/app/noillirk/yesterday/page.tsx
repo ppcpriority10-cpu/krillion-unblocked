@@ -14,8 +14,7 @@ import { SITE } from "@/lib/site";
  */
 
 const TITLE = "Play Yesterday's Noillirk Climb — Noillirk";
-const DESCRIPTION =
-  "Replay yesterday's Noillirk climb: the same seven prompts, the same common-answer scoring. Practice only — it never counts toward today's game, your streak or your daily record.";
+const DESCRIPTION = "Replay yesterday's Noillirk climb: the same seven prompts, same common-answer scoring. Practice only — never counts toward today or your streak.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,6 +27,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/noillirk/yesterday`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function NoillirkYesterdayPage() {

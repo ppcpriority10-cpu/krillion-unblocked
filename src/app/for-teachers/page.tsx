@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 
-const TITLE = "Krillion for Teachers — Krillion Unblocked";
-const DESCRIPTION =
-  "Use Krillion Unblocked in the classroom: one shared daily puzzle for the whole class, no accounts, no student data, free forever.";
+const TITLE = "Krillion for Teachers — Free Classroom Daily Puzzle";
+const DESCRIPTION = "Use Krillion Unblocked in the classroom: one shared daily puzzle for the whole class, no accounts, no student data, free forever.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

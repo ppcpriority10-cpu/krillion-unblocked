@@ -3,9 +3,8 @@ import { pageMetadata } from "@/lib/metadata";
 import { SEARCH_INDEX_META } from "@/data/search-index";
 import { PromptExplorerChrome } from "@/components/site/PromptExplorerChrome";
 
-const TITLE = "Prompt Explorer — Krillion Unblocked";
-const DESCRIPTION =
-  "Browse every prompt in the Krillion Unblocked answer bank by category — the questions only, never the answers. 7,704 prompts across nine categories.";
+const TITLE = "Prompt Explorer — Browse All 7,704 Krillion Prompts";
+const DESCRIPTION = "Browse every prompt in the Krillion Unblocked answer bank by category — the questions only, never the answers. 7,704 prompts across nine categories.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -27,6 +26,12 @@ export default function PromptExplorerPage() {
         prompts across nine categories. This page shows the prompts only: the
         answer lists are never published anywhere, so browsing here cannot
         spoil tomorrow&apos;s game.
+      </p>
+      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        The nine categories are general knowledge (1,904 prompts), geography (1,536),
+        history (1,277), animals (587), music (575), movies (508), science (445), sports
+        (442) and food (430). Pick a category to browse its questions — the same prompts
+        feed the Krillion dive, the Noillirk climb and the Krillion City skyline.
       </p>
       <PromptExplorerChrome />
     </div>

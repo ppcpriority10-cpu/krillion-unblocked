@@ -11,8 +11,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "True or False — Daily True/False Quiz";
-const DESCRIPTION =
-  "Play True or False free: five original true/false statements a day — capitals, science, animals, history and more. Tap TRUE or FALSE, 100 points per correct answer, plus endless practice.";
+const DESCRIPTION = "Play True or False free: five original statements a day — capitals, science, animals, history. Tap TRUE or FALSE, 100 points each.";
 
 const GAME = getGame("true-or-false")!;
 

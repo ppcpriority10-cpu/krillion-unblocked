@@ -11,8 +11,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Group Up — Daily Word Grouping Game";
-const DESCRIPTION =
-  "Play Group Up free: sort 16 words into 4 hidden groups of 4 that share a connection. Four mistakes allowed — one shared puzzle a day, plus endless practice.";
+const DESCRIPTION = "Play Group Up free: sort 16 words into 4 hidden groups of 4 that share a connection. Four mistakes allowed — one shared puzzle a day, plus endless practice.";
 
 const GAME = getGame("group-up")!;
 

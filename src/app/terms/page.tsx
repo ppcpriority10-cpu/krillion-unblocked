@@ -4,13 +4,25 @@ import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
 const TITLE = "Terms of Service — Krillion Unblocked";
-const DESCRIPTION =
-  "Terms of Service for Krillion Unblocked: free-to-play browser games, acceptable use, intellectual property, disclaimers and liability limits.";
+const DESCRIPTION = "Terms of Service for Krillion Unblocked: free-to-play browser games, acceptable use, intellectual property, disclaimers and liability limits.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/terms" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE.url}/terms`,
+    type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Terms of Service — Krillion Unblocked" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function TermsPage() {

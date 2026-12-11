@@ -34,13 +34,16 @@ export function HomeHeroCopy() {
   return (
     <div className="mt-8">
       <h1 className="max-w-3xl font-serif text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
-        {"Daily Games"}
+        {"Krillion Unblocked — Free Daily Browser Games"}
       </h1>
       <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-white/80 sm:text-lg sm:leading-relaxed">
-        Twenty free games you can play in your browser — a daily dive where{" "}
-        <em className="font-bold not-italic text-[#ffd34d]">the obvious answer sinks</em>, a reversed climb where it wins, a word
-        grid, an estimation quiz, a colour test and a memory classic. One new
-        puzzle each, every day, reset at midnight in your own time zone.
+        Krillion Unblocked is twenty free browser games built around one idea:{" "}
+        <em className="font-bold not-italic text-[#ffd34d]">the rarest answer wins</em>. Its
+        flagship daily dive deals seven prompts a day, 25 seconds each, drawn from a
+        7,704-prompt bank across nine categories — geography, history, music, movies,
+        science, sports, animals, food and general knowledge. No login, no download,
+        no account: new daily puzzles reset at midnight in your own time zone, and the
+        unlimited games are always open.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
         <Link

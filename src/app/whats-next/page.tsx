@@ -8,8 +8,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "What's Next? — Number Sequence Game | Spot the Pattern";
-const DESCRIPTION =
-  "Play What's Next? free: four numbers, one hidden pattern — pick the number that comes next. 100 points per correct answer, endless freshly generated sequences, no timer, no daily lock.";
+const DESCRIPTION = "Play What's Next? free: four numbers, one hidden pattern — pick the number that comes next. 100 points per answer, endless sequences.";
 
 const GAME = getGame("whats-next")!;
 

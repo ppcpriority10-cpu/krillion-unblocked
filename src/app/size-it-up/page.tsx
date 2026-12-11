@@ -11,9 +11,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
-const TITLE = "Size It Up — The Size Comparison Game";
-const DESCRIPTION =
-  "Play Size It Up free: resize a silhouette until it matches the reference's real size. Five rounds, no timer, unlimited runs — how good is your sense of scale?";
+const TITLE = "Size It Up — Resize the Silhouette | Scale Game";
+const DESCRIPTION = "Play Size It Up free: resize a silhouette until it matches the reference's real size. Five rounds, no timer, unlimited runs — how good is your sense of scale?";
 
 const GAME = getGame("size-it-up")!;
 

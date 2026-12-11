@@ -13,8 +13,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Otto — Find Otto in the Crowd | Daily Seek-and-Find Game";
-const DESCRIPTION =
-  "Play Otto free: one crowded scene a day, 500 animals, and one of them is Otto. Match the full clue — species, scarf, hat, top and item — and beat the clock.";
+const DESCRIPTION = "Play Otto free: one crowded scene a day, 500 animals, and one of them is Otto. Match the full clue — species, scarf, hat, top and item — and beat the clock.";
 
 const GAME = getGame("otto")!;
 

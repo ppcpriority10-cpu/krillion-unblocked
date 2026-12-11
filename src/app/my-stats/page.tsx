@@ -4,8 +4,7 @@ import { MyStatsHeader } from "@/components/site/MyStatsChrome";
 import { SITE } from "@/lib/site";
 
 const TITLE = "My Stats — Krillion Unblocked";
-const DESCRIPTION =
-  "Your personal game stats — streaks, past daily results and personal bests, stored only in your browser. No account, no server.";
+const DESCRIPTION = "Your personal game stats — streaks, past daily results and personal bests, stored only in your browser. No account, no server.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +19,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/my-stats`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function MyStatsPage() {

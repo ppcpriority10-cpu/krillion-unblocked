@@ -4,9 +4,8 @@ import { AdSlot } from "@/components/site/AdSlot";
 import { P, SectionTitle } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
-const TITLE = "About — Krillion Unblocked";
-const DESCRIPTION =
-  "The story behind Krillion Unblocked: twenty original free daily browser games, a local-first philosophy, and why the obvious answer is never the right one.";
+const TITLE = "About Krillion Unblocked — Free Daily Games";
+const DESCRIPTION = "The story behind Krillion Unblocked: twenty original free daily browser games, a local-first philosophy, and why the obvious answer is never the right one.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,6 +17,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/about`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function AboutPage() {
@@ -46,6 +51,15 @@ export default function AboutPage() {
           has. The squid in the logo is its mascot: a creature that lives deep, where the
           rare answers swim. Every point you earn is ten metres of depth, and a perfect
           game touches the trench floor at 7,000 metres.
+        </P>
+        <P>
+          Behind the games sits one answer bank: 7,704 prompts, sorted into nine
+          categories, with general knowledge the largest at 1,904 and food the smallest at
+          430. Geography (1,536) and history (1,277) follow close behind, and animals,
+          music, movies, science and sports fill the middle of the table. The bank is ours
+          alone — built prompt by prompt, never scraped — and the site itself is
+          independent: no connection to the official Krillion game, no borrowed puzzles,
+          no borrowed art.
         </P>
       </div>
 

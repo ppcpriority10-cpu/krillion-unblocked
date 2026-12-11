@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { KrillionGame } from "@/components/games/KrillionGame";
 import { AdSlot } from "@/components/site/AdSlot";
 import { Faq, MoreGames, P, SectionTitle, Tips } from "@/components/site/Copy";
@@ -6,9 +7,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
-const TITLE = "Krillion Unlimited — Endless Answer Game Practice";
-const DESCRIPTION =
-  "Krillion Unlimited is the endless practice mode of Krillion Unblocked: unlimited prompts, no daily lock, same rare-answer scoring. Free, no login.";
+const TITLE = "Krillion Unlimited — Free Endless Practice, No Limit";
+const DESCRIPTION = "Krillion Unlimited is free endless practice: unlimited prompts from the same 7,704-prompt bank, same rare-answer scoring, no daily lock.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +20,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/unlimited`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 const FAQS = [
@@ -75,6 +81,14 @@ export default function UnlimitedPage() {
             Unlimited is the opposite — an <strong>endless conveyor of prompts</strong> from
             exactly the same answer bank, scored by exactly the same tiers. No lock, no
             wait, no pressure.
+          </P>
+          <P>
+            New to the two modes? The{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/how-to-play#daily-vs-unlimited">
+              Daily vs Unlimited comparison
+            </Link>{" "}
+            on the How to Play page shows what counts where — daily attempts feed your
+            streaks, unlimited runs build the skill behind them.
           </P>
         </header>
         <div className="mt-10">

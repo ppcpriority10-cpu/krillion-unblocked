@@ -10,8 +10,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Tile Fit — Block Puzzle | Fit the Pieces, Clear the Board";
-const DESCRIPTION =
-  "Play Tile Fit free: drag colourful blocks onto a 9×9 board, fill rows, columns and 3×3 boxes to clear them — and survive the big grey block every 10 moves.";
+const DESCRIPTION = "Play Tile Fit free: drag colourful blocks onto a 9×9 board, fill rows, columns and 3×3 boxes to clear them — and survive the big grey block every 10 moves.";
 
 const GAME = getGame("tile-fit")!;
 

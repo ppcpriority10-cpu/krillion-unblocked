@@ -6,8 +6,7 @@ import { SITE } from "@/lib/site";
 import { PrintButton } from "./PrintButton";
 
 const TITLE = "Print Today's Dive — Krillion Unblocked";
-const DESCRIPTION =
-  "Print today's Krillion dive: the seven prompts and a blank scorecard to fill in by hand. No answers printed — the dive stays yours to play.";
+const DESCRIPTION = "Print today's Krillion dive: the seven prompts and a blank scorecard to fill in by hand. No answers printed — the dive stays yours to play.";
 
 export const metadata: Metadata = {
   title: TITLE,

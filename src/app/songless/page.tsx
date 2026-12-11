@@ -11,8 +11,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Songless — Guess the Song from 0.1 Seconds";
-const DESCRIPTION =
-  "Play Songless free: name 5 songs from the shortest clip you dare. 0.1 seconds is worth 10,000 points — the more you hear, the less it's worth.";
+const DESCRIPTION = "Play Songless free: name 5 songs from the shortest clip you dare. 0.1 seconds is worth 10,000 points — the more you hear, the less it's worth.";
 
 const GAME = getGame("songless")!;
 

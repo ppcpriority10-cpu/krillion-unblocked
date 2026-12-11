@@ -107,7 +107,7 @@ export const STORIES: Story[] = [
   },
   {
     slug: "when-does-krillion-unblocked-reset",
-    title: "When Does Krillion Unblocked Reset? Daily Reset Times Explained",
+    title: "When Does Krillion Unblocked Reset?",
     description:
       "Krillion Unblocked resets at midnight in your own time zone. Here is why the daily uses your local clock, what happens to streaks, and how the countdown works.",
     date: "2026-10-09",
@@ -172,7 +172,7 @@ export const STORIES: Story[] = [
     slug: "ten-tips-rarer-answers",
     title: "10 Tips to Find Rarer Answers and Score Higher",
     description:
-      "Ten practical habits for hunting One in a Krillion answers: go specific, distrust your first thought, shop in other cuisines and know when to settle for Plankton.",
+      "Ten practical habits for hunting One in a Krillion answers: go specific, distrust your first thought, and know when to settle for Plankton.",
     date: "2026-10-16",
     readMinutes: 6,
     tag: "Strategy",
@@ -393,7 +393,7 @@ export const STORIES: Story[] = [
     slug: "whats-your-guess-estimation-tips",
     title: "What's Your Guess: How to Estimate Better",
     description:
-      "What's Your Guess scores you on closeness, not correctness: five estimation questions a day, 500 points on the line. Here is how accuracy is scored and how to guess better.",
+      "What's Your Guess scores you on closeness, not correctness: five estimation questions a day. Here is how accuracy is scored and how to guess better.",
     date: "2026-12-10",
     readMinutes: 5,
     tag: "Strategy",
@@ -482,7 +482,7 @@ export const STORIES: Story[] = [
     slug: "sequence-pattern-tips",
     title: "Sequence: How to Remember Longer Patterns",
     description:
-      "Sequence plays a pattern on four coloured pads and asks you to repeat it, one flash longer each round. Here is how chunking, rhythm and saying it aloud stretch your memory.",
+      "Sequence plays a pattern on four coloured pads and asks you to repeat it, one flash longer each round. Here is how chunking and rhythm stretch your memory.",
     date: "2026-12-10",
     readMinutes: 4,
     tag: "Strategy",
@@ -526,7 +526,7 @@ export const STORIES: Story[] = [
     slug: "how-streaks-work",
     title: "How Streaks Work (and How to Keep Yours Alive)",
     description:
-      "A streak counts consecutive days you finished a daily game — and it lives entirely in your browser. Here is exactly how it is counted, what breaks it, and how to protect it.",
+      "A streak counts consecutive days you finished a daily game — and it lives entirely in your browser. Here is how it is counted and what breaks it.",
     date: "2026-12-10",
     readMinutes: 4,
     tag: "Guides",
@@ -574,7 +574,7 @@ export const STORIES: Story[] = [
     slug: "playing-with-friends-and-family",
     title: "Playing Krillion Unblocked With Friends and Family",
     description:
-      "Krillion Unblocked is better shared: pass-and-play on one device, relaxed mode for learning, spoiler-free sharing and a daily puzzle the whole family can argue about.",
+      "Krillion Unblocked is better shared: pass-and-play on one device, spoiler-free sharing and a daily puzzle the whole family can argue about.",
     date: "2026-12-10",
     readMinutes: 5,
     tag: "Guides",

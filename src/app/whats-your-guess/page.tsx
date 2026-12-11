@@ -11,8 +11,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "What's Your Guess? — Daily Estimation Game";
-const DESCRIPTION =
-  "Play What's Your Guess? free: five daily estimation questions, type a number, and score your accuracy percentage. Real answers and explanations revealed.";
+const DESCRIPTION = "Play What's Your Guess? free: five daily estimation questions, type a number, and score your accuracy percentage. Real answers and explanations revealed.";
 
 const GAME = getGame("whats-your-guess")!;
 

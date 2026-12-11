@@ -4,13 +4,25 @@ import { P } from "@/components/site/Copy";
 import { SITE } from "@/lib/site";
 
 const TITLE = "Disclaimer — Krillion Unblocked";
-const DESCRIPTION =
-  "Disclaimer for Krillion Unblocked: entertainment-only content, accuracy of game data, external links, advertising placeholders and responsible play.";
+const DESCRIPTION = "Disclaimer for Krillion Unblocked: entertainment-only content, accuracy of game data, external links, advertising placeholders and responsible play.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/disclaimer" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: `${SITE.url}/disclaimer`,
+    type: "website",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Disclaimer — Krillion Unblocked" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function DisclaimerPage() {

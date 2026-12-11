@@ -4,39 +4,39 @@
 
 ## Site
 
-- [Krillion Unblocked](https://krillion-unblocked.vercel.app/): Free daily browser games — answer puzzles, word hunt, estimation, colour memory and sequence.
+- [Krillion Unblocked](https://bubbly-palegreen-goldfish-43.hostingersite.com/): Free daily browser games — answer puzzles, word hunt, estimation, colour memory and sequence.
 
 ## Games
 
-- [Krillion Unblocked — Daily Answer Game](https://krillion-unblocked.vercel.app/krillion-unblocked): Seven daily prompts, 25 seconds each — the rarest answer wins.
-- [Noillirk — Reverse Daily Answer Game](https://krillion-unblocked.vercel.app/noillirk): Its own daily prompts, flipped — the most common answer wins.
-- [Krillion City — Daily Climb Game](https://krillion-unblocked.vercel.app/krillion-city): The rarest answer climbs you up the skyline.
-- [Word Hunt — Daily 4×4 Word Puzzle](https://krillion-unblocked.vercel.app/word-hunt): Link letters on a daily 4×4 grid into words in 90 seconds.
-- [What's Your Guess? — Daily Estimation Game](https://krillion-unblocked.vercel.app/whats-your-guess): Five daily estimation questions, scored by accuracy.
-- [Colour Memory — Daily Colour Matching Game](https://krillion-unblocked.vercel.app/colour-memory): Memorise a colour for 3 seconds, then recreate it with RGB sliders.
-- [Sequence — Memory Pattern Game](https://krillion-unblocked.vercel.app/sequence): Watch the pattern, repeat it, repeat it longer. Unlimited play.
-- [Color Logo — Colour Rebuild Game](https://krillion-unblocked.vercel.app/color-logo): A famous logo has one part recoloured wrong — rebuild the brand's true colour. Unlimited rounds.
-- [Tipping Point — Balance Game](https://krillion-unblocked.vercel.app/tipping-point): Slide an object over the edge — find the true balance point. Unlimited play.
-- [Group Up — Word Sorting Game](https://krillion-unblocked.vercel.app/group-up): Sort 16 words into 4 hidden groups of 4. One shared puzzle a day, plus endless practice.
-- [True or False — Daily Statements Game](https://krillion-unblocked.vercel.app/true-or-false): Five true/false statements a day, plus endless practice.
-- [Coin Maze — Maze Game](https://krillion-unblocked.vercel.app/coin-maze): Slide through a maze, collect every coin, outrun the chaser. Unlimited play.
-- [Air Hockey — Sliding Puzzle Game](https://krillion-unblocked.vercel.app/air-hockey): Slide the puck, collect 3 keys in order and unlock the exit. Endless stages.
-- [Traffic Jam — Sliding Block Game](https://krillion-unblocked.vercel.app/traffic-jam): Slide cars out of the way and drive the red car out. Endless stages.
-- [Tile Fit — Block Puzzle Game](https://krillion-unblocked.vercel.app/tile-fit): Fit pieces on a 9×9 board, clear rows and boxes. Unlimited play.
-- [Songless — Music Guessing Game](https://krillion-unblocked.vercel.app/songless): Name a song from the shortest clip you dare. Five songs a run, unlimited runs.
-- [Size It Up — Size Estimation Game](https://krillion-unblocked.vercel.app/size-it-up): Resize a silhouette to match its real size. Five rounds, unlimited runs.
-- [Otto — Daily Hidden Character Game](https://krillion-unblocked.vercel.app/otto): Find Otto in a crowd of 500 animals. One scene a day.
-- [Riddle — Riddle Game](https://krillion-unblocked.vercel.app/riddle): 150 riddles in a shuffled deck — pick the one right answer from four. Unlimited play.
-- [What's Next? — Number Sequence Game](https://krillion-unblocked.vercel.app/whats-next): Four numbers shown, predict the next one — 17 kinds of number patterns, endless rounds. Unlimited play.
+- [Krillion Unblocked — Daily Answer Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/krillion-unblocked): Seven daily prompts, 25 seconds each — the rarest answer wins.
+- [Noillirk — Reverse Daily Answer Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/noillirk): Its own daily prompts, flipped — the most common answer wins.
+- [Krillion City — Daily Climb Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/krillion-city): The rarest answer climbs you up the skyline.
+- [Word Hunt — Daily 4×4 Word Puzzle](https://bubbly-palegreen-goldfish-43.hostingersite.com/word-hunt): Link letters on a daily 4×4 grid into words in 90 seconds.
+- [What's Your Guess? — Daily Estimation Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/whats-your-guess): Five daily estimation questions, scored by accuracy.
+- [Colour Memory — Daily Colour Matching Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/colour-memory): Memorise a colour for 3 seconds, then recreate it with RGB sliders.
+- [Sequence — Memory Pattern Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/sequence): Watch the pattern, repeat it, repeat it longer. Unlimited play.
+- [Color Logo — Colour Rebuild Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/color-logo): A famous logo has one part recoloured wrong — rebuild the brand's true colour. Unlimited rounds.
+- [Tipping Point — Balance Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/tipping-point): Slide an object over the edge — find the true balance point. Unlimited play.
+- [Group Up — Word Sorting Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/group-up): Sort 16 words into 4 hidden groups of 4. One shared puzzle a day, plus endless practice.
+- [True or False — Daily Statements Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/true-or-false): Five true/false statements a day, plus endless practice.
+- [Coin Maze — Maze Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/coin-maze): Slide through a maze, collect every coin, outrun the chaser. Unlimited play.
+- [Air Hockey — Sliding Puzzle Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/air-hockey): Slide the puck, collect 3 keys in order and unlock the exit. Endless stages.
+- [Traffic Jam — Sliding Block Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/traffic-jam): Slide cars out of the way and drive the red car out. Endless stages.
+- [Tile Fit — Block Puzzle Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/tile-fit): Fit pieces on a 9×9 board, clear rows and boxes. Unlimited play.
+- [Songless — Music Guessing Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/songless): Name a song from the shortest clip you dare. Five songs a run, unlimited runs.
+- [Size It Up — Size Estimation Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/size-it-up): Resize a silhouette to match its real size. Five rounds, unlimited runs.
+- [Otto — Daily Hidden Character Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/otto): Find Otto in a crowd of 500 animals. One scene a day.
+- [Riddle — Riddle Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/riddle): 150 riddles in a shuffled deck — pick the one right answer from four. Unlimited play.
+- [What's Next? — Number Sequence Game](https://bubbly-palegreen-goldfish-43.hostingersite.com/whats-next): Four numbers shown, predict the next one — 17 kinds of number patterns, endless rounds. Unlimited play.
 
 ## Help & info
 
-- [How to Play](https://krillion-unblocked.vercel.app/how-to-play): Rules for every Krillion Unblocked game.
-- [Stories](https://krillion-unblocked.vercel.app/stories): Tips and guides for playing Krillion Unblocked.
-- [FAQ](https://krillion-unblocked.vercel.app/faq): Frequently asked questions.
-- [About](https://krillion-unblocked.vercel.app/about): About Krillion Unblocked.
-- [Contact](https://krillion-unblocked.vercel.app/contact): Get in touch with the Krillion Unblocked team.
+- [How to Play](https://bubbly-palegreen-goldfish-43.hostingersite.com/how-to-play): Rules for every Krillion Unblocked game.
+- [Stories](https://bubbly-palegreen-goldfish-43.hostingersite.com/stories): Tips and guides for playing Krillion Unblocked.
+- [FAQ](https://bubbly-palegreen-goldfish-43.hostingersite.com/faq): Frequently asked questions.
+- [About](https://bubbly-palegreen-goldfish-43.hostingersite.com/about): About Krillion Unblocked.
+- [Contact](https://bubbly-palegreen-goldfish-43.hostingersite.com/contact): Get in touch with the Krillion Unblocked team.
 
 ## Note
 
-- The site's canonical domain (krillionunblocked.com) is not connected yet, so the URLs above use the live host (krillion-unblocked.vercel.app) for now. They will move to the canonical domain once DNS is connected.
+- The site's canonical domain (krillionunblocked.com) is not connected yet, so the URLs above use the live host (bubbly-palegreen-goldfish-43.hostingersite.com) for now. They will move to the canonical domain once DNS is connected.

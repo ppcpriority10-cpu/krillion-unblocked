@@ -10,8 +10,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Tipping Point — Balance Game | Find the Centre of Mass";
-const DESCRIPTION =
-  "Play Tipping Point free: slide everyday objects over a fulcrum and find their true balance point. 5 rounds, 1,000 points on the line — no timer, unlimited runs.";
+const DESCRIPTION = "Play Tipping Point free: slide everyday objects over a fulcrum and find their true balance point. 5 rounds, 1,000 points on the line.";
 
 const GAME = getGame("tipping-point")!;
 

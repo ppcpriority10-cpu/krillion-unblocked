@@ -20,6 +20,11 @@ export function PacksHeader() {
       <p className="ku-lede">
         {"Themed prompt collections for the daily answer games. One pack so far — more to come."}
       </p>
+      <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+        {
+          "A pack takes one theme and plays it across all three daily answer games — Krillion, Noillirk and Krillion City — so the same forty prompts test your rare-answer instincts, your crowd-reading and your climb in three different ways. The Pakistan Pack opens the series: cities and rivers, cricket and hockey greats, food, films, music, poets and festivals."
+        }
+      </p>
     </header>
   );
 }
@@ -28,7 +33,9 @@ export function PacksHeader() {
 export function PacksMoreComing() {
   return (
     <p className="ku-card max-w-3xl p-5 text-[15px] leading-relaxed text-muted-foreground">
-      {"More packs are on the way."}
+      {
+        "More packs are on the way. Each one will follow the same shape — forty prompts on one theme, playable across the daily answer games — and every pack stays free, with no account and nothing to install."
+      }
     </p>
   );
 }

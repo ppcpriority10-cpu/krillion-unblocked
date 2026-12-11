@@ -10,8 +10,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Traffic Jam — Sliding Block Puzzle | Rush Hour Game";
-const DESCRIPTION =
-  "Play Traffic Jam free: slide cars and trucks out of the way and drive the red car out. Three hand-designed stages, then endless generated jams — no time limit.";
+const DESCRIPTION = "Play Traffic Jam free: slide cars and trucks aside and drive the red car out. Three hand-designed stages, then endless jams — one clock across every stage.";
 
 const GAME = getGame("traffic-jam")!;
 

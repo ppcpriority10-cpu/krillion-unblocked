@@ -10,8 +10,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Coin Maze — Slide, Collect & Outrun the Chaser";
-const DESCRIPTION =
-  "Play Coin Maze free: slide through a garden hedge maze, collect every sun coin, and stay ahead of the chaser that replays your route eight seconds behind you.";
+const DESCRIPTION = "Play Coin Maze free: slide through a garden hedge maze, collect every sun coin, and stay ahead of the chaser that replays your route eight seconds behind you.";
 
 const GAME = getGame("coin-maze")!;
 

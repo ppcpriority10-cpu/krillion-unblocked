@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 /* M10: the game loads as its own chunk via the client-side lazy
    shell (next/dynamic ssr:false must live in a client component). */
@@ -9,8 +10,7 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 
 const TITLE = "Noillirk Unlimited — Endless Reversed Answer Game";
-const DESCRIPTION =
-  "Noillirk Unlimited is the endless climb: unlimited prompts, no daily lock, same most-common-wins scoring. Free, no login.";
+const DESCRIPTION = "Noillirk Unlimited is the endless climb: unlimited prompts, no daily lock, same most-common-wins scoring. Free, no login.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -77,6 +77,14 @@ export default function NoillirkUnlimitedPage() {
             Unlimited is the opposite — an <strong>endless conveyor of prompts</strong> from
             exactly the same answer bank, scored by exactly the same reversed tiers. No lock, no
             wait, no pressure.
+          </P>
+          <P>
+            New to the two modes? The{" "}
+            <Link className="font-semibold text-steel hover:underline" href="/how-to-play#daily-vs-unlimited">
+              Daily vs Unlimited comparison
+            </Link>{" "}
+            on the How to Play page shows what counts where — daily climbs feed your
+            streaks, unlimited runs build the crowd instinct behind them.
           </P>
         </header>
 

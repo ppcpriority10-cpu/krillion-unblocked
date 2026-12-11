@@ -11,8 +11,7 @@ import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
 const TITLE = "Sequence — Memory Pattern Game";
-const DESCRIPTION =
-  "Play Sequence free: watch flashing colour pads, repeat the pattern, and grow it one step at a time. Unlimited play with personal bests saved locally.";
+const DESCRIPTION = "Play Sequence free: watch flashing colour pads, repeat the pattern, and grow it one step at a time. Unlimited play with personal bests saved locally.";
 
 const GAME = getGame("sequence")!;
 

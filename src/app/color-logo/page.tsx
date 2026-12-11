@@ -11,8 +11,7 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { getGame } from "@/data/games";
 
 const TITLE = "Color Logo — Guess the Brand Colour Game";
-const DESCRIPTION =
-  "Play Color Logo free: a famous logo has one part coloured wrong — rebuild the brand's true colour with three sliders. 3 logos a round, scored out of 30.";
+const DESCRIPTION = "Play Color Logo free: a famous logo has one part coloured wrong — rebuild the brand's true colour with three sliders. 3 logos a round, scored out of 30.";
 
 const GAME = getGame("color-logo")!;
 

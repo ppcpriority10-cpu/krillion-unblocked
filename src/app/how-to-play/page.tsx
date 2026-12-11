@@ -6,9 +6,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
-const TITLE = "How to Play — Rules for Every Krillion Unblocked Game";
-const DESCRIPTION =
-  "The combined rulebook for all twenty Krillion Unblocked games: Krillion, Noillirk, Krillion City, Word Hunt, What's Your Guess?, Colour Memory, Sequence, Color Logo, Tipping Point, Group Up, True or False, Coin Maze, Air Hockey, Traffic Jam, Tile Fit, Songless, Size It Up, Otto, Riddle and What's Next?.";
+const TITLE = "How to Play Krillion Unblocked — Rules for All 20 Games";
+const DESCRIPTION = "The combined rulebook for all twenty Krillion Unblocked games: daily dives, unlimited practice, scoring tiers and shared rules.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,6 +19,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/how-to-play`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 const FAQS = [
@@ -59,14 +64,29 @@ export default function HowToPlayPage() {
             Rules &amp; guides
           </p>
           <h1 className="mt-3 ku-h1">
-            How to play every game
+            How to Play Krillion Unblocked — Rules for All 20 Games
           </h1>
           <P>
-            One page, every rule. Each game below has its own page with the playable game at
-            the top and a deeper guide below it — this page is the honest summary, the kind
-            you can read in two minutes and play all twenty.
+            This is the combined rulebook for Krillion Unblocked: twenty free browser games,
+            nine daily and eleven unlimited, all playable with no login and no download. The
+            flagship daily dive deals seven prompts, 25 seconds each, from a 7,704-prompt
+            bank across nine categories, and the rarest answer scores most. Below, each game
+            gets its own section — the rule in one paragraph, the scoring in one table, and
+            a link to the full guide on its own page.
           </P>
         </header>
+
+        {/* Daily vs Unlimited */}
+        <SectionTitle id="daily-vs-unlimited">Daily games vs unlimited games</SectionTitle>
+        <CopyTable
+          headers={["", "Daily games", "Unlimited games"]}
+          rows={[
+            ["How often", "One attempt a day, reset at local midnight", "Play as often as you like, no lock"],
+            ["What changes", "Same puzzle for everyone that day", "Fresh content every run"],
+            ["Scoring", "Counts toward streaks and daily records", "Practice only — builds skill, not streaks"],
+            ["Examples", "Krillion, Noillirk, Krillion City, Word Hunt, Otto", "Unlimited, Noillirk Unlimited, Sequence, Tile Fit"],
+          ]}
+        />
 
         {/* Krillion */}
         <SectionTitle id="krillion">1. Krillion Unblocked — the daily dive</SectionTitle>

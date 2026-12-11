@@ -25,6 +25,7 @@ import {
   WhatIsHeading,
 } from "@/components/site/HomeChrome";
 import { SITE } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 /**
  * Games browser (favorites + filters) lives in its own module
@@ -36,9 +37,12 @@ import { SITE } from "@/lib/site";
  * added loader overhead. Reverted to a static import 2026-12-11.
  */
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Krillion Unblocked — Free Daily Browser Games",
+  description:
+    "Play Krillion Unblocked free: 20 daily browser games — the rare-answer dive, the reversed climb, word grids and more. No login, no download.",
+  path: "/",
+});
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -172,6 +176,15 @@ export default function HomePage() {
               colour-perception test and a pattern-memory classic, plus a Stories section
               full of honest strategy writing. Your scores, streaks and personal bests live
               in your browser via local storage — no account, no tracking, no nonsense.
+            </p>
+            <p>
+              The answer bank holds 7,704 prompts across nine categories: general knowledge
+              (1,904), geography (1,536), history (1,277), animals (587), music (575),
+              movies (508), science (445), sports (442) and food (430). Every game runs in
+              a normal browser, including on a school Chromebook, with nothing to install —
+              though whether you may play on a school or work network is up to that
+              network&apos;s rules. Krillion Unblocked is an independent site: it is not
+              affiliated with, or endorsed by, the official Krillion game at krillion.io.
             </p>
           </div>
         </div>

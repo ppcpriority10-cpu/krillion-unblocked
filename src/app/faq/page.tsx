@@ -6,9 +6,8 @@ import { JsonLd } from "@/components/site/JsonLd";
 import { faqJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
-const TITLE = "FAQ — Krillion Unblocked";
-const DESCRIPTION =
-  "Answers to common questions about Krillion Unblocked: accounts, daily resets, scoring, streaks, devices, privacy and how the answer bank works.";
+const TITLE = "Krillion Unblocked FAQ — Rules, Scoring & Reset Time";
+const DESCRIPTION = "Answers to common questions about Krillion Unblocked: accounts, daily resets, scoring, streaks, devices, privacy and how the answer bank works.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,12 +19,30 @@ export const metadata: Metadata = {
     url: `${SITE.url}/faq`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 const FAQS = [
   {
     q: "What is Krillion Unblocked?",
-    a: "A collection of twenty original free browser games built around daily puzzles: Krillion (rare answers win), Noillirk (common answers win), Krillion City (rare answers win, climb the skyline), Word Hunt, What's Your Guess?, Colour Memory, Sequence, Color Logo, Tipping Point, Group Up, True or False, Coin Maze, Air Hockey, Traffic Jam, Tile Fit, Songless, Size It Up, Otto, Riddle and What's Next?. Everything runs in your browser — no install, no account, no cost.",
+    a: "A collection of twenty original free browser games built around daily puzzles: Krillion (rare answers win), Noillirk (common answers win), Krillion City (rare answers win, climb the skyline), plus Word Hunt, What's Your Guess?, Colour Memory, Sequence and thirteen more. Everything runs in your browser — no install, no account, no cost.",
+  },
+  {
+    q: "Is Krillion Unblocked the official Krillion game?",
+    a: "No. Krillion Unblocked is an independent site with its own games and its own 7,704-prompt answer bank. The official game lives at krillion.io. Ours borrows the rare-answer idea — the rarest correct answer scores most — but nothing here is affiliated with, or endorsed by, the official game or its maker.",
+  },
+  {
+    q: "What does 'one in a krillion' mean?",
+    a: "It is a play on 'one in a million'. A krillion is a made-up enormous number in the family of zillion and gazillion, built on krill, the shrimp-like animals of the ocean. The phrase comes from the film Happy Feet Two (2011) — 'I am one in a krillion'. Here it is also the top scoring tier, worth 100 points.",
+  },
+  {
+    q: "How do you spell Krillion?",
+    a: "K-R-I-L-L-I-O-N, with two Ls. The usual slips are dropping a letter — krillin, krilion, krillon — or doubling the wrong one, like kirllion and krilloon. If your search did not find the game, try the full spelling: Krillion Unblocked. Noillirk, our mirror game, is Krillion spelled backwards.",
   },
   {
     q: "Is it really free? What's the catch?",
@@ -70,6 +87,22 @@ const FAQS = [
   {
     q: "How do streaks work exactly?",
     a: "Finish the Krillion daily on consecutive calendar days — by your local clock — and the counter climbs. Miss a day and it resets to zero the next time you play. Playing at 11 PM one day and 8 AM the next counts as two consecutive days.",
+  },
+  {
+    q: "Can I redo today's Krillion dive?",
+    a: "No — each daily game allows one attempt a day, and it locks once you finish. If you want more, play Krillion Unlimited for endless prompts with the same scoring, replay yesterday's dive, or test answers in the Rarity Checker. Your next daily opens at midnight in your own time zone.",
+  },
+  {
+    q: "Is there a Krillion leaderboard?",
+    a: "No global leaderboard. Your scores, streaks and personal bests live only in your own browser, so there is no worldwide table to climb. My Stats shows your own records, and the Weekly Challenge gives everyone the same goal to chase — play five different games and score 2,000 points.",
+  },
+  {
+    q: "What categories does Krillion Unblocked cover?",
+    a: "Nine. General knowledge leads with 1,904 prompts, then geography with 1,536 and history with 1,277. Animals (587), music (575), movies (508), science (445), sports (442) and food (430) make up the rest — 7,704 prompts in total. You can browse the questions, never the answers, in the Prompt Explorer.",
+  },
+  {
+    q: "Can I play against my friends?",
+    a: "There is no live multiplayer or duel mode. The closest thing is pass-and-play: hand one device around and take turns on the same daily puzzle, then compare scores. Each daily is the same for everyone on the same date, so a shared score is a fair race — share yours with the spoiler-free share text.",
   },
 ];
 

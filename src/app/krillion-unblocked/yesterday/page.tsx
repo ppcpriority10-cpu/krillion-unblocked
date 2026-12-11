@@ -14,8 +14,7 @@ import { SITE } from "@/lib/site";
  */
 
 const TITLE = "Play Yesterday's Krillion Dive — Krillion Unblocked";
-const DESCRIPTION =
-  "Replay yesterday's Krillion dive: the same seven prompts, the same rare-answer scoring. Practice only — it never counts toward today's game, your streak or your daily record.";
+const DESCRIPTION = "Replay yesterday's Krillion dive: the same seven prompts, same rare-answer scoring. Practice only — never counts toward today or your streak.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -28,6 +27,12 @@ export const metadata: Metadata = {
     url: `${SITE.url}/krillion-unblocked/yesterday`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ["/og-image.jpg"],
+  }
 };
 
 export default function KrillionYesterdayPage() {

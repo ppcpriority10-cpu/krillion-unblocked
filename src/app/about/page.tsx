@@ -98,7 +98,7 @@ export default function AboutPage() {
         <P>
           Twenty games: the flagship{" "}
           <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
-            Krillion Unblocked
+            Krillion
           </Link>{" "}
           and its endless{" "}
           <Link className="font-semibold text-steel hover:underline" href="/unlimited">

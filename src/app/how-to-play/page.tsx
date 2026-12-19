@@ -127,7 +127,7 @@ export default function HowToPlayPage() {
           go sideways: a small island capital beats a famous one, and an answer from
           another country beats one from your own. Full guide, tips and FAQ live on the{" "}
           <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
-            Krillion Unblocked page
+            Krillion game page
           </Link>
           . Unlimited practice runs at{" "}
           <Link className="font-semibold text-steel hover:underline" href="/unlimited">

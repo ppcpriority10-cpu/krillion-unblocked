@@ -98,7 +98,7 @@ export default function TippingPointPage() {
           middle-heavy until you remember the thick glass base. Every object
           is a small argument between weight and length, and your job is to
           settle it. If you like judgement games more than reflex games,{" "}
-          <a href="/krillion-unblocked">Krillion Unblocked</a> — the site&apos;s
+          <a href="/krillion-unblocked">Krillion</a> — the site&apos;s
           main daily trivia game — rewards the same kind of careful thinking
           with rare answers instead of balance points.
         </P>

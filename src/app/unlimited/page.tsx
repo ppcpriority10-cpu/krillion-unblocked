@@ -83,7 +83,7 @@ export default function UnlimitedPage() {
           <P>
             Krillion Unlimited is the endless practice mode of{" "}
             <Link className="font-semibold text-steel hover:underline" href="/krillion-unblocked">
-              Krillion Unblocked
+              Krillion
             </Link>
             : the same rare-answer game, the same 25-second clock and the same six tiers,
             but with no daily lock. Play one set on a coffee break or forty in a row — the

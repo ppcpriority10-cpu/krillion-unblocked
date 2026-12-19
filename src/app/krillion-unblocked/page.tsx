@@ -14,8 +14,8 @@ import { faqJsonLd, videoGameJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { getGame } from "@/data/games";
 
-const TITLE = "Krillion Unblocked — Play the Daily Answer Game";
-const DESCRIPTION = "Play Krillion Unblocked free: 7 daily prompts, 25 seconds each, and the rarest answer wins. No login, no download — one dive a day.";
+const TITLE = "Krillion — Free Daily and Unlimited Modes";
+const DESCRIPTION = "Play Krillion free in daily and unlimited modes: 7 prompts, 25 seconds each, and the rarest answer wins. No login, no download — one dive a day.";
 
 const GAME = getGame("krillion-unblocked")!;
 
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
         url: GAME.ogImage,
         width: 1200,
         height: 630,
-        alt: "Krillion Unblocked — free daily browser game",
+        alt: "Krillion — free daily and unlimited answer game",
       },
     ],
   },
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 
 const FAQS = [
   {
-    q: "Is Krillion Unblocked free to play?",
+    q: "Is Krillion free to play?",
     a: "Yes — completely free, with no account, no download and no hidden paywall. The game runs entirely in your browser and your scores are stored on your own device.",
   },
   {
@@ -63,7 +63,7 @@ const FAQS = [
     a: "A 'No Catch' means your answer was not on the answer board for that prompt at all. The board is broad — hundreds of answers across the bank — but it cannot contain everything. Light plural and spelling variations are matched automatically.",
   },
   {
-    q: "Can I play Krillion Unblocked at school or on a Chromebook?",
+    q: "Can I play Krillion at school or on a Chromebook?",
     a: "It is a plain browser page with no download, no login and nothing to install, so it opens wherever ordinary websites open. Whether it loads on a school network depends on that network's filter — we cannot unblock a network from our side, and no VPN is needed where the site is allowed.",
   },
   {
@@ -77,7 +77,7 @@ export default function KrillionPage() {
     <>
       <JsonLd
         data={videoGameJsonLd({
-          name: "Krillion Unblocked",
+          name: "Krillion",
           slug: "krillion-unblocked",
           description:
             "A daily answer game where uncommon answers score highest. Seven prompts, 25 seconds each, six scoring tiers and a 7,000-metre depth meter.",
@@ -101,10 +101,10 @@ export default function KrillionPage() {
             {GAME.mark} · Daily answer game · Free
           </p>
           <h1 className="mt-3 ku-h1">
-            Krillion Unblocked
+            Krillion
           </h1>
           <P>
-            Krillion Unblocked is a free daily trivia game where the rarest answer wins.
+            Krillion is a free daily trivia game where the rarest answer wins.
             Each day brings seven open prompts — name a fruit, a river, a film — with 25
             seconds per answer and one attempt. Every point sinks you ten metres, so a
             perfect 700-point dive reaches 7,000 metres.
@@ -130,7 +130,7 @@ export default function KrillionPage() {
         </div>
 
         <CopyTable
-          headers={["At a glance", "Krillion Unblocked"]}
+          headers={["At a glance", "Krillion"]}
           rows={[
             ["Daily prompts", "7, the same for everyone today"],
             ["Time per prompt", "25 seconds, one answer each"],
@@ -178,7 +178,7 @@ export default function KrillionPage() {
         </P>
 
         {/* how to play */}
-        <SectionTitle id="how-to-play">How to play Krillion Unblocked</SectionTitle>
+        <SectionTitle id="how-to-play">How to play Krillion</SectionTitle>
         <P>A full dive takes about three minutes. Here is the whole flow, step by step:</P>
         <ol className="mt-4 max-w-3xl space-y-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
           <li>
@@ -276,7 +276,7 @@ export default function KrillionPage() {
         </P>
 
         {/* this site vs official */}
-        <SectionTitle id="vs-official">Krillion Unblocked vs the official game</SectionTitle>
+        <SectionTitle id="vs-official">Krillion here vs the official game</SectionTitle>
         <P>
           Players often ask which Krillion is the real one. The official game is
           krillion.io, where the daily dive is free and the unlimited mode costs $5 as a
@@ -326,7 +326,7 @@ export default function KrillionPage() {
         />
 
         {/* faq */}
-        <SectionTitle id="faq">Krillion Unblocked FAQ</SectionTitle>
+        <SectionTitle id="faq">Krillion FAQ</SectionTitle>
         <div className="mt-5 max-w-3xl space-y-6">
           {FAQS.map((f) => (
             <Faq key={f.q} q={f.q}>

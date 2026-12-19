@@ -50,7 +50,7 @@ export function HomeHeroCopy() {
           href="/krillion-unblocked"
           className="ku-btn ku-btn-primary ku-btn-lg w-full sm:w-auto"
         >
-          {"Play today's dive"}
+          {"Play Krillion"}
         </Link>
         <Link
           href="/how-to-play"
